@@ -3,7 +3,7 @@
 working title: "portland already charges you for traffic"
 A/B: "delete the street fee" / "the tax cut hiding in rush hour"
 
-final. voice: jessica (elevenlabs). tone tags: [warmly], [calmly], [matter-of-fact], [measured]. never [dryly] or [deadpan].
+DRAFT, on hold: covers only the congestion-charge and street-fee swap. rewrite to match the revised proposal before rendering. voice: jessica (elevenlabs). tone tags: [warmly], [calmly], [matter-of-fact], [measured]. never [dryly] or [deadpan].
 
 palette: douglas-fir green `#1f4d3a`, dusty rose `#cf5673`, slate river blue `#3f6480`, ink `#161616`, newsprint cream `#f0e7d4`, rare marigold `#e0a526`.
 
