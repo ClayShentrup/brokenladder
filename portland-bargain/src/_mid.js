@@ -116,14 +116,14 @@
   }
   function sFee() {
     plates([['pothole', c('B3') - 0.6, { z: [1.0, 1.1] }], ['waterbill', c('B3b') - 0.3, { z: [1.0, 1.12] }], ['twobills', c('B4') - 0.3, { z: [1.0, 1.06] }], ['jam', c('B4b') - 0.3, { z: [1.1, 1.0] }], ['swap', c('B5') - 0.3, { z: [1.0, 1.08] }]], ce('B5') + 0.6);
-    B('the new "street fee"', 960, 170, 80, ['B3', 'street fee'], c('B3b'), { bg: FIR });
+    B('new on your utility bill', 960, 170, 80, ['B3', 'new charge'], c('B3b'), { bg: FIR });
     card(1260, 600, 980, 440, ['B3', 'Twelve dollars'], () => {
       D('$12 a month', 0, -100, 110, { color: DEEP }); Dm('for a house', 0, -10, 40);
       D('$8.40', 0, 90, 80, { color: FIR, alpha: fadeIn(w('B3', 'eight dollars'), 0.2) }); Dm('for most apartments', 0, 160, 40, { alpha: fadeIn(w('B3', 'eight dollars'), 0.2) });
     }, { out: c('B3b') });
     cite('Portland Bureau of Transportation: transportation utility fee, starts January 2027', ['B3', 'January'], c('B3b'));
-    B('for using the street: $0', 960, 160, 90, ['B3b', 'nothing for'], w('B3b', 'How much'), { bg: FIR });
-    B('for having a water bill: $144 a year', 960, 310, 70, ['B3b', 'having a water'], w('B3b', 'How much'), RO);
+    B('it\'s called a "street fee"', 960, 160, 90, ['B3b', 'street fee'], w('B3b', 'How much'), { bg: FIR });
+    B('it\'s a fee for having a home', 960, 310, 90, ['B3b', 'having a home'], w('B3b', 'How much'), RO);
     card(960, 530, 1300, 620, ['B3b', 'How much'], () => {
       const L3 = [['how much you drive', 'How much'], ['when you drive', 'When you'], ['whether you drive', 'Whether you']];
       L3.forEach(([t, q], i) => { const t0 = w('B3b', q), a = fadeIn(t0, 0.2); if (a <= 0) { KC += 2; return; } D(t, 0, -185 + i * 185, 100, { alpha: a }); strikeBar(-560, -185 + i * 185, 560, t0 + 0.75); });
@@ -157,6 +157,22 @@
       D('1% → 4%', 0, 20, 120, { color: DEEP, alpha: fadeIn(w('C1', 'one percent'), 0.2) });
     }, { shadow: ROSE });
     cite('KGW, Dec 16, 2026 · The Chronicle, 2026', ['C1', 'failed']);
+  }
+  // same move for the two rival taxes: what do they actually charge for?
+  function sRivals() {
+    plates([['ratio', c('C1b') - 0.6, { z: [1.0, 1.06] }], ['handbag', c('C1d') - 0.3, { z: [1.0, 1.06] }]], ce('C1d') + 0.6);
+    const side = (x, q, l1, l2, big, qb, col, out) => card(x, 770, 820, 410, q, () => { Dm(l1, 0, -135, 44); Dm(l2, 0, -75, 40, { color: K.grey }); D(big, 0, 60, 130, { color: col, alpha: fadeIn(at(qb), 0.15) }); }, { out, shadow: col });
+    B('the CEO pay tax: same profit, same CEO pay', 960, 160, 58, ['C1b', 'same profit'], c('C1c'));
+    side(490, ['C1b', 'One is a grocery'], 'grocery chain', 'typical worker: a cashier', 'taxed', ['C1b', 'gets taxed'], DEEP, c('C1c'));
+    side(1430, ['C1b', 'The other is'], 'investment firm', 'typical worker: a banker', '$0 extra', ['C1b', 'owe nothing'], FIR, c('C1c'));
+    B('how to dodge it', 960, 170, 84, ['C1c', 'cut that tax'], c('C1d'), LT());
+    card(960, 700, 1200, 420, ['C1c', 'without touching'], () => { D("CEO's paycheck: same", 0, -95, 70); D('lowest-paid jobs: contracted out', 0, 10, 64, { color: DEEP, alpha: fadeIn(w('C1c', 'hand the lowest'), 0.2) }); D('tax: down', 0, 120, 80, { color: FIR, alpha: fadeIn(w('C1c', 'contractor'), 0.2) }); }, { out: c('C1d') });
+    cite('City of Portland, Pay Ratio Surtax (LIC-5.02): public companies, CEO-to-median-worker pay', ['C1b', 'compares'], c('C1d'));
+    side(490, ['C1d', 'A pack'], 'diapers', 'at Target', 'taxed', ['C1d', 'Taxed'], DEEP, w('C1d', 'The surcharge'));
+    side(1430, ['C1d', 'A two-thousand'], '$2,000 handbag', 'at a local boutique', '$0', ['C1d', 'Not taxed'], FIR, w('C1d', 'The surcharge'));
+    stampX("who's buying? doesn't matter", 960, 760, 84, ['C1d', "who's buying"]);
+    B('how big the store is: that decides it', 960, 170, 62, ['C1d', 'It looks at'], null, RO);
+    cite('Portland Clean Energy Fund FAQ: retailers with $1 billion+ in sales nationally', ['C1d', 'A pack']);
   }
   function sTwo() {
     paperBg();
@@ -336,7 +352,7 @@
   // ---------- assembly ----------
   function buildScenes() {
     const S = (id, draw, paper = false, lead = 0.6) => ({ start: Math.max(0, c(id) - lead), draw, paper });
-    SCN = [{ start: 0, draw: sOpen }, S('B3', sFee), { start: ce('B5') - 0.1, draw: sTitle }, S('C1', sFight), S('C2', sTwo, true), S('D1', sGood), S('E1', sCharge), S('E4', sSwap, true), S('E6', sSave), S('G1', sLaw), S('P1', sPark), S('K1', sCheck), S('S1', sRepairs), S('F1', sWho), S('V1', sFine), S('H1', sEnd)];
+    SCN = [{ start: 0, draw: sOpen }, S('B3', sFee), { start: ce('B5') - 0.1, draw: sTitle }, S('C1', sFight), S('C1b', sRivals), S('C2', sTwo, true), S('D1', sGood), S('E1', sCharge), S('E4', sSwap, true), S('E6', sSave), S('G1', sLaw), S('P1', sPark), S('K1', sCheck), S('S1', sRepairs), S('F1', sWho), S('V1', sFine), S('H1', sEnd)];
     const E = [];
     SCN.slice(1).forEach((s) => E.push({ name: 'cut', t: s.start + 0.05 }));
     E.push({ name: 'title', t: ce('B5') + 0.3 });

@@ -8,9 +8,9 @@ B1 Every weekday morning, tens of thousands of drivers in Portland pay for the s
 
 B2 And here's the strange part. Nobody collects that payment. Not the city. Not the bus rider stuck in the same traffic. Not the plumber who's late to your house. It just disappears.
 
-B3 Meanwhile, the city can't afford to fix the road they're sitting on. So starting in January twenty twenty-seven, there's a new charge on your utility bill. It's called a street fee. Twelve dollars a month for a house, eight dollars and forty cents for most apartments.
+B3 Meanwhile, the city can't afford to fix the road they're sitting on. So starting in January twenty twenty-seven, there's a new charge on your utility bill. Twelve dollars a month for a house, eight dollars and forty cents for most apartments.
 
-B3b But look at what it actually charges for. It charges you nothing for using the street. It charges you for having a water bill. How much you drive doesn't matter. When you drive doesn't matter. Whether you drive at all doesn't matter.
+B3b It's called a street fee, but it's not a fee for using the street. It's a fee for having a home. How much you drive doesn't matter. When you drive doesn't matter. Whether you drive at all doesn't matter.
 
 B4 So a woman who sold her car ten years ago and bikes everywhere? Full price. A commuter who drives in from Beaverton every morning at eight? Zero.
 
@@ -22,7 +22,13 @@ B5 This is a proposal to turn that around. Charge for the rush-hour drive, and d
 
 C1 Portland spent twenty twenty-six fighting over taxes. In December, a higher tax on companies with very high CEO pay failed on the mayor's tie-breaking vote. Another plan would raise the city's one percent surcharge on big retailers to four percent.
 
-C2 Those fights mix up two different questions. How do we raise money without doing damage? And who should come out ahead?
+C1b Do the same thing with those. Look at what they actually charge for. The CEO tax compares the boss's pay with the typical worker's. So take two public companies with the same profit, and the same CEO pay. One is a grocery chain full of cashiers. The other is an investment firm full of bankers. The grocery chain gets taxed. The bankers' firm can owe nothing extra, because its workers are already rich.
+
+C1c And the chain can cut that tax without touching the CEO's paycheck. Just hand the lowest-paid jobs to a contractor.
+
+C1d Now the retail one. A pack of diapers at Target? Taxed. A two-thousand-dollar handbag at a local boutique? Not taxed. The surcharge doesn't look at who's buying, or whether they can afford it. It looks at how big the store is.
+
+C2 All of these mix up two different questions. How do we raise money without doing damage? And who should come out ahead?
 
 C3 Try to answer both with one tax and you usually get a bad answer to each. So take them one at a time.
 
