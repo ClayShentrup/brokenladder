@@ -1,0 +1,184 @@
+  // ---------- extra helpers ----------
+  const FIR = K.blue, ROSE = K.gold, DEEP = K.orange, RIVER = K.river, MARI = K.mari;
+  const LT = (shadowCol = FIR) => ({ bg: K.cream, fg: K.black, shadowCol });
+  const RO = { bg: ROSE, fg: K.black, shadowCol: K.black };
+  const B = (s, x, y, size, q, out, st = {}) => banner(s, x, y, size, q, Object.assign({}, st, out != null ? { out } : {}));
+
+  // 1. the payment nobody collects
+  function sOpen() {
+    plates([['jam', 0, { z: [1.0, 1.1], x: [-0.2, 0.2] }]], ce('B2') + 0.6);
+    B('every weekday morning', 960, 180, 72, ['B1', 'Every weekday'], c('B2'));
+    stampX('they pay with their time', 960, 880, 84, ['B1', 'with their time'], { out: c('B2') });
+    B('who collects it?', 960, 170, 76, ['B2', 'Nobody collects'], ce('B2', 0.3), { bg: FIR });
+    card(960, 560, 1000, 460, ['B2', 'Not the city'], () => {
+      const L = [['the city', 'Not the city'], ['the bus rider', 'Not the bus'], ['the plumber', 'Not the plumber']];
+      L.forEach(([s, q], i) => { const t = w('B2', q), a = fadeIn(t, 0.2); if (a <= 0) { KC += 2; return; } D(s, 0, -140 + i * 100, 64, { alpha: a }); strikeBar(-260, -140 + i * 100, 260, t + 0.35); });
+      D('it just disappears', 0, 170, 58, { color: DEEP, alpha: fadeIn(w('B2', 'It just'), 0.2) });
+    }, { out: ce('B2', 0.3) });
+  }
+  function sFee() {
+    plates([['pothole', c('B3') - 0.6, { z: [1.0, 1.1] }], ['nocar', c('B4') - 0.3, { z: [1.08, 1.0] }], ['swap', c('B5') - 0.3, { z: [1.0, 1.08] }]], ce('B5') + 0.6);
+    B('the new street fee', 960, 170, 80, ['B3', 'street fee'], c('B4'), { bg: FIR });
+    card(1260, 600, 980, 440, ['B3', 'Twelve dollars'], () => {
+      D('$12 a month', 0, -100, 110, { color: DEEP }); Dm('for a house', 0, -10, 40);
+      D('$8.40', 0, 90, 80, { color: FIR, alpha: fadeIn(w('B3', 'eight dollars'), 0.2) }); Dm('for most apartments', 0, 160, 40, { alpha: fadeIn(w('B3', 'eight dollars'), 0.2) });
+    }, { out: c('B4') });
+    cite('Portland Bureau of Transportation: transportation utility fee, starts January 2027', ['B3', 'January'], c('B4'));
+    B('drive downtown daily: $12', 960, 180, 62, ['B4', 'every day'], c('B5'));
+    B("haven't owned a car in 10 years: $12", 960, 900, 58, ['B4', "haven't owned"], c('B5'), RO);
+    B('collect the first payment', 960, 190, 72, ['B5', 'collect'], ce('B5', 0.2), { bg: FIR });
+    B('delete the second', 960, 890, 84, ['B5', 'delete'], ce('B5', 0.2), RO);
+  }
+  function sTitle() {
+    const t0 = ce('B5') + 0.1;
+    plate('title', t0 - 0.5, t0 + 5.2, { z: [1.08, 1.0] });
+    const a = fadeIn(t0 + 0.3, 0.3);
+    box(0, 90, W, 330, 'rgba(22,22,22,0.88)', a * eOut(prog(T, t0 + 0.2, t0 + 0.6)));
+    D('the portland', 960, 175, 100, { color: K.cream, alpha: fadeIn(t0 + 0.5, 0.25) });
+    D('bargain', 960, 320, 180, { color: '#e88aa0', alpha: fadeIn(t0 + 0.9, 0.25) });
+  }
+
+  // 2. two questions
+  function sFight() {
+    plate('council', c('C1') - 0.6, ce('C1') + 0.6, { z: [1.0, 1.1] });
+    B('portland, 2026: the tax fight', 960, 170, 70, c('C1'), null);
+    card(500, 560, 780, 360, ['C1', 'a higher tax'], () => {
+      Dm('higher tax on big CEO pay gaps', 0, -90, 42, { color: K.grey });
+      D('failed 6–6', 0, 0, 84, { alpha: fadeIn(w('C1', 'failed'), 0.2) }); Dm("on the mayor's tie-breaking vote", 0, 90, 38, { alpha: fadeIn(w('C1', 'tie-breaking'), 0.2) });
+    });
+    card(1420, 560, 780, 360, ['C1', 'Another plan'], () => {
+      Dm('surcharge on big retailers', 0, -90, 42, { color: K.grey });
+      D('1% → 4%', 0, 20, 120, { color: DEEP, alpha: fadeIn(w('C1', 'one percent'), 0.2) });
+    }, { shadow: ROSE });
+    cite('KGW, Dec 16, 2026 · The Chronicle, 2026', ['C1', 'failed']);
+  }
+  function sTwo() {
+    paperBg();
+    D('two different questions', 960, 170, 80, { alpha: fadeIn(c('C2'), 0.3) });
+    const dial = (x, col, q, a1, l1, l2) => { const t = at(q), a = fadeIn(t, 0.25); if (a <= 0) { KC += 3; return; }
+      ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, 510, 170, 0, Math.PI * 2); ctx.fill();
+      ctx.translate(x, 510); ctx.rotate(lerp(-1.9, a1, eOut(prog(T, t, t + 1.2)))); ctx.fillStyle = K.cream; ctx.fillRect(-9, -150, 18, 110); ctx.restore();
+      D(l1, x, 760, 52, { alpha: a }); D(l2, x, 830, 52, { alpha: a, color: col }); };
+    dial(560, FIR, ['C2', 'How do we'], 0.9, 'how do we raise money', 'without doing damage?');
+    dial(1360, DEEP, ['C2', 'who should'], -0.6, 'who should', 'come out ahead?');
+    B('one tax for both = a bad answer to each', 960, 960, 50, ['C3', 'bad answer'], null, { bg: K.black, shadowCol: ROSE });
+  }
+
+  // 3. a good tax
+  function sGood() {
+    plates([['scissors', c('D1') - 0.6, { z: [1.0, 1.1] }], ['lot', c('D2') - 0.3, { z: [1.08, 1.0] }], ['ripple', c('D3') - 0.3, { z: [1.0, 1.1] }], ['jam', c('D5') - 0.3, { z: [1.12, 1.0], x: [0.3, -0.2] }]], ce('D5') + 0.6);
+    B("tax a sale: some sales don't happen", 960, 170, 58, ['D1', 'Tax a sale'], c('D2'));
+    B("tax a paycheck: some work doesn't happen", 960, 280, 52, ['D1', 'Tax a paycheck'], c('D2'), LT());
+    stampX('deadweight loss', 960, 880, 110, ['D1', 'deadweight'], { out: c('D2') });
+    B('the best known answer: tax land value', 960, 170, 62, ['D2', 'land value'], c('D3'), { bg: FIR });
+    B('no trade for it to block', 960, 280, 52, ['D2', 'no trade'], c('D3'), LT());
+    B('Measures 5 & 50: not without Salem', 960, 890, 60, ['D2', 'Measures'], c('D3'), RO);
+    B('or: price a cost you put on others', 960, 170, 64, ['D3', 'a price on'], c('D5'), { bg: FIR });
+    card(1330, 680, 900, 330, ['D4', 'your own delay'], () => {
+      D('your delay: you feel it', 0, -80, 54); D("theirs: you don't", 0, 10, 54, { color: DEEP, alpha: fadeIn(w('D4', 'You don'), 0.2) });
+      Dm('nothing asks you to consider it', 0, 95, 38, { color: K.grey, alpha: fadeIn(w('D4', 'nothing asks'), 0.2) });
+    }, { out: c('D5') });
+    B('we already ration this road', 960, 170, 68, ['D5', 'already ration'], null);
+    stampX('with misery', 960, 860, 130, ['D5', 'with misery']);
+  }
+
+  // 4. the trade
+  function sCharge() {
+    plates([['gantry', c('E1') - 0.6, { z: [1.08, 1.0] }], ['nyc', c('E2') - 0.3, { z: [1.0, 1.1] }], ['clear', c('E3') - 0.3, { z: [1.0, 1.1], x: [-0.2, 0.2] }]], ce('E3') + 0.6);
+    B('so charge for it', 960, 170, 96, ['E1', 'charge for it'], c('E2'), { bg: FIR });
+    card(1330, 640, 900, 400, ['E1', 'A few dollars'], () => {
+      rows([['busiest hours: a few dollars', ['E1', 'A few dollars'], { color: DEEP }], ['nights: free', ['E1', 'Free at night']], ['weekends: free', ['E1', 'free on weekends']]], -380, -100, 56, 100);
+    }, { out: c('E2') });
+    B('new york, year one', 960, 170, 76, ['E2', 'New York'], c('E3'));
+    card(960, 640, 1200, 360, ['E2', 'eleven percent'], () => {
+      D('11% fewer vehicles', 0, -70, 96, { color: FIR }); D('$550 million raised', 0, 70, 76, { alpha: fadeIn(w('E2', 'half a billion'), 0.2) });
+    }, { out: c('E3') });
+    cite('MTA / Governor of New York, Jan 5, 2026', ['E2', 'eleven'], c('E3'));
+    B('shift an hour', 480, 190, 62, ['E3', 'shift their trip'], null, LT());
+    B('take a bus that moves', 1330, 190, 62, ['E3', 'take a bus'], null, { bg: RIVER });
+    B('or pay a few dollars for a clear road', 960, 910, 60, ['E3', 'clear road'], null, RO);
+  }
+  function sSwap() {
+    paperBg();
+    D('the trade', 960, 140, 80, { alpha: fadeIn(c('E4'), 0.3) });
+    const bar = (y, wd, col, q, lab, val) => { const t = at(q), u = eOut(prog(T, t, t + 0.8)); if (u <= 0) { KC += 3; return; }
+      D(lab, 620, y, 50, { align: 'right', alpha: u }); box(660, y - 55, wd * u, 110, col); frame(660, y - 55, wd * u, 110, K.black, 4); D(val, 690 + wd * u, y, 70, { align: 'left', alpha: clamp(u * 2 - 1) }); };
+    bar(360, 56 * 15, FIR, ['E4', 'fifty-six'], 'rush-hour charge', '$56M');
+    bar(530, 47 * 15, ROSE, ['E4', 'forty-seven'], 'street fee', 'up to $47M');
+    if (T > w('E5', 'take the second')) strikeBar(200, 530, 660 + 47 * 15, w('E5', 'take the second')); else KC++;
+    stampX('swap them', 960, 780, 140, ['E5', 'swap them']);
+    B("the difference: cameras & billing", 960, 930, 48, ['E5', 'left over'], null, LT());
+    cite("proposal's own estimate, FY2030 · PBOT", ['E4', 'proposal']);
+  }
+  function sSave() {
+    plates([['mailbox', c('E6') - 0.6, { z: [1.0, 1.1] }], ['paving', c('E7') - 0.3, { z: [1.06, 1.0] }]], ce('E7') + 0.6);
+    card(1370, 440, 900, 520, ['E6', 'The house saves'], () => {
+      D('$144 a year', 0, -170, 104, { color: FIR }); Dm('back to a house', 0, -80, 42);
+      D('about $100', 0, 30, 84, { color: DEEP, alpha: fadeIn(w('E6', 'about a hundred'), 0.2) }); Dm('back to most apartments', 0, 110, 42, { alpha: fadeIn(w('E6', 'about a hundred'), 0.2) });
+      Dm('less with utility bill assistance', 0, 200, 34, { color: K.grey, alpha: fadeIn(w('E6', 'already get help'), 0.2) });
+    }, { out: c('E7') });
+    B('a flat fee bites small paychecks hardest', 960, 900, 54, ['E6', 'bigger bite'], c('E7'), RO);
+    B('and the streets still get fixed', 960, 180, 76, c('E7'), null, { bg: FIR });
+  }
+
+  // 5. who pays
+  function sWho() {
+    plates([['aide', c('F1') - 0.6, { z: [1.0, 1.1] }], ['card', c('F2') - 0.3, { z: [1.0, 1.08] }], ['suburb', c('F3') - 0.3, { z: [1.1, 1.0] }], ['border', c('F4') - 0.3, { z: [1.0, 1.08] }], ['gantry', w('F4', "can't move", -0.3), { z: [1.0, 1.08] }]], ce('F4') + 0.6);
+    B('the person with no choice', 960, 180, 76, ['F1', 'no choice'], c('F2'));
+    B('has to be across the river at 8', 960, 890, 58, ['F1', 'across the river'], c('F2'), LT());
+    B('exempt', 960, 180, 110, ['F2', 'exempt'], c('F3'), { bg: FIR });
+    B('Oregon Health Plan · SNAP', 960, 320, 64, ['F2', 'Oregon Health'], c('F3'), LT());
+    B('prove your income once', 960, 890, 64, ['F2', 'once'], c('F3'), RO);
+    B('many rush-hour drivers live outside the city', 960, 180, 58, ['F3', 'outside the city'], c('F4'));
+    B('the household fee never reaches them', 960, 890, 58, ['F3', 'never reaches'], c('F4'), RO);
+    const cut = w('F4', "can't move", -0.3);
+    card(960, 250, 1340, 330, ['F4', 'four percent'], () => {
+      D('the 4% surcharge', 0, -95, 64, { color: DEEP });
+      Dm('exempt: groceries, medicine', 0, -15, 42, { alpha: fadeIn(w('F4', 'Groceries'), 0.2) }); Dm('taxed: detergent, diapers', 0, 45, 42, { alpha: fadeIn(w('F4', 'detergent'), 0.2) });
+      Dm('not in Beaverton. not in Clackamas County.', 0, 110, 42, { color: FIR, alpha: fadeIn(w('F4', 'Beaverton doesn'), 0.2) });
+    }, { out: cut });
+    cite('Portland Clean Energy Fund FAQ: SNAP-eligible groceries and medicine exempt', ['F4', 'Groceries'], cut);
+    stampX("you can't move a bridge", 960, 860, 104, ['F4', "can't move"]);
+  }
+
+  // 6. the law
+  function sLaw() {
+    plates([['mailbox', c('G1') - 0.6, { z: [1.08, 1.0] }], ['law', c('G2') - 0.3, { z: [1.0, 1.1] }], ['paving', c('G3') - 0.3, { z: [1.0, 1.08] }], ['salem', c('G4') - 0.3, { z: [1.08, 1.0] }]], ce('G4') + 0.6);
+    B('why not just mail everyone a check?', 960, 180, 64, ['G1', 'mail everyone'], c('G2'));
+    card(960, 560, 1500, 420, ['G2', 'money from'], () => {
+      Dm('Oregon Constitution, Article IX, Section 3a', 0, -140, 40, { color: K.grey });
+      Dm('money from charges on driving "shall be used', 0, -60, 46); Dm('exclusively" for "public highways, roads, streets"', 0, 5, 46);
+      D('cash rebates: likely ineligible', 0, 120, 64, { color: DEEP, alpha: fadeIn(w('G2', 'cash rebates'), 0.2) });
+    }, { out: c('G3') });
+    cite('Equitable Mobility Task Force, meeting 9 summary (ODOT interpretation), Oct 2020', ['G2', 'materials'], c('G3'));
+    B('road money → roads', 960, 180, 88, ['G3', 'Road money'], c('G4'), { bg: FIR });
+    B('flat fee → gone', 960, 890, 88, ['G3', 'goes away'], c('G4'), RO);
+    B('want the check too? ask Salem', 960, 180, 68, ['G4', 'ask Salem'], null);
+    B('same trip: unblock the land value tax', 960, 900, 56, ['G4', 'land value'], null, { bg: FIR });
+  }
+
+  // 7. close
+  function sEnd() {
+    const t0 = c('H1') - 0.6;
+    plate('close', t0, ce('H2') + 6, { z: [1.12, 1.0] });
+    B("you're paying for rush hour now", 960, 180, 72, ['H1', 'paying for rush'], c('H2'));
+    B('in time', 620, 880, 84, ['H1', 'You pay in time'], c('H2'), LT());
+    B('and on your utility bill', 1280, 880, 64, ['H1', 'on your utility'], c('H2'), RO);
+    const a = fadeIn(c('H2') - 0.1, 0.4);
+    if (a > 0) {
+      box(0, 300, W, 420, 'rgba(22,22,22,0.88)', a);
+      D('charge for rush hour.', 960, 410, 96, { color: K.cream, alpha: fadeIn(w('H2', 'Charge for'), 0.3) });
+      D('give everyone back the fee.', 960, 530, 96, { color: '#e88aa0', alpha: fadeIn(w('H2', 'give people'), 0.3) });
+      M('the portland bargain', 960, 655, 38, { color: K.cream, alpha: fadeIn(ce('H2', 0.4), 0.4) });
+    } else KC += 3;
+  }
+
+  // ---------- assembly ----------
+  function buildScenes() {
+    const S = (id, draw, paper = false, lead = 0.6) => ({ start: Math.max(0, c(id) - lead), draw, paper });
+    SCN = [{ start: 0, draw: sOpen }, S('B3', sFee), { start: ce('B5') - 0.1, draw: sTitle }, S('C1', sFight), S('C2', sTwo, true), S('D1', sGood), S('E1', sCharge), S('E4', sSwap, true), S('E6', sSave), S('F1', sWho), S('G1', sLaw), S('H1', sEnd)];
+    const E = [];
+    SCN.slice(1).forEach((s) => E.push({ name: 'cut', t: s.start + 0.05 }));
+    E.push({ name: 'title', t: ce('B5') + 0.3 });
+    EVENTS = E.sort((a, b) => a.t - b.t);
+  }

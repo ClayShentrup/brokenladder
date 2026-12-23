@@ -1,0 +1,148 @@
+{
+ "title": "the portland bargain",
+ "subtitle": "",
+ "series": "portland",
+ "voice": {
+  "elevenlabs": "cgSgspJ2msm6clMCkdW9",
+  "elevenlabs_name": "Jessica"
+ },
+ "lines": [
+  {
+   "id": "B1",
+   "text": "Every weekday morning, tens of thousands of drivers in Portland pay for the same thing. They pay with their time.",
+   "say": "[warmly] Every weekday morning, tens of thousands of drivers in Portland pay for the same thing. They pay with their time."
+  },
+  {
+   "id": "B2",
+   "text": "And here's the strange part. Nobody collects that payment. Not the city. Not the bus rider stuck in the same traffic. Not the plumber who's late to your house. It just disappears."
+  },
+  {
+   "id": "B3",
+   "text": "Meanwhile, the city can't afford to fix the road they're sitting on. So starting in January twenty twenty-seven, it's adding a street fee to your utility bill. Twelve dollars a month for a house, eight dollars and forty cents for most apartments."
+  },
+  {
+   "id": "B4",
+   "text": "You pay it whether you drive downtown every day at eight, or you haven't owned a car in ten years."
+  },
+  {
+   "id": "B5",
+   "text": "This is a proposal to collect the first payment, and delete the second one.",
+   "say": "[warmly] This is a proposal to collect the first payment, and delete the second one.",
+   "gap": 4.8
+  },
+  {
+   "id": "C1",
+   "text": "Portland spent twenty twenty-six fighting over taxes. In December, a higher tax on companies with very high CEO pay failed on the mayor's tie-breaking vote. Another plan would raise the city's one percent surcharge on big retailers to four percent."
+  },
+  {
+   "id": "C2",
+   "text": "Those fights mix up two different questions. How do we raise money without doing damage? And who should come out ahead?",
+   "say": "[calmly] Those fights mix up two different questions. How do we raise money without doing damage? And who should come out ahead?"
+  },
+  {
+   "id": "C3",
+   "text": "Try to answer both with one tax and you usually get a bad answer to each. So take them one at a time.",
+   "gap": 1.7
+  },
+  {
+   "id": "D1",
+   "text": "Most taxes discourage something useful. Tax a sale, and some sales don't happen. Tax a paycheck, and some work doesn't happen. That lost value goes to nobody. Economists call it deadweight loss."
+  },
+  {
+   "id": "D2",
+   "text": "The best known way around it is a tax on land value. The bill is the same whatever you do with the land, so there's no trade for it to block. But Oregon's property tax limits, Measures 5 and 50, stop a city from adopting one on its own."
+  },
+  {
+   "id": "D3",
+   "text": "There's another kind of good tax: a price on a cost you're already putting on somebody else."
+  },
+  {
+   "id": "D4",
+   "text": "When you drive into downtown at rush hour, you slow down everyone behind you. You feel your own delay. You don't feel theirs, and nothing asks you to consider it."
+  },
+  {
+   "id": "D5",
+   "text": "So the road fills until the wait is miserable enough to turn people away. We already ration that road. We just ration it with misery, which pays for nothing.",
+   "say": "[matter-of-fact] So the road fills until the wait is miserable enough to turn people away. We already ration that road. We just ration it with misery, which pays for nothing.",
+   "gap": 1.7
+  },
+  {
+   "id": "E1",
+   "text": "So charge for it. A few dollars to drive into the central city at the busiest hours. Free at night, free on weekends."
+  },
+  {
+   "id": "E2",
+   "text": "New York started doing this in January twenty twenty-five. In the first year, about eleven percent fewer vehicles came in, and it raised more than half a billion dollars."
+  },
+  {
+   "id": "E3",
+   "text": "A lot of drivers would shift their trip by an hour, or take a bus that finally moves. The ones who still need that hour, like the plumber, get a clear road for a few dollars."
+  },
+  {
+   "id": "E4",
+   "text": "The proposal estimates this would raise about fifty-six million dollars a year. The new street fee is expected to raise up to forty-seven million.",
+   "gap": 1.2
+  },
+  {
+   "id": "E5",
+   "text": "So swap them. Turn on the first one, and take the second one off everybody's bill. What's left over can help cover the cameras and the billing.",
+   "say": "[warmly] So swap them. Turn on the first one, and take the second one off everybody's bill. What's left over can help cover the cameras and the billing."
+  },
+  {
+   "id": "E6",
+   "text": "The house saves a hundred forty-four dollars a year. Most apartments save about a hundred. A flat fee takes a bigger bite out of a small paycheck than a big one, so dropping it does the opposite. If you already get help with your utility bill, you'd save less, because your fee starts out smaller."
+  },
+  {
+   "id": "E7",
+   "text": "And the streets still get fixed.",
+   "gap": 1.7
+  },
+  {
+   "id": "F1",
+   "text": "The obvious worry is the person who has no choice. The home health aide who has to be across the river at eight."
+  },
+  {
+   "id": "F2",
+   "text": "So exempt people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again.",
+   "say": "[matter-of-fact] So exempt people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again."
+  },
+  {
+   "id": "F3",
+   "text": "And a good share of the people driving in at rush hour live outside the city. They wear down the same streets, and the new household fee never reaches them, because they don't get a Portland utility bill at home."
+  },
+  {
+   "id": "F4",
+   "text": "Compare that with the four percent surcharge. Groceries and medicine are exempt, but detergent and diapers aren't. Beaverton doesn't have it, and neither does Clackamas County. Wherever stores pass it on, some of those sales leave. You can't move the west end of the Hawthorne Bridge to Beaverton.",
+   "gap": 1.7
+  },
+  {
+   "id": "G1",
+   "text": "Now, you might ask why not just mail everyone a check."
+  },
+  {
+   "id": "G2",
+   "text": "In principle, great. But Oregon's constitution says money from charges on driving has to be spent on roads. Portland's own materials list cash rebates as a likely ineligible use.",
+   "say": "[calmly] In principle, great. But Oregon's constitution says money from charges on driving has to be spent on roads. Portland's own materials list cash rebates as a likely ineligible use."
+  },
+  {
+   "id": "G3",
+   "text": "Cutting the street fee gets you to nearly the same place without asking a judge. Road money goes to roads, and the flat charge that was going to pay for those roads goes away."
+  },
+  {
+   "id": "G4",
+   "text": "And if Portland wants the check too, it can ask Salem to send voters an amendment. The same trip could fix the rule that blocks a land value tax.",
+   "gap": 1.7
+  },
+  {
+   "id": "H1",
+   "text": "Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time, and starting in January twenty twenty-seven, you pay on your utility bill too.",
+   "say": "[warmly] Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time, and starting in January twenty twenty-seven, you pay on your utility bill too."
+  },
+  {
+   "id": "H2",
+   "text": "The bargain is simple. Charge for the one thing Portland has too much of at eight in the morning. Then give people back the fee that everyone pays, no matter how they get around.",
+   "say": "[warmly] The bargain is simple. Charge for the one thing Portland has too much of at eight in the morning. Then give people back the fee that everyone pays, no matter how they get around.",
+   "gap": 6
+  }
+ ]
+}

@@ -52,6 +52,6 @@ if __name__ == '__main__':
     while todo:
         ready = [n for n in todo if all(d in done or d not in todo and os.path.exists(f(d)) for d in deps(n))]
         if not ready: print('unresolvable', todo); break
-        with ThreadPoolExecutor(4) as ex:
+        with ThreadPoolExecutor(8) as ex:
             for n, r in ex.map(make, ready): print(n, r, flush=True); done.add(n)
         todo = [n for n in todo if n not in ready]

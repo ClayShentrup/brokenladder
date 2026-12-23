@@ -3,7 +3,7 @@
 working title: "portland already charges you for traffic"
 A/B: "delete the street fee" / "the tax cut hiding in rush hour"
 
-draft 1. about 1,200 words, roughly 8 minutes. voice: friendly american female (see auditions). tone tags: [warmly], [calmly], [matter-of-fact], [measured]. never [dryly] or [deadpan].
+final. voice: jessica (elevenlabs). tone tags: [warmly], [calmly], [matter-of-fact], [measured]. never [dryly] or [deadpan].
 
 palette: douglas-fir green `#1f4d3a`, dusty rose `#cf5673`, slate river blue `#3f6480`, ink `#161616`, newsprint cream `#f0e7d4`, rare marigold `#e0a526`.
 
@@ -27,7 +27,7 @@ B5 This is a proposal to collect the first payment, and delete the second one.
 
 ## 2. two questions, one mess
 
-C1 Portland has spent the year fighting over taxes. In December, a tax on companies with very high CEO pay failed on the mayor's tie-breaking vote. Now there's a plan to raise the city's one percent surcharge on big retailers to four percent.
+C1 Portland spent twenty twenty-six fighting over taxes. In December, a higher tax on companies with very high CEO pay failed on the mayor's tie-breaking vote. Another plan would raise the city's one percent surcharge on big retailers to four percent.
 
 C2 Those fights mix up two different questions. How do we raise money without doing damage? And who should come out ahead?
 
@@ -49,15 +49,15 @@ D5 So the road fills until the wait is miserable enough to turn people away. We 
 
 E1 So charge for it. A few dollars to drive into the central city at the busiest hours. Free at night, free on weekends.
 
-E2 New York started doing this in January twenty twenty-five. Fewer cars came in, and the trips that were left got faster.
+E2 New York started doing this in January twenty twenty-five. In the first year, about eleven percent fewer vehicles came in, and it raised more than half a billion dollars.
 
 E3 A lot of drivers would shift their trip by an hour, or take a bus that finally moves. The ones who still need that hour, like the plumber, get a clear road for a few dollars.
 
 E4 The proposal estimates this would raise about fifty-six million dollars a year. The new street fee is expected to raise up to forty-seven million.
 
-E5 So swap them. Turn on the first one, and take the second one off everybody's bill.
+E5 So swap them. Turn on the first one, and take the second one off everybody's bill. What's left over can help cover the cameras and the billing.
 
-E6 The house saves a hundred forty-four dollars a year. Most apartments save about a hundred. A flat fee takes a bigger bite out of a small paycheck than a big one, so dropping it does the opposite.
+E6 The house saves a hundred forty-four dollars a year. Most apartments save about a hundred. A flat fee takes a bigger bite out of a small paycheck than a big one, so dropping it does the opposite. If you already get help with your utility bill, you'd save less, because your fee starts out smaller.
 
 E7 And the streets still get fixed.
 
@@ -69,7 +69,7 @@ F2 So exempt people already enrolled in the Oregon Health Plan or SNAP. They've 
 
 F3 And a good share of the people driving in at rush hour live outside the city. They wear down the same streets, and the new household fee never reaches them, because they don't get a Portland utility bill at home.
 
-F4 Compare that with the four percent surcharge. Beaverton doesn't have it. Neither does Clackamas. When the same detergent costs less ten minutes away, some of those sales leave. You can't move the west end of the Hawthorne Bridge to Beaverton.
+F4 Compare that with the four percent surcharge. Groceries and medicine are exempt, but detergent and diapers aren't. Beaverton doesn't have it, and neither does Clackamas County. Wherever stores pass it on, some of those sales leave. You can't move the west end of the Hawthorne Bridge to Beaverton.
 
 ## 6. the part about the law
 
@@ -83,7 +83,7 @@ G4 And if Portland wants the check too, it can ask Salem to send voters an amend
 
 ## 7. close
 
-H1 Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time, and starting in January, you pay on your utility bill too.
+H1 Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time, and starting in January twenty twenty-seven, you pay on your utility bill too.
 
 H2 The bargain is simple. Charge for the one thing Portland has too much of at eight in the morning. Then give people back the fee that everyone pays, no matter how they get around.
 
