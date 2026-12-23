@@ -107,7 +107,7 @@
     bar(530, 47 * 15, ROSE, ['E4', 'forty-seven'], 'street fee', 'up to $47M');
     if (T > w('E5', 'take the second')) strikeBar(200, 530, 660 + 47 * 15, w('E5', 'take the second')); else KC++;
     stampX('swap them', 960, 780, 140, ['E5', 'swap them']);
-    B("the difference: cameras & billing", 960, 930, 48, ['E5', 'left over'], null, LT());
+    B('whatever is left: more for streets', 960, 930, 48, ['E5', 'left after'], null, LT());
     cite("proposal's own estimate, FY2030 · PBOT", ['E4', 'proposal']);
   }
   function sSave() {
@@ -143,7 +143,7 @@
 
   // 6. the law
   function sLaw() {
-    plates([['mailbox', c('G1') - 0.6, { z: [1.08, 1.0] }], ['law', c('G2') - 0.3, { z: [1.0, 1.1] }], ['paving', c('G3') - 0.3, { z: [1.0, 1.08] }], ['salem', c('G4') - 0.3, { z: [1.08, 1.0] }]], ce('G4') + 0.6);
+    plates([['mailbox', c('G1') - 0.6, { z: [1.08, 1.0] }], ['law', c('G2') - 0.3, { z: [1.0, 1.1] }], ['paving', c('G3') - 0.3, { z: [1.0, 1.08] }]], ce('G3') + 0.6);
     B('why not just mail everyone a check?', 960, 180, 64, ['G1', 'mail everyone'], c('G2'));
     card(960, 560, 1500, 420, ['G2', 'money from'], () => {
       Dm('Oregon Constitution, Article IX, Section 3a', 0, -140, 40, { color: K.grey });
@@ -151,10 +151,57 @@
       D('cash rebates: likely ineligible', 0, 120, 64, { color: DEEP, alpha: fadeIn(w('G2', 'cash rebates'), 0.2) });
     }, { out: c('G3') });
     cite('Equitable Mobility Task Force, meeting 9 summary (ODOT interpretation), Oct 2020', ['G2', 'materials'], c('G3'));
-    B('road money → roads', 960, 180, 88, ['G3', 'Road money'], c('G4'), { bg: FIR });
-    B('flat fee → gone', 960, 890, 88, ['G3', 'goes away'], c('G4'), RO);
-    B('want the check too? ask Salem', 960, 180, 68, ['G4', 'ask Salem'], null);
-    B('same trip: unblock the land value tax', 960, 900, 56, ['G4', 'land value'], null, { bg: FIR });
+    B('road money → roads', 960, 180, 88, ['G3', 'Road money'], null, { bg: FIR });
+    B('flat fee → gone', 960, 890, 88, ['G3', 'goes away'], null, RO);
+  }
+
+  // parking, and the check
+  function sPark() {
+    plates([['curb', c('P1') - 0.6, { z: [1.08, 1.0] }], ['stalls', c('P3') - 0.3, { z: [1.0, 1.08] }]], ce('P4') + 0.6);
+    B('want a check? use parking money', 960, 170, 66, ['P1', 'Parking'], c('P2'), { bg: FIR });
+    B('priced too low, so always full', 960, 170, 64, ['P2', 'too low'], c('P3'));
+    stampX('a space open on every block', 960, 890, 74, ['P2', 'a space or two'], { out: c('P3') });
+    B('a flat monthly charge per stall', 960, 170, 64, ['P3', 'flat monthly'], null, { bg: FIR });
+    B('the closest thing to a land tax', 960, 280, 54, ['P3', 'closest'], c('P4'), LT());
+    card(960, 760, 1000, 260, ['P4', 'thirty-seven'], () => { D('$37 million a year', 0, -25, 100, { color: DEEP }); Dm("proposal's estimate, FY2030", 0, 75, 36, { color: K.grey }); });
+  }
+  function sCheck() {
+    plate('check', c('K1') - 0.6, ce('K3') + 0.6, { z: [1.0, 1.1] });
+    card(960, 540, 1000, 330, ['K1', 'About seventy'], () => { D('about $70 a year', 0, -45, 110, { color: FIR }); D('every household', 0, 75, 60); }, { out: c('K2') });
+    card(960, 540, 1500, 560, c('K2'), () => {
+      const row = (y, a, q, lab, x, col) => { const t = fadeIn(w('K2', q), 0.25); if (t <= 0) { KC += 2; return; } D(lab, -660, y, 54, { align: 'left', alpha: t, color: K.grey }); D(a, 660, y, 64, { align: 'right', alpha: t, color: col }); };
+      row(-170, '$101 + $70 = $171', 'An apartment', 'apartment', 0, DEEP);
+      row(-40, '$144 + $70 = $214', 'A house', 'house', 0, FIR);
+      box(-660, 50, 1320, 6, K.black, fadeIn(w('K2', 'before whatever'), 0.2));
+      Dm('street fee saved + check, per year', 0, 110, 42, { alpha: fadeIn(w('K2', 'before whatever'), 0.2) });
+      Dm('before rush-hour and parking charges', 0, 180, 42, { color: DEEP, alpha: fadeIn(w('K2', 'before whatever'), 0.2) });
+    }, { out: c('K3') });
+    B('same check for everybody', 960, 200, 80, ['K3', 'same check'], null, { bg: FIR });
+    B('no income test, no cliff', 960, 890, 76, ['K3', 'no income test'], null, RO);
+  }
+  function sRepairs() {
+    plates([['ramp', c('S1') - 0.6, { z: [1.0, 1.08] }], ['condo', c('S3') - 0.3, { z: [1.0, 1.1] }]], ce('S3') + 0.6);
+    B('two repairs', 960, 170, 100, ['S1', 'two repairs'], c('S2'));
+    card(1330, 640, 980, 440, ['S2', 'up to a hundred'], () => {
+      Dm('city business tax, 2027', 0, -160, 40, { color: K.grey });
+      D('$100,000 in sales: exempt', 0, -80, 56);
+      D('$100,001: tax on it all', 0, 15, 60, { color: DEEP, alpha: fadeIn(w('S2', 'one dollar over'), 0.2) });
+      Dm('(its whole net income)', 0, 80, 36, { alpha: fadeIn(w('S2', 'whole net'), 0.2) });
+      D('make the cliff a ramp', 0, 160, 54, { color: FIR, alpha: fadeIn(w('S2', 'ramp'), 0.2) });
+    }, { out: c('S3') });
+    cite('City of Portland, business license tax exemption (Council, April 2026)', ['S2', 'exempt'], c('S3'));
+    B('the affordable condo rule, after 9 years', 960, 170, 60, ['S3', 'affordable housing rule'], null);
+    stampX('3 condos', 960, 860, 150, ['S3', 'three affordable']);
+    cite('Sightline Institute, 2025-2026', ['S3', 'three affordable']);
+  }
+  function sFine() {
+    plates([['desk', c('V1') - 0.6, { z: [1.0, 1.08] }], ['salem', c('V2') - 0.3, { z: [1.08, 1.0] }]], ce('V2') + 0.6);
+    card(960, 560, 1500, 520, ['V1', 'The dollar'], () => {
+      D('before anyone votes', 0, -190, 50, { color: K.grey });
+      rows([["figures are the proposal's estimates", ['V1', 'estimates']], ["the city hasn't run them", ['V1', "hasn't run"]], ['charge first, then drop the fee', ['V1', 'up and running']], ['city lawyers sign off', ['V1', 'city lawyers']]], -620, -100, 58, 95);
+    }, { out: c('V2') });
+    B('one more piece needs Salem', 960, 170, 68, ['V2', 'needs Salem'], null);
+    B('let cities tax land value', 960, 890, 78, ['V2', 'tax land value'], null, { bg: FIR });
   }
 
   // 7. close
@@ -167,8 +214,8 @@
     const a = fadeIn(c('H2') - 0.1, 0.4);
     if (a > 0) {
       box(0, 300, W, 420, 'rgba(22,22,22,0.88)', a);
-      D('charge for rush hour.', 960, 410, 96, { color: K.cream, alpha: fadeIn(w('H2', 'Charge for'), 0.3) });
-      D('give everyone back the fee.', 960, 530, 96, { color: '#e88aa0', alpha: fadeIn(w('H2', 'give people'), 0.3) });
+      D('charge for rush hour and parking.', 960, 410, 88, { color: K.cream, alpha: fadeIn(w('H2', 'Charge for'), 0.3) });
+      D('return the fee, and send a check.', 960, 530, 88, { color: '#e88aa0', alpha: fadeIn(w('H2', 'give everyone'), 0.3) });
       M('the portland bargain', 960, 655, 38, { color: K.cream, alpha: fadeIn(ce('H2', 0.4), 0.4) });
     } else KC += 3;
   }
@@ -176,7 +223,7 @@
   // ---------- assembly ----------
   function buildScenes() {
     const S = (id, draw, paper = false, lead = 0.6) => ({ start: Math.max(0, c(id) - lead), draw, paper });
-    SCN = [{ start: 0, draw: sOpen }, S('B3', sFee), { start: ce('B5') - 0.1, draw: sTitle }, S('C1', sFight), S('C2', sTwo, true), S('D1', sGood), S('E1', sCharge), S('E4', sSwap, true), S('E6', sSave), S('F1', sWho), S('G1', sLaw), S('H1', sEnd)];
+    SCN = [{ start: 0, draw: sOpen }, S('B3', sFee), { start: ce('B5') - 0.1, draw: sTitle }, S('C1', sFight), S('C2', sTwo, true), S('D1', sGood), S('E1', sCharge), S('E4', sSwap, true), S('E6', sSave), S('G1', sLaw), S('P1', sPark), S('K1', sCheck), S('S1', sRepairs), S('F1', sWho), S('V1', sFine), S('H1', sEnd)];
     const E = [];
     SCN.slice(1).forEach((s) => E.push({ name: 'cut', t: s.start + 0.05 }));
     E.push({ name: 'title', t: ce('B5') + 0.3 });

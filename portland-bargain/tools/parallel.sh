@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/.."; R=$PWD
 DUR=$(OUTDIR=$R/out node tools/render.cjs --stills 0 2>/dev/null | grep -o 'duration [0-9.]*' | cut -d' ' -f2)
 rm -rf out/w; for i in 0 1 2; do mkdir -p out/w/$i
-  OUTDIR=$R/out/w/$i node tools/render.cjs --from $((i*120)) --to $([ $i = 2 ] && echo $DUR || echo $(((i+1)*120))) --out p.mp4 > out/w/$i/log 2>&1 & done; wait
+  OUTDIR=$R/out/w/$i node tools/render.cjs --from $((i*165)) --to $([ $i = 2 ] && echo $DUR || echo $(((i+1)*165))) --out p.mp4 > out/w/$i/log 2>&1 & done; wait
 cp out/w/0/captions.srt out/captions.srt
 for i in 0 1 2; do echo "file 'w/$i/p.mp4'"; done > out/list.txt
 G=$(grep -o 'gain [-0-9.]*' out/w/0/log | cut -d' ' -f2)

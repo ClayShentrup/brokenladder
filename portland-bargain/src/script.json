@@ -85,8 +85,8 @@
   },
   {
    "id": "E5",
-   "text": "So swap them. Turn on the first one, and take the second one off everybody's bill. What's left over can help cover the cameras and the billing.",
-   "say": "[warmly] So swap them. Turn on the first one, and take the second one off everybody's bill. What's left over can help cover the cameras and the billing."
+   "text": "So swap them. Turn on the first one, and take the second one off everybody's bill. Whatever's left after running it goes to the streets too.",
+   "say": "[warmly] So swap them. Turn on the first one, and take the second one off everybody's bill. Whatever's left after running it goes to the streets too."
   },
   {
    "id": "E6",
@@ -95,6 +95,68 @@
   {
    "id": "E7",
    "text": "And the streets still get fixed.",
+   "gap": 1.7
+  },
+  {
+   "id": "G1",
+   "text": "Now, you might ask why not just mail everyone a check with that money."
+  },
+  {
+   "id": "G2",
+   "text": "In principle, great. But Oregon's constitution says money from charges on driving has to be spent on roads. Portland's own materials list cash rebates as a likely ineligible use.",
+   "say": "[calmly] In principle, great. But Oregon's constitution says money from charges on driving has to be spent on roads. Portland's own materials list cash rebates as a likely ineligible use."
+  },
+  {
+   "id": "G3",
+   "text": "Cutting the street fee keeps you inside that rule. Road money goes to roads, and the flat charge that was going to pay for those roads goes away.",
+   "gap": 1.7
+  },
+  {
+   "id": "P1",
+   "text": "If you want a check, you need money that isn't road money. That's the second piece. Parking.",
+   "say": "[warmly] If you want a check, you need money that isn't road money. That's the second piece. Parking.",
+   "gap": 1.3
+  },
+  {
+   "id": "P2",
+   "text": "A busy curb is the same problem in miniature. The price is too low at the busy times, so it's always full, and people circle. The proposal adjusts meter prices until there's usually a space or two open on every block."
+  },
+  {
+   "id": "P3",
+   "text": "And it puts a flat monthly charge on each stall in commercial surface lots. Some of the best land in the city is holding parked cars, and this is the closest Portland may be able to get to a land tax on its own."
+  },
+  {
+   "id": "P4",
+   "text": "Together, the proposal estimates thirty-seven million dollars a year."
+  },
+  {
+   "id": "K1",
+   "text": "That pays for the check. About seventy dollars a year for every household.",
+   "say": "[warmly] That pays for the check. About seventy dollars a year for every household."
+  },
+  {
+   "id": "K2",
+   "text": "Add it up. An apartment that saves about a hundred dollars on the street fee and gets seventy back is about a hundred seventy ahead, before whatever it pays at rush hour or the curb. A house, about two hundred fourteen."
+  },
+  {
+   "id": "K3",
+   "text": "And everybody gets the same check. There's no income test, so there's no point where earning a little more takes it away.",
+   "say": "[calmly] And everybody gets the same check. There's no income test, so there's no point where earning a little more takes it away.",
+   "gap": 1.7
+  },
+  {
+   "id": "S1",
+   "text": "The third piece is two repairs."
+  },
+  {
+   "id": "S2",
+   "text": "In twenty twenty-seven, a Portland business with up to a hundred thousand dollars in sales is exempt from the city's business tax. Go one dollar over, and it owes tax on its whole net income. The proposal turns that cliff into a ramp.",
+   "gap": 1.3
+  },
+  {
+   "id": "S3",
+   "text": "And in nine years, Portland's affordable housing rule for new condo buildings has produced three affordable condos. Three. The proposal would fix that rule.",
+   "say": "[matter-of-fact] And in nine years, Portland's affordable housing rule for new condo buildings has produced three affordable condos. Three. The proposal would fix that rule.",
    "gap": 1.7
   },
   {
@@ -116,21 +178,13 @@
    "gap": 1.7
   },
   {
-   "id": "G1",
-   "text": "Now, you might ask why not just mail everyone a check."
+   "id": "V1",
+   "text": "A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge has to be up and running before the fee can come off. And city lawyers need to sign off on the details.",
+   "say": "[calmly] A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge has to be up and running before the fee can come off. And city lawyers need to sign off on the details."
   },
   {
-   "id": "G2",
-   "text": "In principle, great. But Oregon's constitution says money from charges on driving has to be spent on roads. Portland's own materials list cash rebates as a likely ineligible use.",
-   "say": "[calmly] In principle, great. But Oregon's constitution says money from charges on driving has to be spent on roads. Portland's own materials list cash rebates as a likely ineligible use."
-  },
-  {
-   "id": "G3",
-   "text": "Cutting the street fee gets you to nearly the same place without asking a judge. Road money goes to roads, and the flat charge that was going to pay for those roads goes away."
-  },
-  {
-   "id": "G4",
-   "text": "And if Portland wants the check too, it can ask Salem to send voters an amendment. The same trip could fix the rule that blocks a land value tax.",
+   "id": "V2",
+   "text": "There's one more piece, and it needs Salem. Ask lawmakers to send voters an amendment that lets cities tax land value. It's still the best tax there is, and right now, Portland isn't allowed to use it.",
    "gap": 1.7
   },
   {
@@ -140,8 +194,8 @@
   },
   {
    "id": "H2",
-   "text": "The bargain is simple. Charge for the one thing Portland has too much of at eight in the morning. Then give people back the fee that everyone pays, no matter how they get around.",
-   "say": "[warmly] The bargain is simple. Charge for the one thing Portland has too much of at eight in the morning. Then give people back the fee that everyone pays, no matter how they get around.",
+   "text": "The bargain is simple. Charge for the two things Portland keeps running out of, road space in the morning and parking at the curb. Then give everyone back the street fee, and a check on top.",
+   "say": "[warmly] The bargain is simple. Charge for the two things Portland keeps running out of, road space in the morning and parking at the curb. Then give everyone back the street fee, and a check on top.",
    "gap": 6
   }
  ]

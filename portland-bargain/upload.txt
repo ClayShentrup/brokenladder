@@ -8,20 +8,23 @@ the tax cut hiding in rush hour
 DESCRIPTION
 starting in january 2027, portland adds a flat street fee to utility bills: $12 a month for a house, $8.40 for most apartments. you pay it whether you drive downtown every day or haven't owned a car in ten years.
 
-meanwhile, tens of thousands of drivers pay for rush hour with their time, and nobody collects a dime of it.
+meanwhile, tens of thousands of drivers pay for rush hour with their time, and nobody collects it.
 
-the portland bargain swaps them. charge a few dollars to drive into the central city at the busiest hours, exempt people on the oregon health plan or snap, and take the street fee off everybody's bill. the streets still get fixed.
+the portland bargain charges a few dollars to drive into the central city at the busiest hours, and uses that road money to take the street fee off everybody's bill. it prices parking so there's a space open on every block, and uses that money to send every household about $70 a year. it also fixes a cliff in the city business tax and a condo rule that has produced three affordable condos in nine years.
 
-the $56 million revenue figure is the proposal's own estimate for fiscal year 2030, not a city forecast.
+the revenue figures ($56 million and $37 million a year) are the proposal's own estimates for fiscal year 2030, not city forecasts. the legal details need city attorney review.
 
 CHAPTERS
 0:00 the payment nobody collects
 0:54 two questions, one mess
 1:30 what a good tax looks like
 2:34 the trade
-3:47 who pays
-4:37 why not just mail a check?
-5:18 the bargain
+3:47 why not a check?
+4:16 parking, and the check
+5:30 two repairs
+6:05 who pays
+6:55 the fine print
+7:26 the bargain
 
 SOURCES
 the proposal: https://sites.google.com/view/theportlandbargain/full-page-embed
@@ -34,8 +37,12 @@ oregon constitution, article IX, section 3a: https://www.oregonlegislature.gov/b
 portland equitable mobility task force, meeting 9 summary (oct 2020): https://www.portland.gov/transportation/equitable-mobility-taskforce/documents/meeting-9-summary/download
 how toll money can be spent, odot: https://www.oregon.gov/odot/About/FundingLibrary/Oregon's%20Constitutional%20Framework.pdf
 
+business license tax exemption, city of portland: https://www.portland.gov/council/districts/4/mitch-green/fair-share-tax-faq
+condo rule and SB 1521, sightline institute: https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/
+local tax limits, ORS 317A.158: https://oregon.public.law/statutes/ors_317a.158
+
 TAGS
-portland, portland oregon, congestion pricing, transportation utility fee, street fee, pbot, portland city council, pdx new deal, fair share tax, pcef, land value tax, measure 5, pigouvian tax, deadweight loss, trimet, urban economics, tax policy, rush hour
+portland, portland oregon, congestion pricing, transportation utility fee, street fee, parking reform, pbot, portland city council, pdx new deal, fair share tax, pcef, land value tax, measure 5, pigouvian tax, deadweight loss, trimet, urban economics, tax policy, rush hour
 
 CATEGORY
 News & Politics

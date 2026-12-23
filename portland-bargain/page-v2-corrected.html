@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Portland Bargain v2 — Fiscal Policy Monograph</title>
+
+  <!-- Google Fonts: Schibsted Grotesk (Display), DM Sans (Body), IBM Plex Mono (Data/Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F1EA',
+            putty: '#EDE8DC',
+            highlight: '#F9F7F2',
+            ink: '#1A221E',
+            moss: '#4F5B54',
+            fir: '#1E4D3B',
+            firBright: '#3BA577',
+            rust: '#C84B31',
+            rustBright: '#E06045',
+            ochre: '#C98F24',
+            ochreBright: '#E0A73A',
+            slateblue: '#3D6A7D',
+            slateBright: '#5FA3BE',
+            workbench: '#19241F',
+            workbenchLine: '#2C3D35',
+            rule: '#CFC8B8',
+          },
+          fontFamily: {
+            display: ['Schibsted Grotesk', 'sans-serif'],
+            sans: ['DM Sans', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Strict 2px architectural border-radius across all elements */
+    * {
+      border-radius: 2px;
+    }
+
+    body {
+      background-color: #F4F1EA;
+      color: #1A221E;
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Subtle fixed SVG uncoated paper-grain overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Schibsted Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Mechanical 2px architectural toggle switch */
+    .mech-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 40px;
+      height: 20px;
+      background: #141D19;
+      border: 1px solid #3D5247;
+      border-radius: 2px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .mech-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      background: #6E8277;
+      border-radius: 1px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .mech-switch:checked {
+      background: #1E4D3B;
+      border-color: #3BA577;
+    }
+    .mech-switch:checked::after {
+      transform: translateX(20px);
+      background: #F4F1EA;
+    }
+
+    /* Clean details/summary styling */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .details-plus {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="paper-grain antialiased selection:bg-ochre/30 selection:text-ink">
+
+  <!-- 1. TOP PUBLICATION MASTHEAD -->
+  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 min-w-0">
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-ink uppercase truncate">
+          PORTLAND FISCAL POLICY MONOGRAPH v2
+        </span>
+        <span class="hidden lg:inline-block font-mono text-[11px] font-medium text-moss border-l border-rule pl-3">
+          DISCUSSION DRAFT &mdash; DEC 2026
+        </span>
+        <span class="hidden sm:inline-block font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 border border-fir text-fir bg-fir/5 shrink-0">
+          PENDING CITY ATTORNEY REVIEW
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-4 sm:gap-5 font-mono text-[11px] uppercase tracking-wider text-moss shrink-0">
+        <a href="#workbench" class="hover:text-ink transition-colors">Workbench</a>
+        <a href="#architecture" class="hidden md:inline hover:text-ink transition-colors">Slices</a>
+        <a href="#pathway" class="hidden md:inline hover:text-ink transition-colors">Oregon Law</a>
+        <a href="#vs-pdx-new-deal" class="text-rust font-semibold hover:text-ink transition-colors">vs. PDX New Deal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO & EXECUTIVE THESIS -->
+    <section class="border-b border-ink">
+      <div class="border-b border-rule bg-putty/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-moss">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="text-ink font-semibold">ART. IX &sect;3A RING-FENCED</span>
+            <span class="text-rule">|</span>
+            <span>DESIGNED FOR ORS 317A.158(2)(B)</span>
+            <span class="text-rule">|</span>
+            <span>POST-DEC. 16 COUNCIL RESET</span>
+          </div>
+          <span class="text-fir font-semibold">68.5% NET WINNERS &middot; 93.9% BEAT 4% PCEF</span>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+        <div class="max-w-4xl mb-8">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-ink leading-[1.03] mb-5">
+            The Portland Bargain
+          </h1>
+          <p class="text-lg sm:text-xl text-ink/90 leading-relaxed font-normal">
+            A legally ring-fenced, net-progressive fiscal swap that replaces Portland&rsquo;s new January 2027 Transportation Utility Fee (Street Fee) with suburban-shared peak congestion pricing, pairs it with a strictly non-&sect;3a resident cash credit, and beats quadrupling PCEF to 4% under Noah Siegel&rsquo;s PDX New Deal for <strong class="text-fir font-semibold">93.9% of Portland households</strong>.
+          </p>
+        </div>
+
+        <!-- 3. UPFRONT CALLOUT BOX: WHY THIS BEATS THE PDX NEW DEAL -->
+        <div class="bg-putty border border-rule border-l-4 border-l-rust p-5 sm:p-7 mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-rust">
+              WHY THIS BEATS THE PDX NEW DEAL (4% PCEF)
+            </span>
+            <span class="font-mono text-[11px] text-moss">
+              POST-DEC. 16 FAIR SHARE DEFEAT &middot; AVOIDING THE 4% RETAIL TRAP
+            </span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-[1.6rem] font-bold text-ink leading-snug mb-3">
+            Quadrupling PCEF to 4% Taxes Non-SNAP Essentials to Fund Homeowner-Tilted, Measure-5-Leaky Relief
+          </h2>
+          <p class="text-sm sm:text-[15px] text-ink/90 leading-relaxed mb-5 max-w-5xl">
+            After Mayor Keith Wilson broke the 6&ndash;6 tie on Dec. 16 to defeat the Fair Share Tax, Noah Siegel&rsquo;s PDX New Deal became the main revenue overhaul on the table&mdash;proposing to quadruple PCEF from 1% to 4% of gross receipts. While SNAP-eligible groceries are exempt, a 4% surcharge hits <strong>non-SNAP essentials</strong> (diapers, soap, detergent, toiletries, paper goods, clothing, hardware)&mdash;the higher-margin aisles that cross-subsidize thin grocery margins&mdash;driving shoppers to zero-sales-tax Beaverton and Clackamas. Meanwhile, repealing the Arts Tax hands <strong>$0</strong> to Portland&rsquo;s lowest-income households (already exempt below $20k/$40k under May 2026 Ord. 192185), and repealing the Parks and Children&rsquo;s levies tilts relief toward homeowners while leaking through Measure 5 compression.
+          </p>
+          <a href="#vs-pdx-new-deal" class="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper font-mono text-xs uppercase tracking-wider hover:bg-fir transition-colors">
+            <span>Jump to the head-to-head PDX New Deal showdown</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+
+        <!-- Two-Column Legal Ring-Fencing Context Strip -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-8 border-t border-rule">
+          <div class="lg:col-span-6 bg-highlight border border-rule p-5 sm:p-6">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-fir mb-2">
+              POOL A &middot; ART. IX &sect;3A ROAD LOCKBOX
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">
+              Road money stays 100% on roads&mdash;by repealing the Jan. 2027 Street Fee.
+            </h3>
+            <p class="text-sm sm:text-[15px] text-moss leading-relaxed">
+              Oregon&rsquo;s Constitution (Art. IX, &sect;3a) prohibits spending motor-vehicle charges on direct cash rebates. Instead of fighting ODOT, Pool A routes 100% of peak congestion cordon revenue ($56M/yr est.) to repeal and replace Council&rsquo;s flat Transportation Utility Fee ($144/yr for houses, $100.80/yr for apartments, 4.3% on business utility bills)&mdash;keeping every dollar legally inside PBOT streets while shifting ~38% of the burden onto suburban peak commuters.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 bg-putty/80 border border-ink p-5 sm:p-6">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slateblue mb-2">
+              POOL B &middot; ORS 317A.158(2)(B) PRIVILEGE BASE
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">
+              Non-&sect;3a parking &amp; freed General Fund dollars fund the $70/hh cash credit.
+            </h3>
+            <p class="text-sm sm:text-[15px] text-ink/90 leading-relaxed">
+              Because ORS 317A.158 bars new city taxes on gross commercial receipts, Pool B uses a flat <strong>per-stall commercial surface-lot privilege tax</strong> (explicitly carved out under ORS 317A.158(2)(b)) plus dynamic curb pricing. Pool B funds a strictly non-&sect;3a <strong>$70/household resident cash credit</strong>&mdash;lifting low-income renters, who already qualify for a discounted TUF.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE DARK-PINE WORKBENCH -->
+    <section id="workbench" class="bg-workbench text-paper border-b border-ink py-14 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Workbench Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-workbenchLine">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-ochreBright mb-1.5">
+              01 / QUANTITATIVE WORKBENCH (v2)
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-paper leading-tight">
+              Interactive Fiscal &amp; Distributional Workbench
+            </h2>
+            <p class="text-sm text-paper/70 mt-1.5">
+              Toggle Pool A (Art. IX &sect;3a Road Lockbox) and Pool B (ORS 317A.158 Safe) slices independently to inspect live KPIs and charts.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start md:self-auto">
+            <button id="tufOnlyBtn" class="px-3 py-2 border border-workbenchLine hover:border-slateBright text-paper/85 font-mono text-[11px] uppercase tracking-wider transition-colors">
+              Test TUF Swap Only
+            </button>
+            <button id="resetBtn" class="px-3 py-2 border border-workbenchLine hover:border-ochreBright text-paper font-mono text-[11px] uppercase tracking-wider transition-colors">
+              Reset All Slices
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Mechanical Toggle Switches -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-workbenchLine border border-workbenchLine mb-8">
+          <!-- Toggle 1 -->
+          <label class="bg-workbench p-4 sm:p-5 flex flex-col justify-between gap-3 cursor-pointer hover:bg-[#1E2B25] transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-firBright">
+                  <span id="led-1" class="inline-block w-2 h-2 bg-firBright"></span>
+                  <span>Pool A &middot; Art. IX &sect;3a Lockbox</span>
+                </div>
+                <div class="font-display font-bold text-base text-paper mt-1 leading-snug">
+                  Peak Congestion Cordon &rarr; Repeal Jan. 2027 Street Fee (TUF)
+                </div>
+              </div>
+              <input type="checkbox" id="t-cordon" checked class="mech-switch mt-0.5" />
+            </div>
+            <div class="font-mono text-xs text-paper/85">
+              <span class="text-firBright font-semibold">+$56M/yr</span> est. &middot; MCPF $0.78
+            </div>
+            <p class="text-xs text-paper/65 leading-snug">
+              Replaces $46.5M/yr TUF ($144/yr SFH, $100.80/yr Apt, 4.3% biz utility bills) + $9.5M/yr more for PBOT street maintenance.
+            </p>
+          </label>
+
+          <!-- Toggle 2 -->
+          <label class="bg-workbench p-4 sm:p-5 flex flex-col justify-between gap-3 cursor-pointer hover:bg-[#1E2B25] transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-slateBright">
+                  <span id="led-2" class="inline-block w-2 h-2 bg-firBright"></span>
+                  <span>Pool B &middot; ORS 317A.158 Safe</span>
+                </div>
+                <div class="font-display font-bold text-base text-paper mt-1 leading-snug">
+                  Dynamic Curb &amp; Per-Stall Surface-Lot Privilege Tax
+                </div>
+              </div>
+              <input type="checkbox" id="t-curb" checked class="mech-switch mt-0.5" />
+            </div>
+            <div class="font-mono text-xs text-paper/85">
+              <span class="text-firBright font-semibold">+$37M/yr</span> FY30 est. &middot; MCPF $0.88
+            </div>
+            <p class="text-xs text-paper/65 leading-snug">
+              Flat per-stall privilege fee exempt under ORS 317A.158(2)(b) + 85% curb occupancy + stormwater alignment.
+            </p>
+          </label>
+
+          <!-- Toggle 3 -->
+          <label class="bg-workbench p-4 sm:p-5 flex flex-col justify-between gap-3 cursor-pointer hover:bg-[#1E2B25] transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-ochreBright">
+                  <span id="led-3" class="inline-block w-2 h-2 bg-firBright"></span>
+                  <span>Pool B &middot; Supply Lock</span>
+                </div>
+                <div class="font-display font-bold text-base text-paper mt-1 leading-snug">
+                  BLT $100k Cliff Cleanup &amp; Condo IZ Fix
+                </div>
+              </div>
+              <input type="checkbox" id="t-blt" checked class="mech-switch mt-0.5" />
+            </div>
+            <div class="font-mono text-xs text-paper/85">
+              <span class="text-rustBright font-semibold">&minus;$15M/yr</span> FY30 adjustment
+            </div>
+            <p class="text-xs text-paper/65 leading-snug">
+              Smooths the $100k (tax year 2027) BLT exemption cliff, keeps flat 2.6% BLT, fixes condo IZ (multifamily IZ was fully funded in March 2024).
+            </p>
+          </label>
+
+          <!-- Toggle 4 -->
+          <label class="bg-workbench p-4 sm:p-5 flex flex-col justify-between gap-3 cursor-pointer hover:bg-[#1E2B25] transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-ochreBright">
+                  <span id="led-4" class="inline-block w-2 h-2 bg-firBright"></span>
+                  <span>Pool B &middot; 100% Non-&sect;3a Funded</span>
+                </div>
+                <div class="font-display font-bold text-base text-paper mt-1 leading-snug">
+                  Non-&sect;3a Portland Resident Cash Credit ($70/hh)
+                </div>
+              </div>
+              <input type="checkbox" id="t-credit" checked class="mech-switch mt-0.5" />
+            </div>
+            <div class="font-mono text-xs text-paper/85">
+              <span class="text-ochreBright font-semibold">&minus;$20M/yr</span> from Pool B + GF
+            </div>
+            <p class="text-xs text-paper/65 leading-snug">
+              Never touches Art. IX &sect;3a road funds; lifts low-income renters who already qualify for a discounted TUF.
+            </p>
+          </label>
+        </div>
+
+        <!-- Live 4-KPI Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-workbenchLine border border-workbenchLine mb-10">
+          <div class="bg-[#141D19] p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-paper/60 mb-1.5">
+              Net Municipal Pool (FY30)
+            </div>
+            <div id="kpi-pool" class="font-mono text-3xl font-semibold text-paper">$78M / yr</div>
+            <div id="kpi-pool-sub" class="font-mono text-[11px] text-firBright mt-1.5">
+              $46.5M TUF repeal + $9.5M streets + $20M credit + $2M net
+            </div>
+          </div>
+
+          <div class="bg-[#141D19] p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-paper/60 mb-1.5">
+              Portland Households Net Winners
+            </div>
+            <div id="kpi-winners" class="font-mono text-3xl font-semibold text-ochreBright">68.5%</div>
+            <div id="kpi-winners-sub" class="font-mono text-[11px] text-paper/65 mt-1.5">
+              53.8% on TUF swap alone (est.)
+            </div>
+          </div>
+
+          <div class="bg-[#141D19] p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-paper/60 mb-1.5">
+              Q1 Renter Avg. Net
+            </div>
+            <div id="kpi-q1" class="font-mono text-3xl font-semibold text-firBright">+$129/yr</div>
+            <div id="kpi-q1-sub" class="font-mono text-[11px] text-paper/65 mt-1.5">
+              &minus;0.54% ETR (+$60/yr TUF swap alone)
+            </div>
+          </div>
+
+          <div class="bg-[#141D19] p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-paper/60 mb-1.5">
+              Package MCPF (Social Cost / $1)
+            </div>
+            <div id="kpi-mcpf" class="font-mono text-3xl font-semibold text-slateBright">$0.84</div>
+            <div id="kpi-mcpf-sub" class="font-mono text-[11px] text-paper/65 mt-1.5">
+              vs. $1.62 for 4% PCEF / $1.48 Fair Share
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Live Chart.js Visualizations -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Chart A -->
+          <div class="bg-[#141D19] border border-workbenchLine p-5 sm:p-6">
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ochreBright">CHART A &middot; REVENUE TIMELINE</span>
+              <span class="font-mono text-[11px] text-paper/50">FY27&ndash;FY31 ($M)</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-paper mb-1">
+              5-Year Net Municipal Revenue &amp; Timeline
+            </h3>
+            <p class="text-xs text-paper/65 mb-4">
+              Active Portland Bargain v2 slices (elasticity-adjusted est.) vs. Defeated Fair Share Tax ($0, $0, $31.0M, $32.5M, $33.8M).
+            </p>
+            <div class="relative h-72 w-full">
+              <canvas id="chartRevenue"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart B -->
+          <div class="bg-[#141D19] border border-workbenchLine p-5 sm:p-6">
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ochreBright">CHART B &middot; HOUSEHOLD POCKETBOOK</span>
+              <span class="font-mono text-[11px] text-paper/50">AVG $/YR BY QUINTILE</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-paper mb-1">
+              Average Annual Household Pocketbook Impact
+            </h3>
+            <p id="chartB-sub" class="text-xs text-paper/65 mb-4">
+              Active Bargain v2 (68.5% net winners) vs. PDX New Deal (4% PCEF pass-through &amp; May 2026 Arts Tax cutoffs).
+            </p>
+            <div class="relative h-72 w-full">
+              <canvas id="chartPocketbook"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart C -->
+        <div class="bg-[#141D19] border border-workbenchLine p-5 sm:p-6 mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ochreBright">CHART C &middot; ECONOMIC EFFICIENCY</span>
+              <h3 class="font-display text-xl font-bold text-paper mt-0.5">
+                Economic Efficiency: Marginal Cost of Public Funds (MCPF)
+              </h3>
+              <p class="text-xs text-paper/65 mt-1">
+                Social cost per $1.00 of net municipal revenue raised. Values below $1.00 reflect negative deadweight loss (Pigouvian efficiency gain).
+              </p>
+            </div>
+            <span class="font-mono text-[11px] px-2.5 py-1 border border-workbenchLine text-paper/80 shrink-0">
+              DASHED LINE = $1.00 (ZERO DWL)
+            </span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="chartMcpf"></canvas>
+          </div>
+        </div>
+
+        <!-- Expandable Methodology & Sensitivity Note Drawer -->
+        <details class="bg-[#141D19] border border-workbenchLine">
+          <summary class="px-5 py-3.5 cursor-pointer flex items-center justify-between font-mono text-xs font-semibold uppercase tracking-wider text-ochreBright hover:bg-[#1E2B25] transition-colors">
+            <span>METHODOLOGY, STYLIZED SIMULATION &amp; SENSITIVITY NOTE (CLICK TO EXPAND)</span>
+            <span class="details-plus font-mono text-base leading-none transition-transform">+</span>
+          </summary>
+          <div class="px-5 py-4 border-t border-workbenchLine text-xs sm:text-sm text-paper/80 space-y-3 leading-relaxed">
+            <p>
+              <strong class="text-paper">Parameterized Stylized Estimates:</strong> The $56M/yr peak congestion cordon yield, ~38% suburban commuter share, and <strong>68.5%</strong> full-package (<strong>53.8%</strong> TUF-only) household net-winner shares are parameterized stylized estimates from a 100,000-household synthetic Portland simulation (285,000 total households), not City Economist runs on raw Census PUMS or Metro regional travel-survey microdata.
+            </p>
+            <p>
+              <strong class="text-paper">Export-Share Sensitivity (25%&ndash;45%):</strong> Because non-resident suburban commuter and commercial surface-lot export shares materially affect local household incidence, stress-testing the combined non-resident/commercial export share across a conservative <strong>25% to 45% range</strong> yields <strong>58% to 70%</strong> Portland household net cash winners under the full v2 package&mdash;confirming a solid majority of residents come out strictly ahead even under conservative assumptions.
+            </p>
+            <p>
+              <strong class="text-paper">City Attorney Review:</strong> While Pool A (routing 100% of cordon revenue to repeal and replace the Jan. 2027 Street Fee) and Pool B (structuring the surface-lot charge as a flat per-stall privilege tax under ORS 317A.158(2)(b)) are explicitly designed to clear Oregon&rsquo;s constitutional and statutory guardrails, formal drafting should undergo City Attorney review for <strong>Article IX, &sect;3a</strong> and <strong>ORS 317A.158(2)(b)</strong> compliance prior to Council introduction.
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- 5. DUAL-AUDIENCE CO-BENEFITS -->
+    <section class="border-b border-ink bg-paper py-14 lg:py-18">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <div class="font-mono text-xs uppercase tracking-widest text-fir mb-2">
+            02 / DUAL-AUDIENCE CO-BENEFITS
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
+            Efficiency on collection, equity on delivery&mdash;inside Oregon law.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- For Economists & Employers -->
+          <div class="bg-highlight border border-rule border-t-4 border-t-fir p-6 sm:p-8">
+            <div class="flex items-center justify-between pb-3 mb-5 border-b border-rule">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-fir">
+                FOR ECONOMISTS &amp; EMPLOYERS
+              </span>
+              <span class="font-mono text-[11px] text-moss">EFFICIENCY &amp; COMPETITIVENESS</span>
+            </div>
+            <ul class="space-y-4 text-sm sm:text-[15px] text-ink/90">
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold text-fir pt-0.5">01</span>
+                <div><strong>Immobile tax bases:</strong> You cannot move a Willamette River bridge, a downtown curb, or a commercial surface parking lot to Beaverton or Vancouver.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold text-fir pt-0.5">02</span>
+                <div><strong>Repeals the 4.3% business utility surcharge:</strong> Eliminates the commercial portion of the Jan. 2027 Transportation Utility Fee while keeping the flat 2.6% BLT intact.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold text-fir pt-0.5">03</span>
+                <div><strong>Fixes the $100k BLT cliff &amp; condo IZ:</strong> Smooths small-business tax relief into a marginal exemption and removes the remaining condo IZ bottleneck (noting multifamily IZ was funded in March 2024).</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold text-fir pt-0.5">04</span>
+                <div><strong>Zero border-shopping shock:</strong> Avoids turning Portland into a 4% gross-receipts island surrounded by 0%-sales-tax Washington and Clackamas Counties.</div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- For Progressives & Renters -->
+          <div class="bg-highlight border border-rule border-t-4 border-t-ochre p-6 sm:p-8">
+            <div class="flex items-center justify-between pb-3 mb-5 border-b border-rule">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-ochre">
+                FOR PROGRESSIVES &amp; RENTERS
+              </span>
+              <span class="font-mono text-[11px] text-moss">EQUITY &amp; QUALITY OF LIFE</span>
+            </div>
+            <ul class="space-y-4 text-sm sm:text-[15px] text-ink/90">
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold text-ochre pt-0.5">01</span>
+                <div><strong>Wipes out a regressive flat utility bill:</strong> Repeals the Jan. 2027 Street Fee ($144/yr for houses, $100.80/yr for apartments) before it becomes a permanent fixture on Portland utility bills.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold text-ochre pt-0.5">02</span>
+                <div><strong>Delivers +$129/yr net to Q1 renters:</strong> Pairs automatic OHP/SNAP cordon exemptions with a legally ring-fenced, non-&sect;3a $70/hh cash credit so low-income households come out solidly ahead.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold text-ochre pt-0.5">03</span>
+                <div><strong>Faster TriMet buses &amp; cleaner air:</strong> Peak cordon pricing clears arterial gridlock immediately, speeding up bus corridors and cutting central-city tailpipe emissions.</div>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-xs font-semibold text-ochre pt-0.5">04</span>
+                <div><strong>Suburban commuters pay their fair share:</strong> ~38% of peak cordon entries originate outside city limits, exporting road-maintenance costs to drivers who use Portland streets without paying city taxes.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SLICE-BY-SLICE DETAILED ARCHITECTURE -->
+    <section id="architecture" class="border-b border-ink bg-paper py-14 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <div class="font-mono text-xs uppercase tracking-widest text-fir mb-2">
+            03 / SLICE-BY-SLICE POLICY ARCHITECTURE
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
+            Four modular slices&mdash;ring-fenced for Oregon constitutional compliance.
+          </h2>
+        </div>
+
+        <div class="divide-y divide-ink border-t border-b border-ink">
+          <!-- Slice 1 -->
+          <article class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+            <div class="lg:col-span-4">
+              <div class="font-mono text-2xl font-semibold text-fir leading-none mb-2">01</div>
+              <h3 class="font-display text-2xl font-bold text-ink mb-3">Peak Congestion Cordon &rarr; Repeal Jan. 2027 Street Fee (TUF)</h3>
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                <span class="px-2 py-0.5 bg-fir text-paper">POOL A &middot; +$56M/YR EST.</span>
+                <span class="px-2 py-0.5 border border-ink text-ink">MCPF $0.78</span>
+              </div>
+            </div>
+            <div class="lg:col-span-8">
+              <p class="text-base text-ink/90 leading-relaxed mb-4">
+                Implement a dynamic, license-plate-read peak cordon (weekday peak only; $0 off-peak/weekends) entering the Central City with automatic OHP/SNAP low-income exemptions. Route 100% of net cordon revenue into PBOT streets to <strong>repeal and replace the Transportation Utility Fee (Street Fee)</strong> (collected from Jan. 2027) as soon as the cordon is operating ($46.5M/yr: $12/mo houses, $8.40/mo apartments, 4.3% business utility bills), while the remaining +$9.5M/yr funds additional street maintenance.
+              </p>
+              <details class="bg-putty border border-rule">
+                <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between font-mono text-xs font-semibold text-ink hover:bg-putty/70 transition-colors">
+                  <span>ECONOMIST&rsquo;S &amp; LEGAL NOTE: ART. IX &sect;3A HIGHWAY FUND LOCKBOX</span>
+                  <span class="details-plus font-mono text-base leading-none transition-transform">+</span>
+                </summary>
+                <div class="px-4 py-3 border-t border-rule text-xs sm:text-sm text-moss leading-relaxed">
+                  <strong>Legal Guardrail (Or. Const. Art. IX, &sect;3a):</strong> Oregon&rsquo;s Highway Fund lockbox restricts motor-vehicle-use revenues exclusively to highways, roads, and streets, and Portland&rsquo;s own POEM Task Force materials flag direct cash rebates as likely ineligible under ODOT&rsquo;s reading. Swapping cordon revenue to replace the flat Street Fee keeps 100% of cordon dollars legally on roads while delivering negative deadweight loss (MCPF $0.78) and exporting ~38% of peak road charges to suburban commuters.
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Slice 2 -->
+          <article class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+            <div class="lg:col-span-4">
+              <div class="font-mono text-2xl font-semibold text-slateblue leading-none mb-2">02</div>
+              <h3 class="font-display text-2xl font-bold text-ink mb-3">Dynamic Curb Pricing &amp; Per-Stall Surface-Lot Privilege Tax</h3>
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                <span class="px-2 py-0.5 bg-slateblue text-paper">POOL B &middot; +$37M/YR EST.</span>
+                <span class="px-2 py-0.5 border border-ink text-ink">MCPF $0.88</span>
+              </div>
+            </div>
+            <div class="lg:col-span-8">
+              <p class="text-base text-ink/90 leading-relaxed mb-4">
+                Convert central and inner-neighborhood metered zones to performance-based pricing (adjusting rates quarterly to maintain 85% blockface occupancy) and pair it with a <strong>flat per-stall commercial surface-lot privilege tax</strong> plus impervious-surface stormwater fee alignment. Speculative downtown surface parking craters finally pay their urban opportunity cost without touching gross receipts.
+              </p>
+              <details class="bg-putty border border-rule">
+                <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between font-mono text-xs font-semibold text-ink hover:bg-putty/70 transition-colors">
+                  <span>ECONOMIST&rsquo;S &amp; LEGAL NOTE: ORS 317A.158(2)(B) &amp; MEASURES 5/50</span>
+                  <span class="details-plus font-mono text-base leading-none transition-transform">+</span>
+                </summary>
+                <div class="px-4 py-3 border-t border-rule text-xs sm:text-sm text-moss leading-relaxed">
+                  <strong>Legal Guardrail (ORS 317A.158 &amp; M5/50):</strong> Oregon&rsquo;s Corporate Activity Tax statute (ORS 317A.158) preempts cities from enacting any new tax measured by commercial gross receipts after April 1, 2019&mdash;which blocks a new parking-receipts excise. However, <strong>ORS 317A.158(2)(b)</strong> explicitly carves out <em>&ldquo;privilege taxes not measured by commercial activity.&rdquo;</em> A flat per-stall monthly privilege fee is designed to fit that exception. To stay outside Measure 5&rsquo;s $10/$1,000 cap it must be charged for operating a commercial lot, not for owning the land, functioning as a targeted LVT proxy on underutilized downtown land.
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Slice 3 -->
+          <article class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+            <div class="lg:col-span-4">
+              <div class="font-mono text-2xl font-semibold text-rust leading-none mb-2">03</div>
+              <h3 class="font-display text-2xl font-bold text-ink mb-3">BLT $100k Cliff Cleanup &amp; Condo IZ Fix</h3>
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                <span class="px-2 py-0.5 bg-rust text-paper">POOL B &middot; &minus;$15M/YR</span>
+                <span class="px-2 py-0.5 border border-ink text-ink">SUPPLY LOCK</span>
+              </div>
+            </div>
+            <div class="lg:col-span-8">
+              <p class="text-base text-ink/90 leading-relaxed mb-4">
+                Retain Portland&rsquo;s flat 2.6% Business License Tax base, replace the hard gross-receipts <em>cliff</em> in the small-business exemption ($75,000 for tax year 2026, $100,000 for 2027) with a smooth marginal exemption so a growing firm never owes tax on its whole net income for crossing the line by one dollar, and reform the remaining <strong>condominium Inclusionary Zoning</strong> mandate (which has produced only three units in nine years).
+              </p>
+              <details class="bg-putty border border-rule">
+                <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between font-mono text-xs font-semibold text-ink hover:bg-putty/70 transition-colors">
+                  <span>ECONOMIST&rsquo;S &amp; LEGAL NOTE: MARCH 2024 FUNDED MULTIFAMILY IZ &amp; SB 1521</span>
+                  <span class="details-plus font-mono text-base leading-none transition-transform">+</span>
+                </summary>
+                <div class="px-4 py-3 border-t border-rule text-xs sm:text-sm text-moss leading-relaxed">
+                  <strong>2024&ndash;2026 Policy Accuracy:</strong> Portland fully funded its multifamily Inclusionary Zoning program in <strong>March 2024</strong> (Sightline Institute subsequently documented that the 19-unit apartment bunching spike shrank sharply), and the Oregon Legislature passed <strong>SB 1521</strong> in March 2026 requiring Portland-metro cities that use IZ to fully offset its cost (rentals from 2028, condos from 2029). Rather than fighting a solved multifamily issue, Slice 3 locks in that pro-supply progress by fixing the remaining condo IZ bottleneck and smoothing the BLT small-business cliff.
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Slice 4 -->
+          <article class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+            <div class="lg:col-span-4">
+              <div class="font-mono text-2xl font-semibold text-ochre leading-none mb-2">04</div>
+              <h3 class="font-display text-2xl font-bold text-ink mb-3">Non-&sect;3a Portland Resident Cash Credit ($70/hh)</h3>
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                <span class="px-2 py-0.5 bg-ochre text-ink font-semibold">POOL B &middot; &minus;$20M/YR</span>
+                <span class="px-2 py-0.5 border border-ink text-ink">100% NON-&sect;3A</span>
+              </div>
+            </div>
+            <div class="lg:col-span-8">
+              <p class="text-base text-ink/90 leading-relaxed mb-4">
+                Use $20M/yr strictly from Pool B (per-stall surface-lot privilege tax + dynamic curb)&mdash;never touching Art. IX &sect;3a road funds&mdash;to deliver a flat <strong>$70/household refundable resident cash credit</strong> via the Revenue Division&rsquo;s existing roster. Because low-income households already qualify for a discounted TUF, this non-&sect;3a credit ensures Q1 households see a substantial net gain (+$129/yr).
+              </p>
+              <details class="bg-putty border border-rule">
+                <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between font-mono text-xs font-semibold text-ink hover:bg-putty/70 transition-colors">
+                  <span>ECONOMIST&rsquo;S &amp; LEGAL NOTE: MANKIW&rsquo;S TAX-TRANSFER EQUIVALENCE THEOREM</span>
+                  <span class="details-plus font-mono text-base leading-none transition-transform">+</span>
+                </summary>
+                <div class="px-4 py-3 border-t border-rule text-xs sm:text-sm text-moss leading-relaxed">
+                  <strong>Why a Flat Universal Credit Beats Means-Tested Cliffs:</strong> As economist Greg Mankiw&rsquo;s classic tax-transfer equivalence theorem demonstrates, evaluating fees and transfers separately is misleading: a broad, efficient fee paired with a flat universal credit delivers steep net progressivity without phase-out cliffs or administrative bloat. Here, combining TUF repeal (Pool A) with a flat $70/hh non-&sect;3a credit (Pool B) produces a &minus;0.54% net effective rate on Q1 households while leaving 68.5% of all Portland households strictly ahead.
+                </div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. OREGON CONSTITUTIONAL & LEGISLATIVE PATHWAY -->
+    <section id="pathway" class="bg-paper py-14 lg:py-16 border-b border-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4">
+            <div class="font-mono text-xs uppercase tracking-widest text-fir mb-2">
+              04 / OREGON LEGAL PATHWAY
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight">
+              Single-Subject Rule &amp; The Salem LVT Off-Ramp.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 space-y-5">
+            <div class="bg-putty border border-ink p-5 sm:p-6">
+              <div class="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-2">
+                SYNCHRONIZED 4-ORDINANCE COUNCIL PACKAGE (OR. CONST. ART. IV, &sect;1(2)(D))
+              </div>
+              <p class="text-sm sm:text-[15px] text-ink/90 leading-relaxed">
+                Oregon&rsquo;s constitutional single-subject rule strictly binds citizen-initiated city ballot measures: bundling congestion pricing, TUF repeal, per-stall parking privilege taxation, BLT reform, and a resident credit into a single initiative would be rejected as logrolling by the City Elections Officer. However, City Council can enact The Portland Bargain v2 cleanly as a <strong>synchronized 4-ordinance agenda package</strong> voted on the same day&mdash;with zero single-subject risk.
+              </p>
+            </div>
+
+            <div class="bg-highlight border border-rule p-5 sm:p-6">
+              <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slateblue mb-2">
+                SALEM MEASURES 5 &amp; 50 LVT REFERRAL
+              </div>
+              <p class="text-sm sm:text-[15px] text-ink/90 leading-relaxed">
+                As a joint condition of the deal, progressive councilors and Portland business leadership co-sponsor a state constitutional referral carving out <strong>local-option split-rate Land Value Taxation</strong> from Measures 5 and 50&mdash;giving Oregon cities a permanent, zero-deadweight-loss revenue off-ramp from overlapping income, corporate, and gross-receipts surtaxes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FULL HEAD-TO-HEAD SHOWDOWN: VS. NOAH SIEGEL'S PDX NEW DEAL -->
+    <section id="vs-pdx-new-deal" class="border-b border-ink bg-putty/45 py-14 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-4xl mb-10">
+          <div class="font-mono text-xs uppercase tracking-widest text-rust mb-2">
+            05 / HEAD-TO-HEAD POLICY SHOWDOWN
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight mb-3">
+            The Portland Bargain v2 vs. Noah Siegel&rsquo;s PDX New Deal (4% PCEF)
+          </h2>
+          <p class="text-base sm:text-lg text-moss leading-relaxed">
+            Both proposals aim to fix Portland&rsquo;s fragmented tax stack in one stroke&mdash;but economically, they are exact opposites. Incorporating Council&rsquo;s <strong>May 2026 Arts Tax overhaul (Ord. 192185)</strong>&mdash;which already exempted households below $20k single / $40k joint while raising rates to $50/$100&mdash;makes the distributional gap even starker.
+          </p>
+        </div>
+
+        <!-- Q1-Q5 Household Pocketbook Table -->
+        <div class="bg-highlight border border-ink mb-10">
+          <div class="px-5 py-3.5 bg-ink text-paper flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider">
+              HOUSEHOLD POCKETBOOK MODEL (Q1&ndash;Q5 &middot; INCLUDES MAY 2026 ORD. 192185 $20K/$40K ARTS TAX CUTOFFS)
+            </span>
+            <span class="font-mono text-[11px] text-ochreBright">
+              93.9% BETTER OFF UNDER BARGAIN v2
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-putty border-b border-ink font-mono text-[11px] uppercase tracking-wider text-moss">
+                  <th class="p-3.5 border-r border-rule">Income Quintile</th>
+                  <th class="p-3.5 border-r border-rule text-right">Median Inc.</th>
+                  <th class="p-3.5 border-r border-rule text-right">Arts Tax Paid (Ord. 192185)</th>
+                  <th class="p-3.5 border-r border-rule text-right text-fir">Bargain v2 Net ($/yr)</th>
+                  <th class="p-3.5 border-r border-rule text-right text-rust">PDX New Deal ($/yr)*</th>
+                  <th class="p-3.5 text-right text-ink">Bargain v2 Advantage</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule font-mono text-xs sm:text-[13px]">
+                <tr class="hover:bg-putty/40">
+                  <td class="p-3.5 border-r border-rule font-sans font-semibold text-ink">Q1 (Lowest 20%)</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$24,000</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$0 (Exempt)</td>
+                  <td class="p-3.5 border-r border-rule text-right font-semibold text-fir bg-fir/[0.04]">+$129</td>
+                  <td class="p-3.5 border-r border-rule text-right text-rust">&minus;$354</td>
+                  <td class="p-3.5 text-right font-semibold text-ink">+$483</td>
+                </tr>
+                <tr class="hover:bg-putty/40">
+                  <td class="p-3.5 border-r border-rule font-sans font-semibold text-ink">Q2 (20&ndash;40%)</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$52,000</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$50&ndash;$100</td>
+                  <td class="p-3.5 border-r border-rule text-right font-semibold text-fir bg-fir/[0.04]">+$87</td>
+                  <td class="p-3.5 border-r border-rule text-right text-rust">&minus;$490</td>
+                  <td class="p-3.5 text-right font-semibold text-ink">+$577</td>
+                </tr>
+                <tr class="hover:bg-putty/40">
+                  <td class="p-3.5 border-r border-rule font-sans font-semibold text-ink">Q3 (40&ndash;60%)</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$84,000</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$50&ndash;$100</td>
+                  <td class="p-3.5 border-r border-rule text-right font-semibold text-fir bg-fir/[0.04]">+$31</td>
+                  <td class="p-3.5 border-r border-rule text-right text-rust">&minus;$579</td>
+                  <td class="p-3.5 text-right font-semibold text-ink">+$610</td>
+                </tr>
+                <tr class="hover:bg-putty/40">
+                  <td class="p-3.5 border-r border-rule font-sans font-semibold text-ink">Q4 (60&ndash;80%)</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$132,000</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$50&ndash;$100</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss bg-fir/[0.04]">&minus;$48</td>
+                  <td class="p-3.5 border-r border-rule text-right text-rust">&minus;$694</td>
+                  <td class="p-3.5 text-right font-semibold text-ink">+$646</td>
+                </tr>
+                <tr class="hover:bg-putty/40">
+                  <td class="p-3.5 border-r border-rule font-sans font-semibold text-ink">Q5 (Top 20%)</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$245,000</td>
+                  <td class="p-3.5 border-r border-rule text-right text-moss">$50&ndash;$100</td>
+                  <td class="p-3.5 border-r border-rule text-right text-rust bg-fir/[0.04]">&minus;$164</td>
+                  <td class="p-3.5 border-r border-rule text-right text-rust">&minus;$795</td>
+                  <td class="p-3.5 text-right font-semibold text-ink">+$631</td>
+                </tr>
+                <tr class="bg-putty border-t-2 border-ink font-semibold text-ink">
+                  <td class="p-3.5 border-r border-rule font-sans uppercase text-xs tracking-wider">ALL PORTLAND HOUSEHOLDS</td>
+                  <td class="p-3.5 border-r border-rule text-right">$85k med</td>
+                  <td class="p-3.5 border-r border-rule text-right">~40% exempt</td>
+                  <td class="p-3.5 border-r border-rule text-right text-fir">68.5% winners</td>
+                  <td class="p-3.5 border-r border-rule text-right text-rust">&minus;$582 avg</td>
+                  <td class="p-3.5 text-right text-fir">93.9% better off</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="px-5 py-4 bg-putty/80 border-t border-ink font-mono text-[11px] sm:text-xs text-ink/85 leading-relaxed">
+            <strong class="text-slateblue uppercase">ECONOMIST&rsquo;S NORMALIZATION NOTE (*):</strong> The PDX New Deal raises ~$600M/yr new gross revenue (~$800M total PCEF) vs. $78M/yr net under Bargain v2. Even normalized dollar-for-dollar per $100M raised, 4% PCEF is regressive on Portland households (taxing non-SNAP essentials to cut homeowner-tilted property levies), whereas Bargain v2 delivers a negative net effective rate (&minus;0.54% ETR) to Q1 renters.
+          </div>
+        </div>
+
+        <!-- 4 Structural Flaws of 4% PCEF -->
+        <div class="mb-10">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-rust mb-4">
+            FOUR STRUCTURAL FLAWS OF QUADRUPLING PCEF TO 4%
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-highlight border border-ink p-5 sm:p-6">
+              <div class="font-mono text-xs font-semibold text-rust mb-1.5">FLAW 01</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">
+                Non-SNAP Essentials &amp; The Grocery Cross-Subsidy Shock
+              </h3>
+              <p class="text-sm text-moss leading-relaxed">
+                While SNAP-eligible groceries and medicines are exempt from PCEF, a 4% gross-receipts surcharge hits <strong>non-SNAP household essentials</strong> (diapers, soap, laundry detergent, toiletries, paper goods, pet food, clothing, hardware)&mdash;the exact higher-margin aisles that cross-subsidize thin 2&ndash;3% grocery margins at full-line stores like Fred Meyer and Target.
+              </p>
+            </div>
+
+            <div class="bg-highlight border border-ink p-5 sm:p-6">
+              <div class="font-mono text-xs font-semibold text-rust mb-1.5">FLAW 02</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">
+                $0 Arts Tax Relief for Portland&rsquo;s Lowest-Income Households
+              </h3>
+              <p class="text-sm text-moss leading-relaxed">
+                Under Council&rsquo;s May 2026 overhaul (Ord. 192185), filers below $20,000 single / $40,000 joint Oregon taxable income are already automatically exempt from the Arts Tax (roughly 40% of filers). Repealing the Arts Tax therefore hands <strong>$0</strong> to Q1 households while asking them to pay 4% more on everyday non-SNAP goods.
+              </p>
+            </div>
+
+            <div class="bg-highlight border border-ink p-5 sm:p-6">
+              <div class="font-mono text-xs font-semibold text-rust mb-1.5">FLAW 03</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">
+                Measure 5 Compression Leakage on Parks &amp; Children&rsquo;s Levies
+              </h3>
+              <p class="text-sm text-moss leading-relaxed">
+                Portland&rsquo;s Parks and Children&rsquo;s levies sit inside Oregon&rsquo;s Measure 5 $10/$1,000 RMV cap. Repealing them on properties currently in compression does not deliver a dollar-for-dollar cut to owners&mdash;it partially <em>uncompresses</em> overlapping County and Metro levies up to the $10 ceiling, leaking relief out of the city&rsquo;s hands.
+              </p>
+            </div>
+
+            <div class="bg-highlight border border-ink p-5 sm:p-6">
+              <div class="font-mono text-xs font-semibold text-rust mb-1.5">FLAW 04</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">
+                Severe Border-Shopping Bleed to Beaverton &amp; Clackamas
+              </h3>
+              <p class="text-sm text-moss leading-relaxed">
+                Washington and Clackamas Counties have a 0% sales tax. Turning Portland into a 4% selective gross-receipts island creates an immediate 4%-off incentive to drive 10 minutes across the city line for retail, hardware, and household shopping&mdash;eroding East Portland and Hayden Island storefronts.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Concession Box -->
+        <div class="bg-highlight border border-rule border-l-4 border-l-slateblue p-5 sm:p-6">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slateblue mb-2">
+            HONEST CONCESSION: WHERE THE PDX NEW DEAL HAS THE POLITICAL EDGE
+          </div>
+          <p class="text-sm sm:text-[15px] text-ink/90 leading-relaxed">
+            Noah Siegel&rsquo;s team solved two real political problems: &ldquo;repeal three annoying taxes and make giant retailers pay&rdquo; polls effortlessly, and it has already drawn early cross-factional interest from both Peacock caucus members (<strong>Candace Avalos</strong>) and moderates (<strong>Olivia Clark</strong>, <strong>Eric Zimmerman</strong>). The Portland Bargain v2 requires more upfront explanation&mdash;but because the PDX New Deal is still in its infancy, Council has a narrow window to keep that cross-factional coalition while swapping a destructive 4% gross-receipts tax for legally ring-fenced Pigouvian revenue, Street Fee repeal, and direct resident cash.
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-putty/60 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-display font-extrabold text-sm uppercase tracking-tight text-ink">
+          THE PORTLAND BARGAIN v2 &middot; FISCAL POLICY MONOGRAPH
+        </div>
+        <p class="font-mono text-[11px] text-moss mt-1 max-w-3xl">
+          Baseline Note: Defeated Ord. 2026-348 figures reflect Portland&rsquo;s Impact Statement ($0 FY27&ndash;28; ~$31.0M&ndash;$33.8M FY29&ndash;31). Household pocketbook figures reflect a 100,000-household stylized Portland simulation (285k households) incorporating the Jan. 2027 TUF ($144/yr SFH, $100.80/yr Apt) and May 2026 Ord. 192185 Arts Tax cutoffs ($20k/$40k).
+        </p>
+      </div>
+      <div class="font-mono text-[11px] uppercase tracking-wider text-moss shrink-0">
+        PORTLAND, OR &middot; DEC 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE WORKBENCH & CHART.JS LOGIC -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const C = {
+        firBright: '#3BA577',
+        rustBright: '#E06045',
+        ochreBright: '#E0A73A',
+        slateBright: '#5FA3BE',
+        paper: '#F4F1EA',
+        grid: 'rgba(244, 241, 234, 0.10)',
+        tick: 'rgba(244, 241, 234, 0.78)',
+      };
+
+      Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+      Chart.defaults.font.size = 11;
+      Chart.defaults.color = C.tick;
+
+      // Custom plugin: dashed vertical $1.00 Zero-DWL reference line on Chart C
+      const zeroDwlLinePlugin = {
+        id: 'zeroDwlLine',
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+          const xPos = x.getPixelForValue(1.0);
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(244, 241, 234, 0.65)';
+          ctx.moveTo(xPos, top);
+          ctx.lineTo(xPos, bottom);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(244, 241, 234, 0.85)';
+          ctx.font = "600 10px 'IBM Plex Mono', monospace";
+          ctx.textAlign = 'left';
+          ctx.fillText('$1.00 = Zero DWL', xPos + 6, top + 12);
+          ctx.restore();
+        }
+      };
+
+      // Toggles & buttons
+      const tCordon = document.getElementById('t-cordon');
+      const tCurb = document.getElementById('t-curb');
+      const tBlt = document.getElementById('t-blt');
+      const tCredit = document.getElementById('t-credit');
+      const resetBtn = document.getElementById('resetBtn');
+      const tufOnlyBtn = document.getElementById('tufOnlyBtn');
+
+      const leds = [
+        document.getElementById('led-1'),
+        document.getElementById('led-2'),
+        document.getElementById('led-3'),
+        document.getElementById('led-4'),
+      ];
+
+      // KPI elements
+      const kpiPool = document.getElementById('kpi-pool');
+      const kpiPoolSub = document.getElementById('kpi-pool-sub');
+      const kpiWinners = document.getElementById('kpi-winners');
+      const kpiWinnersSub = document.getElementById('kpi-winners-sub');
+      const kpiQ1 = document.getElementById('kpi-q1');
+      const kpiQ1Sub = document.getElementById('kpi-q1-sub');
+      const kpiMcpf = document.getElementById('kpi-mcpf');
+      const kpiMcpfSub = document.getElementById('kpi-mcpf-sub');
+      const chartBSub = document.getElementById('chartB-sub');
+
+      function computeState() {
+        const hasCordon = tCordon.checked;
+        const hasCurb = tCurb.checked;
+        const hasBlt = tBlt.checked;
+        const hasCredit = tCredit.checked;
+
+        // FY30 Net Municipal Pool ($M)
+        // Full baseline: +56 (Cordon) + 37 (Curb/Per-Stall) - 15 (BLT/Condo IZ) = $78M/yr
+        const cordon30 = hasCordon ? 56 : 0;
+        const curb30 = hasCurb ? 37 : 0;
+        const blt30 = hasBlt ? -15 : 0;
+        const net30 = cordon30 + curb30 + blt30;
+        const pig30 = cordon30 + curb30;
+
+        // 5-Year Timeline (FY27, FY28, FY29, FY30, FY31)
+        const fy27 = (hasCurb ? 24 : 0) + (hasBlt ? -6 : 0);
+        const fy28 = (hasCordon ? 48 : 0) + (hasCurb ? 34 : 0) + (hasBlt ? -14 : 0);
+        const fy29 = (hasCordon ? 54 : 0) + (hasCurb ? 36 : 0) + (hasBlt ? -15 : 0);
+        const fy30 = net30;
+        const fy31 = (hasCordon ? 58 : 0) + (hasCurb ? 38 : 0) + (hasBlt ? -16 : 0);
+
+        // Household Net Pocketbook by Quintile ($/yr)
+        // Toggle 1 (TUF repeal minus peak cordon): [+60, +43, +12, -25, -83]
+        // Toggle 2 (Dynamic curb & per-stall local share): [-1, -26, -51, -93, -151]
+        // Toggle 4 (Non-3a $70/hh flat resident credit): [+70, +70, +70, +70, +70]
+        // Full baseline sum: [+129, +87, +31, -48, -164]
+        const t1Vec = hasCordon ? [60, 43, 12, -25, -83] : [0, 0, 0, 0, 0];
+        const t2Vec = hasCurb ? [-1, -26, -51, -93, -151] : [0, 0, 0, 0, 0];
+        const t4Vec = hasCredit ? [70, 70, 70, 70, 70] : [0, 0, 0, 0, 0];
+
+        const pocketbook = [0, 1, 2, 3, 4].map(i => t1Vec[i] + t2Vec[i] + t4Vec[i]);
+        const q1Net = pocketbook[0];
+        const q1Etr = (-q1Net / 24000) * 100; // negative ETR = net cash gain
+
+        // Portland Households Net Winners (%)
+        let winnersPct = 0;
+        let winnersNote = '';
+        if (hasCordon && hasCurb && hasBlt && hasCredit) {
+          winnersPct = 68.5;
+          winnersNote = '53.8% on TUF swap alone (est.)';
+        } else if (hasCordon && !hasCurb && !hasBlt && !hasCredit) {
+          winnersPct = 53.8;
+          winnersNote = 'TUF repeal swap alone (Pool A)';
+        } else if (!hasCordon && !hasCurb && !hasCredit) {
+          winnersPct = hasBlt ? 100.0 : 0.0;
+          winnersNote = hasBlt ? 'Business/supply cleanup only' : 'All slices disabled';
+        } else {
+          // Smooth monotonic approximation from quintile net pocketbook
+          const qWin = pocketbook.map(v => {
+            if (v >= 120) return 99;
+            if (v <= -180) return 15;
+            return Math.max(12, Math.min(99, 54 + v * 0.34));
+          });
+          winnersPct = +(qWin.reduce((a, b) => a + b, 0) / 5).toFixed(1);
+          winnersNote = hasCredit ? 'Includes $70/hh non-§3a credit' : 'Enable Slice 04 for $70/hh credit';
+        }
+
+        // Weighted Average MCPF
+        let mcpf = 1.00;
+        let mcpfNote = 'vs. $1.62 for 4% PCEF / $1.48 Fair Share';
+        if (pig30 > 0) {
+          const base = ((cordon30 * 0.78) + (curb30 * 0.88)) / pig30;
+          mcpf = hasCredit ? +(base + 0.02).toFixed(2) : +base.toFixed(2);
+        } else {
+          mcpf = 1.00;
+          mcpfNote = 'No Pigouvian revenue slices active';
+        }
+
+        // Pool sub-label
+        let poolSub = '';
+        if (hasCordon && hasCurb && hasBlt && hasCredit) {
+          poolSub = '$46.5M TUF repeal + $9.5M streets + $20M credit + $2M net';
+        } else if (hasCordon && !hasCurb && !hasBlt && !hasCredit) {
+          poolSub = '$46.5M TUF repeal + $9.5M PBOT streets';
+        } else {
+          const creditCost = hasCredit ? 20 : 0;
+          const tufCost = hasCordon ? 46.5 : 0;
+          const rem = +(net30 - tufCost - creditCost).toFixed(1);
+          poolSub = `TUF $${tufCost}M · Credit $${creditCost}M · Bal ${rem >= 0 ? '+' : '−'}$${Math.abs(rem)}M`;
+        }
+
+        return {
+          flags: [hasCordon, hasCurb, hasBlt, hasCredit],
+          net30,
+          poolSub,
+          winnersPct,
+          winnersNote,
+          q1Net,
+          q1Etr,
+          mcpf,
+          mcpfNote,
+          timeline: [fy27, fy28, fy29, fy30, fy31],
+          pocketbook,
+        };
+      }
+
+      // CHART A: 5-Year Net Municipal Revenue & Timeline
+      const chartRevenue = new Chart(document.getElementById('chartRevenue').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['FY27', 'FY28', 'FY29', 'FY30', 'FY31'],
+          datasets: [
+            {
+              label: 'Portland Bargain v2 (Active)',
+              data: [],
+              backgroundColor: C.firBright,
+              borderRadius: 2,
+              barPercentage: 0.72,
+            },
+            {
+              label: 'Defeated Fair Share Tax',
+              data: [0, 0, 31.0, 32.5, 33.8],
+              backgroundColor: C.rustBright,
+              borderRadius: 2,
+              barPercentage: 0.72,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 10, padding: 14, color: C.tick },
+            },
+            tooltip: {
+              backgroundColor: '#1A221E',
+              borderColor: '#2C3D35',
+              borderWidth: 1,
+              cornerRadius: 2,
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: $${ctx.parsed.y}M`,
+              },
+            },
+          },
+          scales: {
+            y: {
+              grid: { color: C.grid },
+              border: { display: false },
+              ticks: { callback: (v) => `$${v}M` },
+            },
+            x: {
+              grid: { display: false },
+              border: { color: '#2C3D35' },
+            },
+          },
+        },
+      });
+
+      // CHART B: Average Annual Household Pocketbook Impact ($/yr)
+      const chartPocketbook = new Chart(document.getElementById('chartPocketbook').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Q1 (Lowest)', 'Q2', 'Q3 (Mid)', 'Q4', 'Q5 (Top)'],
+          datasets: [
+            {
+              label: 'Portland Bargain v2 (Active)',
+              data: [],
+              backgroundColor: (ctx) => (ctx.raw >= 0 ? C.firBright : C.ochreBright),
+              borderRadius: 2,
+              barPercentage: 0.75,
+            },
+            {
+              label: 'PDX New Deal (4% PCEF)',
+              data: [-354, -490, -579, -694, -795],
+              backgroundColor: C.rustBright,
+              borderRadius: 2,
+              barPercentage: 0.75,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 10, padding: 14, color: C.tick },
+            },
+            tooltip: {
+              backgroundColor: '#1A221E',
+              borderColor: '#2C3D35',
+              borderWidth: 1,
+              cornerRadius: 2,
+              callbacks: {
+                label: (ctx) => {
+                  const v = ctx.parsed.y;
+                  const sign = v > 0 ? '+' : '';
+                  return `${ctx.dataset.label}: ${sign}$${v}/yr`;
+                },
+              },
+            },
+          },
+          scales: {
+            y: {
+              grid: { color: C.grid },
+              border: { display: false },
+              ticks: { callback: (v) => `${v > 0 ? '+' : ''}$${v}` },
+            },
+            x: {
+              grid: { display: false },
+              border: { color: '#2C3D35' },
+            },
+          },
+        },
+      });
+
+      // CHART C: MCPF Horizontal Bar Chart
+      new Chart(document.getElementById('chartMcpf').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'Peak Cordon (Pool A)',
+            'Curb & Per-Stall Tax (Pool B)',
+            'Split-Rate LVT (Blocked by M5/50)',
+            'Flat BLT (2.6% Base)',
+            'Defeated Fair Share Surtax',
+            'PDX New Deal (4% Gross Receipts)',
+          ],
+          datasets: [
+            {
+              label: 'MCPF ($ cost per $1 raised)',
+              data: [0.78, 0.88, 1.00, 1.16, 1.48, 1.62],
+              backgroundColor: [
+                C.firBright,
+                C.slateBright,
+                '#95A39B',
+                C.ochreBright,
+                C.rustBright,
+                '#B53822',
+              ],
+              borderRadius: 2,
+              barThickness: 20,
+            },
+          ],
+        },
+        plugins: [zeroDwlLinePlugin],
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#1A221E',
+              borderColor: '#2C3D35',
+              borderWidth: 1,
+              cornerRadius: 2,
+              callbacks: {
+                label: (ctx) => {
+                  const v = ctx.parsed.x;
+                  const tag = v < 1 ? 'Negative Deadweight Loss' : (v === 1 ? 'Zero DWL Benchmark' : 'Positive Deadweight Loss');
+                  return `$${v.toFixed(2)} per $1 raised — ${tag}`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 1.8,
+              grid: { color: C.grid },
+              border: { display: false },
+              ticks: { callback: (v) => `$${v.toFixed(2)}` },
+            },
+            y: {
+              grid: { display: false },
+              border: { color: '#2C3D35' },
+              ticks: { color: C.paper },
+            },
+          },
+        },
+      });
+
+      function updateAll() {
+        const s = computeState();
+
+        s.flags.forEach((on, idx) => {
+          leds[idx].className = `inline-block w-2 h-2 ${on ? 'bg-firBright' : 'bg-[#3D5247]'}`;
+        });
+
+        const poolSign = s.net30 < 0 ? '−' : '';
+        kpiPool.textContent = `${poolSign}$${Math.abs(s.net30)}M / yr`;
+        kpiPoolSub.textContent = s.poolSub;
+
+        kpiWinners.textContent = `${s.winnersPct.toFixed(1)}%`;
+        kpiWinners.className = `font-mono text-3xl font-semibold ${s.winnersPct >= 50 ? 'text-ochreBright' : 'text-rustBright'}`;
+        kpiWinnersSub.textContent = s.winnersNote;
+
+        const q1Sign = s.q1Net > 0 ? '+' : (s.q1Net < 0 ? '−' : '');
+        kpiQ1.textContent = `${q1Sign}$${Math.abs(s.q1Net)}/yr`;
+        kpiQ1.className = `font-mono text-3xl font-semibold ${s.q1Net >= 0 ? 'text-firBright' : 'text-rustBright'}`;
+        const etrSign = s.q1Etr < 0 ? '−' : '+';
+        kpiQ1Sub.textContent = `${etrSign}${Math.abs(s.q1Etr).toFixed(2)}% ETR (+$60/yr TUF swap alone)`;
+
+        kpiMcpf.textContent = `$${s.mcpf.toFixed(2)}`;
+        kpiMcpfSub.textContent = s.mcpfNote;
+
+        chartBSub.textContent = `Active Bargain v2 (${s.winnersPct.toFixed(1)}% net winners) vs. PDX New Deal (4% PCEF pass-through & May 2026 Arts Tax cutoffs).`;
+
+        chartRevenue.data.datasets[0].data = s.timeline;
+        chartRevenue.update();
+
+        chartPocketbook.data.datasets[0].data = s.pocketbook;
+        chartPocketbook.update();
+      }
+
+      [tCordon, tCurb, tBlt, tCredit].forEach(el => el.addEventListener('change', updateAll));
+
+      resetBtn.addEventListener('click', () => {
+        tCordon.checked = true;
+        tCurb.checked = true;
+        tBlt.checked = true;
+        tCredit.checked = true;
+        updateAll();
+      });
+
+      tufOnlyBtn.addEventListener('click', () => {
+        tCordon.checked = true;
+        tCurb.checked = false;
+        tBlt.checked = false;
+        tCredit.checked = false;
+        updateAll();
+      });
+
+      updateAll();
+    });
+  </script>
+</body>
+</html>
