@@ -1,9 +1,9 @@
 TITLES AND THUMBNAILS
-1. (main) the portland bargain: delete the street fee, send everyone a check
+1. (main) the portland bargain: charge for rush hour, send everyone a check
    thumbnail-c.png
 2. the portland bargain: why pay a street fee if you don't drive?
    thumbnail-d.png
-3. the portland bargain: charge for rush hour, send everyone a check
+3. the portland bargain: delete the street fee, send everyone a check
    thumbnail-b.png
 
 DESCRIPTION
