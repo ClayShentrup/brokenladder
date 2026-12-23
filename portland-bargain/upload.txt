@@ -1,12 +1,13 @@
 TITLE
-portland already charges you for traffic
-
-A/B ALTERNATES
 delete the street fee
-the tax cut hiding in rush hour
+(use thumbnail-d.png)
+
+A/B ALTERNATE
+portland's new street fee charges you even if you don't drive
+(use thumbnail-b.png)
 
 DESCRIPTION
-starting in january 2027, portland adds a flat street fee to utility bills: $12 a month for a house, $8.40 for most apartments. you pay it whether you drive downtown every day or haven't owned a car in ten years.
+starting in january 2027, portland adds a "street fee" to utility bills: $12 a month for a house, $8.40 for most apartments, 4.3% for businesses. it charges nothing for using the street. someone who sold their car ten years ago pays full price. someone who drives in from beaverton every rush hour pays zero.
 
 meanwhile, tens of thousands of drivers pay for rush hour with their time, and nobody collects it.
 
@@ -16,15 +17,16 @@ the revenue figures ($56 million and $37 million a year) are the proposal's own 
 
 CHAPTERS
 0:00 the payment nobody collects
-0:54 two questions, one mess
-1:30 what a good tax looks like
-2:34 the trade
-3:47 why not a check?
-4:16 parking, and the check
-5:34 three repairs
-6:37 who pays
-7:31 the fine print
-7:59 the bargain
+0:25 the "street fee" that has nothing to do with driving
+1:30 two questions, one mess
+2:06 what a good tax looks like
+3:11 the trade
+4:23 why not a check?
+4:53 parking, and the check
+6:11 three repairs
+7:13 who pays
+8:08 the fine print
+8:35 the bargain
 
 SOURCES
 the proposal: https://sites.google.com/view/theportlandbargain/full-page-embed

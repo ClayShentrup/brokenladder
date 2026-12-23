@@ -17,17 +17,25 @@
     }, { out: ce('B2', 0.3) });
   }
   function sFee() {
-    plates([['pothole', c('B3') - 0.6, { z: [1.0, 1.1] }], ['nocar', c('B4') - 0.3, { z: [1.08, 1.0] }], ['swap', c('B5') - 0.3, { z: [1.0, 1.08] }]], ce('B5') + 0.6);
-    B('the new street fee', 960, 170, 80, ['B3', 'street fee'], c('B4'), { bg: FIR });
+    plates([['pothole', c('B3') - 0.6, { z: [1.0, 1.1] }], ['waterbill', c('B3b') - 0.3, { z: [1.0, 1.12] }], ['twobills', c('B4') - 0.3, { z: [1.0, 1.06] }], ['jam', c('B4b') - 0.3, { z: [1.1, 1.0] }], ['swap', c('B5') - 0.3, { z: [1.0, 1.08] }]], ce('B5') + 0.6);
+    B('the new "street fee"', 960, 170, 80, ['B3', 'street fee'], c('B3b'), { bg: FIR });
     card(1260, 600, 980, 440, ['B3', 'Twelve dollars'], () => {
       D('$12 a month', 0, -100, 110, { color: DEEP }); Dm('for a house', 0, -10, 40);
       D('$8.40', 0, 90, 80, { color: FIR, alpha: fadeIn(w('B3', 'eight dollars'), 0.2) }); Dm('for most apartments', 0, 160, 40, { alpha: fadeIn(w('B3', 'eight dollars'), 0.2) });
+    }, { out: c('B3b') });
+    cite('Portland Bureau of Transportation: transportation utility fee, starts January 2027', ['B3', 'January'], c('B3b'));
+    B('for using the street: $0', 960, 160, 90, ['B3b', 'nothing for'], w('B3b', 'How much'), { bg: FIR });
+    B('for having a water bill: $144 a year', 960, 310, 70, ['B3b', 'having a water'], w('B3b', 'How much'), RO);
+    card(960, 530, 1300, 620, ['B3b', 'How much'], () => {
+      const L3 = [['how much you drive', 'How much'], ['when you drive', 'When you'], ['whether you drive', 'Whether you']];
+      L3.forEach(([t, q], i) => { const t0 = w('B3b', q), a = fadeIn(t0, 0.2); if (a <= 0) { KC += 2; return; } D(t, 0, -185 + i * 185, 100, { alpha: a }); strikeBar(-560, -185 + i * 185, 560, t0 + 0.75); });
     }, { out: c('B4') });
-    cite('Portland Bureau of Transportation: transportation utility fee, starts January 2027', ['B3', 'January'], c('B4'));
-    B('drive downtown daily: same fee', 960, 180, 62, ['B4', 'every day'], c('B5'));
-    B('no car in ten years: same fee', 960, 900, 58, ['B4', "haven't owned"], c('B5'), RO);
-    B('collect the first payment', 960, 190, 72, ['B5', 'collect'], ce('B5', 0.2), { bg: FIR });
-    B('delete the second', 960, 890, 84, ['B5', 'delete'], ce('B5', 0.2), RO);
+    const side = (x, q, l1, l2, big, qb, col) => card(x, 760, 820, 430, q, () => { Dm(l1, 0, -140, 44); Dm(l2, 0, -80, 44); D(big, 0, 60, 150, { color: col, alpha: fadeIn(at(qb), 0.15) }); }, { out: c('B4b'), shadow: col });
+    side(490, ['B4', 'a woman'], 'no car for ten years', 'bikes everywhere', 'full price', ['B4', 'Full price'], DEEP);
+    side(1430, ['B4', 'A commuter'], 'drives in from Beaverton', 'every rush hour', '$0', ['B4', 'Zero'], FIR);
+    stampX('cars taken off the road: 0', 960, 860, 92, ['B4b', "won't take"], { out: c('B5') });
+    B('charge for the rush-hour drive', 960, 190, 72, ['B5', 'Charge for'], ce('B5', 0.2), { bg: FIR });
+    B('delete the street fee', 960, 890, 92, ['B5', 'delete'], ce('B5', 0.2), RO);
   }
   function sTitle() {
     const t0 = ce('B5') + 0.1;
@@ -217,7 +225,7 @@
     plate('close', t0, ce('H2') + 6, { z: [1.12, 1.0] });
     B("you're paying for rush hour now", 960, 180, 72, ['H1', 'paying for rush'], c('H2'));
     B('in time', 620, 880, 84, ['H1', 'You pay in time'], c('H2'), LT());
-    B('and on your utility bill', 1280, 880, 64, ['H1', 'on your utility'], c('H2'), RO);
+    B("plus a fee that won't fix it", 1280, 880, 64, ['H1', 'flat street fee'], c('H2'), RO);
     const a = fadeIn(c('H2') - 0.1, 0.4);
     if (a > 0) {
       box(0, 300, W, 420, 'rgba(22,22,22,0.88)', a);

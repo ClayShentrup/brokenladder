@@ -2,6 +2,7 @@
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
 const R = path.resolve(__dirname, '..'), F = 'file://' + R;
 const T = [
+  ['-d', 'twobills', 'center 20%', `<div class="bar" style="left:36px;right:auto;width:470px;top:auto;bottom:150px;padding:6px 0 14px"><div class="b" style="font-size:150px">$144</div></div><div class="bar" style="left:auto;right:36px;width:470px;top:auto;bottom:150px;padding:6px 0 14px"><div class="a" style="font-size:150px">$0</div></div><div class="bar" style="top:auto;bottom:0;padding:10px 0 18px"><div class="a" style="font-size:74px">portland's new "street fee"</div></div>`],
   ['', 'jam', 'center', `<div class="bar" style="top:auto;bottom:36px"><div class="a" style="font-size:70px">portland already</div><div class="b" style="font-size:112px">charges for traffic</div></div>`],
   ['-b', 'mailbox', 'center', `<div class="bar" style="top:auto;bottom:36px"><div class="a" style="font-size:66px">portland, let's</div><div class="b" style="font-size:112px">delete the street fee</div></div>`],
   ['-c', 'title', 'center', `<div class="bar" style="top:40px"><div class="a">the portland</div><div class="b" style="font-size:140px">bargain</div></div>`],

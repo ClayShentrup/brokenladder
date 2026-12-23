@@ -8,11 +8,15 @@ B1 Every weekday morning, tens of thousands of drivers in Portland pay for the s
 
 B2 And here's the strange part. Nobody collects that payment. Not the city. Not the bus rider stuck in the same traffic. Not the plumber who's late to your house. It just disappears.
 
-B3 Meanwhile, the city can't afford to fix the road they're sitting on. So starting in January twenty twenty-seven, it's adding a street fee to your utility bill. Twelve dollars a month for a house, eight dollars and forty cents for most apartments.
+B3 Meanwhile, the city can't afford to fix the road they're sitting on. So starting in January twenty twenty-seven, there's a new charge on your utility bill. It's called a street fee. Twelve dollars a month for a house, eight dollars and forty cents for most apartments.
 
-B4 You pay it whether you drive downtown every day at eight, or you haven't owned a car in ten years.
+B3b But look at what it actually charges for. It charges you nothing for using the street. It charges you for having a water bill. How much you drive doesn't matter. When you drive doesn't matter. Whether you drive at all doesn't matter.
 
-B5 This is a proposal to collect the first payment, and delete the second one.
+B4 So a woman who sold her car ten years ago and bikes everywhere? Full price. A commuter who drives in from Beaverton every morning at eight? Zero.
+
+B4b And since the bill is the same whether you drive at rush hour or stay home, it won't take one car off the road.
+
+B5 This is a proposal to turn that around. Charge for the rush-hour drive, and delete the street fee.
 
 ## 2. two questions, one mess
 
@@ -102,6 +106,6 @@ V2 And the best tax of all is still off the table. Oregon's rules keep Portland 
 
 ## 10. close
 
-H1 Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time, and starting in January twenty twenty-seven, you pay on your utility bill too.
+H1 Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time. And starting in January twenty twenty-seven, you'll also pay a flat street fee that does nothing about the traffic.
 
 H2 The bargain is simple. Charge for the two things Portland keeps running out of, road space in the morning and parking at the curb. Then give everyone back the street fee, and a check on top.

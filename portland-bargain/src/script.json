@@ -18,17 +18,30 @@
   },
   {
    "id": "B3",
-   "text": "Meanwhile, the city can't afford to fix the road they're sitting on. So starting in January twenty twenty-seven, it's adding a street fee to your utility bill. Twelve dollars a month for a house, eight dollars and forty cents for most apartments."
+   "text": "Meanwhile, the city can't afford to fix the road they're sitting on. So starting in January twenty twenty-seven, there's a new charge on your utility bill. It's called a street fee. Twelve dollars a month for a house, eight dollars and forty cents for most apartments."
+  },
+  {
+   "id": "B3b",
+   "text": "But look at what it actually charges for. It charges you nothing for using the street. It charges you for having a water bill. How much you drive doesn't matter. When you drive doesn't matter. Whether you drive at all doesn't matter.",
+   "say": "[matter-of-fact] But look at what it actually charges for. It charges you nothing for using the street. It charges you for having a water bill. How much you drive doesn't matter. When you drive doesn't matter. Whether you drive at all doesn't matter.",
+   "gap": 0.7
   },
   {
    "id": "B4",
-   "text": "You pay it whether you drive downtown every day at eight, or you haven't owned a car in ten years."
+   "text": "So a woman who sold her car ten years ago and bikes everywhere? Full price. A commuter who drives in from Beaverton every morning at eight? Zero.",
+   "gap": 1.0
+  },
+  {
+   "id": "B4b",
+   "text": "And since the bill is the same whether you drive at rush hour or stay home, it won't take one car off the road.",
+   "say": "[calmly] And since the bill is the same whether you drive at rush hour or stay home, it won't take one car off the road.",
+   "gap": 0.6
   },
   {
    "id": "B5",
-   "text": "This is a proposal to collect the first payment, and delete the second one.",
-   "say": "[warmly] This is a proposal to collect the first payment, and delete the second one.",
-   "gap": 4.8
+   "text": "This is a proposal to turn that around. Charge for the rush-hour drive, and delete the street fee.",
+   "say": "[warmly] This is a proposal to turn that around. Charge for the rush-hour drive, and delete the street fee.",
+   "gap": 4.796
   },
   {
    "id": "C1",
@@ -195,8 +208,8 @@
   },
   {
    "id": "H1",
-   "text": "Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time, and starting in January twenty twenty-seven, you pay on your utility bill too.",
-   "say": "[warmly] Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time, and starting in January twenty twenty-seven, you pay on your utility bill too."
+   "text": "Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time. And starting in January twenty twenty-seven, you'll also pay a flat street fee that does nothing about the traffic.",
+   "say": "[warmly] Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time. And starting in January twenty twenty-seven, you'll also pay a flat street fee that does nothing about the traffic."
   },
   {
    "id": "H2",
