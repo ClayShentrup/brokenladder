@@ -16,7 +16,7 @@ B4 So a woman who sold her car ten years ago and bikes everywhere? Full price. A
 
 B4b And since the bill is the same whether you drive at rush hour or stay home, it won't take one car off the road.
 
-B5 This is a proposal to turn that around. Charge for the rush-hour drive, and delete the street fee.
+B5 This is a proposal to turn that around. Charge for the rush-hour drive. Delete the street fee. Close the hole in the city's budget. And send everybody the same check.
 
 ## 2. two questions, one mess
 
@@ -78,13 +78,29 @@ P3 And it puts a flat monthly charge on each stall in commercial surface lots.
 
 P4 Together, the proposal estimates about thirty million dollars a year. Part of that depends on adding meters in new places.
 
-K1 That pays for the check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-three dollars for every household.
+K1 That pays for a check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-two dollars for every household.
 
-K2 Add it up. An apartment that saves about a hundred dollars on the street fee and gets sixty-three back is about a hundred sixty ahead, before whatever it pays at rush hour or the curb. A house, a little over two hundred.
+K2 Add it up. An apartment that saves about a hundred dollars on the street fee and gets sixty-two back is about a hundred sixty ahead, before whatever it pays at rush hour or the curb. A house, a little over two hundred.
 
 K3 And everybody gets the same check. There's no income test, so there's no point where earning a little more takes it away.
 
-## 7. three repairs
+## 7. the voters: income tax and the bigger check
+
+T1 Sixty-two dollars isn't much, though. And the city still has a hole in its budget. Thirty-four and a half million dollars, every year.
+
+T2 So the other half of the plan goes to the voters. A flat tax of half a percent on residents' taxable income. Commuters from outside the city don't pay this one. They pay at rush hour.
+
+T3 The first thirty-four and a half million closes the hole. Every other dollar goes back out, split evenly. That's about three hundred thirty-five dollars per household. Add the parking check, and it's about four hundred dollars a year.
+
+T4 Everybody pays the same rate, and everybody gets the same check. So a household with less than about sixty-seven thousand dollars in taxable income comes out ahead on that part. The top fifth pays about eleven hundred dollars more a year, on average.
+
+T5 And yes, this is one of those taxes that discourages some work. That's a real cost, and it's why the proposal stops at half a percent.
+
+N1 Now look at where the four percent surcharge goes. It would raise up to eight hundred million dollars a year, before the taxes it cancels. A reported four hundred fifty million or so would go to city services.
+
+N2 Some of those services would help people. But the city picks them. If what you need this month is rent, a new program doesn't pay it. Cash does. So this plan closes the hole, and hands the rest to you.
+
+## 8. three repairs
 
 S1 The last piece is three repairs.
 
@@ -94,7 +110,7 @@ S2b The second one will be controversial. Portland has a surtax on big public co
 
 S3 And third, in nine years, Portland's affordable housing rule for new condo buildings has produced about three affordable condos. Three. Meanwhile, it adds a hidden cost to new homes. The proposal would repeal it.
 
-## 8. who pays
+## 9. who pays
 
 F1 The obvious worry is the person who has no choice. The home health aide who has to be across the river at eight.
 
@@ -102,20 +118,22 @@ F2 The usual fix is to waive the charge for people with low incomes. But look at
 
 F2b So everyone pays the same charge, and everyone gets the same check.
 
-F2c Someone who has to drive in every day will pay more than they get back. But by the proposal's estimate, the average low-income household still comes out ahead.
+F2c Someone with a low income who has to drive in every day still comes out behind. But by the proposal's estimate, once it's all running, the average household in the bottom fifth ends up about three hundred sixty dollars a year ahead.
 
 F3 And a good share of the people driving in at rush hour live outside the city. They wear down the same streets, and the new household fee never reaches them, because they don't get a Portland utility bill at home.
 
 F4 Compare that with the four percent surcharge. Groceries and medicine are exempt, but detergent and diapers aren't. Beaverton doesn't have it, and neither does Clackamas County. Wherever stores pass it on, some of those sales leave. You can't move the west end of the Hawthorne Bridge to Beaverton. People can move a trip, and some will. But nights and weekends stay free.
 
-## 9. the fine print
+## 10. the fine print
 
 V1 A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge will likely need federal approval. The target start is January twenty thirty, so people would pay the street fee for about three years first. And city lawyers need to sign off on the details.
 
-V2 And the best tax of all is still off the table. Oregon's rules keep Portland from taxing land value. Changing that would take Salem and a statewide vote.
+V1b The income tax needs a public vote. Some high earners could leave, or shift their income. And in a bad year the city gets paid first, so the check shrinks. It also closes only the ongoing gap, not the seventy-six million in one-time money that's running out.
 
-## 10. close
+V2 And the best tax of all is still off the table. Oregon's rules keep Portland from taxing land value. Changing that would take Salem and a statewide vote. If it ever happens, it could replace the income tax.
+
+## 11. close
 
 H1 Nobody likes a new charge. Fair enough. But you're paying for rush hour now. You pay in time. And starting in January twenty twenty-seven, you'll also pay a flat street fee that does nothing about the traffic.
 
-H2 The bargain is simple. Charge for the two things Portland keeps running out of, road space in the morning and parking at the curb. Then give everyone back the street fee, and a check on top.
+H2 The bargain is simple. Charge for the two things Portland keeps running out of, road space in the morning and parking at the curb. Delete the street fee. Close the gap. And send everyone the same check.

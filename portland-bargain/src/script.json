@@ -39,9 +39,9 @@
   },
   {
    "id": "B5",
-   "text": "This is a proposal to turn that around. Charge for the rush-hour drive, and delete the street fee.",
-   "say": "[warmly] This is a proposal to turn that around. Charge for the rush-hour drive, and delete the street fee.",
-   "gap": 4.796
+   "text": "This is a proposal to turn that around. Charge for the rush-hour drive. Delete the street fee. Close the hole in the city's budget. And send everybody the same check.",
+   "gap": 4.796,
+   "say": "[warmly] This is a proposal to turn that around. Charge for the rush-hour drive. Delete the street fee. Close the hole in the city's budget. And send everybody the same check."
   },
   {
    "id": "C1",
@@ -162,17 +162,54 @@
   },
   {
    "id": "K1",
-   "text": "That pays for the check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-three dollars for every household.",
-   "say": "[warmly] That pays for the check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-three dollars for every household."
+   "text": "That pays for a check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-two dollars for every household.",
+   "say": "[warmly] That pays for a check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-two dollars for every household."
   },
   {
    "id": "K2",
-   "text": "Add it up. An apartment that saves about a hundred dollars on the street fee and gets sixty-three back is about a hundred sixty ahead, before whatever it pays at rush hour or the curb. A house, a little over two hundred."
+   "text": "Add it up. An apartment that saves about a hundred dollars on the street fee and gets sixty-two back is about a hundred sixty ahead, before whatever it pays at rush hour or the curb. A house, a little over two hundred."
   },
   {
    "id": "K3",
    "text": "And everybody gets the same check. There's no income test, so there's no point where earning a little more takes it away.",
    "say": "[calmly] And everybody gets the same check. There's no income test, so there's no point where earning a little more takes it away.",
+   "gap": 1.7
+  },
+  {
+   "id": "T1",
+   "text": "Sixty-two dollars isn't much, though. And the city still has a hole in its budget. Thirty-four and a half million dollars, every year.",
+   "say": "[matter-of-fact] Sixty-two dollars isn't much, though. And the city still has a hole in its budget. Thirty-four and a half million dollars, every year."
+  },
+  {
+   "id": "T2",
+   "text": "So the other half of the plan goes to the voters. A flat tax of half a percent on residents' taxable income. Commuters from outside the city don't pay this one. They pay at rush hour.",
+   "say": "[calmly] So the other half of the plan goes to the voters. A flat tax of half a percent on residents' taxable income. Commuters from outside the city don't pay this one. They pay at rush hour."
+  },
+  {
+   "id": "T3",
+   "text": "The first thirty-four and a half million closes the hole. Every other dollar goes back out, split evenly. That's about three hundred thirty-five dollars per household. Add the parking check, and it's about four hundred dollars a year.",
+   "say": "[warmly] The first thirty-four and a half million closes the hole. Every other dollar goes back out, split evenly. That's about three hundred thirty-five dollars per household. Add the parking check, and it's about four hundred dollars a year."
+  },
+  {
+   "id": "T4",
+   "text": "Everybody pays the same rate, and everybody gets the same check. So a household with less than about sixty-seven thousand dollars in taxable income comes out ahead on that part. The top fifth pays about eleven hundred dollars more a year, on average.",
+   "say": "[matter-of-fact] Everybody pays the same rate, and everybody gets the same check. So a household with less than about sixty-seven thousand dollars in taxable income comes out ahead on that part. The top fifth pays about eleven hundred dollars more a year, on average."
+  },
+  {
+   "id": "T5",
+   "text": "And yes, this is one of those taxes that discourages some work. That's a real cost, and it's why the proposal stops at half a percent.",
+   "say": "[measured] And yes, this is one of those taxes that discourages some work. That's a real cost, and it's why the proposal stops at half a percent.",
+   "gap": 1.3
+  },
+  {
+   "id": "N1",
+   "text": "Now look at where the four percent surcharge goes. It would raise up to eight hundred million dollars a year, before the taxes it cancels. A reported four hundred fifty million or so would go to city services.",
+   "say": "[matter-of-fact] Now look at where the four percent surcharge goes. It would raise up to eight hundred million dollars a year, before the taxes it cancels. A reported four hundred fifty million or so would go to city services."
+  },
+  {
+   "id": "N2",
+   "text": "Some of those services would help people. But the city picks them. If what you need this month is rent, a new program doesn't pay it. Cash does. So this plan closes the hole, and hands the rest to you.",
+   "say": "[calmly] Some of those services would help people. But the city picks them. If what you need this month is rent, a new program doesn't pay it. Cash does. So this plan closes the hole, and hands the rest to you.",
    "gap": 1.7
   },
   {
@@ -212,8 +249,8 @@
   },
   {
    "id": "F2c",
-   "text": "Someone who has to drive in every day will pay more than they get back. But by the proposal's estimate, the average low-income household still comes out ahead.",
-   "say": "[measured] Someone who has to drive in every day will pay more than they get back. But by the proposal's estimate, the average low-income household still comes out ahead."
+   "text": "Someone with a low income who has to drive in every day still comes out behind. But by the proposal's estimate, once it's all running, the average household in the bottom fifth ends up about three hundred sixty dollars a year ahead.",
+   "say": "[measured] Someone with a low income who has to drive in every day still comes out behind. But by the proposal's estimate, once it's all running, the average household in the bottom fifth ends up about three hundred sixty dollars a year ahead."
   },
   {
    "id": "F3",
@@ -230,8 +267,14 @@
    "say": "[calmly] A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge will likely need federal approval. The target start is January twenty thirty, so people would pay the street fee for about three years first. And city lawyers need to sign off on the details."
   },
   {
+   "id": "V1b",
+   "text": "The income tax needs a public vote. Some high earners could leave, or shift their income. And in a bad year the city gets paid first, so the check shrinks. It also closes only the ongoing gap, not the seventy-six million in one-time money that's running out.",
+   "say": "[calmly] The income tax needs a public vote. Some high earners could leave, or shift their income. And in a bad year the city gets paid first, so the check shrinks. It also closes only the ongoing gap, not the seventy-six million in one-time money that's running out.",
+   "gap": 1.0
+  },
+  {
    "id": "V2",
-   "text": "And the best tax of all is still off the table. Oregon's rules keep Portland from taxing land value. Changing that would take Salem and a statewide vote.",
+   "text": "And the best tax of all is still off the table. Oregon's rules keep Portland from taxing land value. Changing that would take Salem and a statewide vote. If it ever happens, it could replace the income tax.",
    "gap": 1.7
   },
   {
@@ -241,9 +284,9 @@
   },
   {
    "id": "H2",
-   "text": "The bargain is simple. Charge for the two things Portland keeps running out of, road space in the morning and parking at the curb. Then give everyone back the street fee, and a check on top.",
-   "say": "[warmly] The bargain is simple. Charge for the two things Portland keeps running out of, road space in the morning and parking at the curb. Then give everyone back the street fee, and a check on top.",
-   "gap": 6
+   "text": "The bargain is simple. Charge for the two things Portland keeps running out of, road space in the morning and parking at the curb. Delete the street fee. Close the gap. And send everyone the same check.",
+   "gap": 6,
+   "say": "[warmly] The bargain is simple. Charge for the two things Portland keeps running out of, road space in the morning and parking at the curb. Delete the street fee. Close the gap. And send everyone the same check."
   }
  ]
 }

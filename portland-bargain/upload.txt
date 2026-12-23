@@ -11,23 +11,29 @@ starting in january 2027, portland adds a "street fee" to utility bills: $12 a m
 
 meanwhile, tens of thousands of drivers pay for rush hour with their time, and nobody collects it.
 
-the portland bargain charges a few dollars to drive into the central city at the busiest hours, and uses that road money to take the street fee off everybody's bill. it prices parking so there's a space open on every block, and sets aside $18 million a year of it for a credit to residents, about $63 per household if split evenly. it also smooths a cliff in the city business tax, repeals the existing CEO pay surtax, and repeals a condo rule that has produced about three affordable condos in nine years. nobody gets a waiver: everyone pays the same rush-hour charge, and everyone gets the same check.
+the portland bargain has two halves. the first half is for the city council. charge a few dollars to drive into the central city at the busiest hours, and use that road money to take the street fee off everybody's bill. price parking so there's a space open on every block, and use $18 million a year of that for an equal check, about $62 per household. smooth a cliff in the city business tax, repeal the CEO pay surtax, and repeal a condo rule that has produced about three affordable condos in nine years.
 
-the revenue figures ($56 million a year from the rush-hour charge after operating costs, about $30 million from parking) and the household figures are the proposal's own rough estimates, not city forecasts. the target start is january 2030, and it likely needs federal approval. the legal details need city attorney review.
+the second half goes to the voters. a flat 0.5% tax on residents' taxable income. the first $34.5 million a year closes the city's ongoing budget gap. everything else goes back out as the same check for every household, about $335. together that's about $397 a year.
+
+nobody gets a waiver. everyone pays the same rush-hour charge, and everyone gets the same check. on the proposal's estimate, once it's all running, the average household in the bottom fifth comes out about $364 a year ahead. a household in the bottom fifth that drives in every workday comes out about $837 behind. on the income tax half, the top fifth pays about $1,145 more on average.
+
+all the figures are the proposal's own rough estimates, not city forecasts. the income tax needs a public vote, it would discourage some work, some high earners could leave, and the check shrinks in a bad year. it doesn't cover the city's $76.3 million one-time gap. the rush-hour charge has a target start of january 2030 and likely needs federal approval. the legal details need city attorney review.
 
 CHAPTERS
 0:00 the payment nobody collects
 0:25 the "street fee" that isn't for using the street
-1:25 the two rival taxes, dissected
-2:41 two questions, one mess
-2:57 what a good tax looks like
-4:01 the trade
-5:16 why not a check?
-5:45 parking, and the check
-6:56 three repairs
-8:02 why not just waive it for low incomes?
-9:21 the fine print
-9:56 the bargain
+1:31 the two rival taxes, dissected
+2:46 two questions, one mess
+3:03 what a good tax looks like
+4:08 the trade
+5:22 why not a check?
+5:51 parking, and the first check
+7:01 the budget hole, and the $397 check
+8:07 where the 4% surcharge goes
+8:40 three repairs
+9:45 why not just waive it for low incomes?
+11:11 the fine print
+12:10 the bargain
 
 SOURCES
 the proposal: https://sites.google.com/view/theportlandbargain
@@ -46,7 +52,7 @@ condo rule and SB 1521, sightline institute: https://www.sightline.org/2026/03/0
 local tax limits, ORS 317A.158: https://oregon.public.law/statutes/ors_317a.158
 
 TAGS
-portland, portland oregon, congestion pricing, transportation utility fee, street fee, parking reform, pbot, portland city council, pdx new deal, fair share tax, pcef, land value tax, measure 5, pigouvian tax, deadweight loss, trimet, urban economics, tax policy, rush hour
+portland, portland oregon, congestion pricing, transportation utility fee, street fee, parking reform, pbot, portland city council, pdx new deal, fair share tax, pcef, income tax, basic income, land value tax, measure 5, pigouvian tax, deadweight loss, trimet, urban economics, tax policy, rush hour
 
 CATEGORY
 News & Politics

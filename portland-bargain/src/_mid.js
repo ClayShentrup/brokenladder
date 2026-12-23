@@ -132,8 +132,10 @@
     side(490, ['B4', 'a woman'], 'no car for ten years', 'bikes everywhere', 'full price', ['B4', 'Full price'], DEEP);
     side(1430, ['B4', 'A commuter'], 'drives in from Beaverton', 'every rush hour', '$0', ['B4', 'Zero'], FIR);
     stampX('cars taken off the road: 0', 960, 860, 92, ['B4b', "won't take"], { out: c('B5') });
-    B('charge for the rush-hour drive', 960, 190, 72, ['B5', 'Charge for'], ce('B5', 0.2), { bg: FIR });
-    B('delete the street fee', 960, 890, 92, ['B5', 'delete'], ce('B5', 0.2), RO);
+    B('charge for the rush-hour drive', 960, 150, 72, ['B5', 'Charge for'], ce('B5', 0.2), { bg: FIR });
+    B('delete the street fee', 960, 270, 72, ['B5', 'Delete'], ce('B5', 0.2), RO);
+    B("close the hole in the city's budget", 960, 810, 68, ['B5', 'Close'], ce('B5', 0.2), LT());
+    B('send everybody the same check', 960, 930, 72, ['B5', 'And send'], ce('B5', 0.2), { bg: FIR });
   }
   function sTitle() {
     const t0 = ce('B5') + 0.1;
@@ -255,10 +257,10 @@
     B('and every waived car still slows the bus', 960, 290, 56, ['F2', 'every waived'], c('F2b'), RO);
     B('everyone pays the same charge', 960, 170, 76, ['F2b', 'everyone pays'], c('F3'));
     B('everyone gets the same check', 960, 300, 76, ['F2b', 'everyone gets'], c('F3'), { bg: FIR });
-    card(960, 720, 1500, 380, ['F2c', 'Someone who'], () => {
-      Dm('low-income, drives in every workday', -350, -120, 42, { color: K.grey }); D('≈ $1,130 behind', -350, -20, 76, { color: DEEP, alpha: fadeIn(w('F2c', 'pay more'), 0.2) });
-      const t = fadeIn(w('F2c', 'average low-income'), 0.2); Dm('average low-income household', 350, -120, 42, { color: K.grey, alpha: t }); D('≈ $71 ahead', 350, -20, 76, { color: FIR, alpha: fadeIn(w('F2c', 'comes out ahead'), 0.2) });
-      Dm("per year, proposal's rough estimate at $5 a trip", 0, 115, 36, { alpha: fadeIn(w('F2c', 'estimate'), 0.2) });
+    card(960, 720, 1500, 380, ['F2c', 'Someone with'], () => {
+      Dm('bottom fifth, drives in every workday', -350, -120, 42, { color: K.grey }); D('≈ $837 behind', -350, -20, 76, { color: DEEP, alpha: fadeIn(w('F2c', 'comes out behind'), 0.2) });
+      const t = fadeIn(w('F2c', 'average household'), 0.2); Dm('bottom fifth, on average', 350, -120, 42, { color: K.grey, alpha: t }); D('≈ $364 ahead', 350, -20, 76, { color: FIR, alpha: fadeIn(w('F2c', 'three hundred sixty'), 0.2) });
+      Dm("per year, both halves running, proposal's rough estimate at $5 a trip", 0, 115, 36, { alpha: fadeIn(w('F2c', 'estimate'), 0.2) });
     }, { out: c('F3') });
     B('many rush-hour drivers live outside the city', 960, 180, 58, ['F3', 'outside the city'], c('F4'));
     B('the household fee never reaches them', 960, 890, 58, ['F3', 'never reaches'], c('F4'), RO);
@@ -299,17 +301,58 @@
   }
   function sCheck() {
     plate('check', c('K1') - 0.6, ce('K3') + 0.6, { z: [1.0, 1.1] });
-    card(960, 540, 1100, 380, ['K1', 'eighteen million'], () => { D('$18 million a year', 0, -70, 100, { color: FIR }); D('≈ $63 per household', 0, 50, 72, { alpha: fadeIn(w('K1', 'sixty-three'), 0.2) }); Dm('split evenly across ~285,000 households', 0, 125, 32, { color: K.grey, alpha: fadeIn(w('K1', 'sixty-three'), 0.2) }); }, { out: c('K2') });
+    card(960, 540, 1100, 380, ['K1', 'eighteen million'], () => { D('$18 million a year', 0, -70, 100, { color: FIR }); D('≈ $62 per household', 0, 50, 72, { alpha: fadeIn(w('K1', 'sixty-two'), 0.2) }); Dm('split evenly across ~292,000 households', 0, 125, 32, { color: K.grey, alpha: fadeIn(w('K1', 'sixty-two'), 0.2) }); }, { out: c('K2') });
     card(960, 540, 1500, 560, c('K2'), () => {
       const row = (y, a, q, lab, x, col) => { const t = fadeIn(w('K2', q), 0.25); if (t <= 0) { KC += 2; return; } D(lab, -660, y, 54, { align: 'left', alpha: t, color: K.grey }); D(a, 660, y, 64, { align: 'right', alpha: t, color: col }); };
-      row(-170, '$101 + $63 = $164', 'An apartment', 'apartment', 0, DEEP);
-      row(-40, '$144 + $63 = $207', 'A house', 'house', 0, FIR);
+      row(-170, '$101 + $62 = $163', 'An apartment', 'apartment', 0, DEEP);
+      row(-40, '$144 + $62 = $206', 'A house', 'house', 0, FIR);
       box(-660, 50, 1320, 6, K.black, fadeIn(w('K2', 'before whatever'), 0.2));
       Dm('street fee saved + check, per year', 0, 110, 42, { alpha: fadeIn(w('K2', 'before whatever'), 0.2) });
       Dm('before rush-hour and parking charges', 0, 180, 42, { color: DEEP, alpha: fadeIn(w('K2', 'before whatever'), 0.2) });
     }, { out: c('K3') });
     B('same check for everybody', 960, 200, 80, ['K3', 'same check'], null, { bg: FIR });
     B('no income test, no cliff', 960, 890, 76, ['K3', 'no income test'], null, RO);
+  }
+
+  // track 2: the income tax, the bigger check, and the plan it replaces
+  function sVote() {
+    plates([['hole', c('T1') - 0.6, { z: [1.0, 1.1] }], ['ballot', c('T2') - 0.3, { z: [1.06, 1.12] }], ['share', c('T3') - 0.3, { z: [1.07, 1.14] }], ['check', c('T4') - 0.3, { z: [1.1, 1.0] }], ['desk', c('T5') - 0.3, { z: [1.0, 1.06] }], ['council', c('N1') - 0.3, { z: [1.0, 1.08] }], ['kitchen', c('N2') - 0.3, { z: [1.06, 1.12] }]], ce('N2') + 0.6);
+    B("the hole in the city's budget", 960, 170, 76, ['T1', 'hole in its'], c('T2'));
+    stampX('$34.5 million, every year', 1330, 400, 78, ['T1', 'Thirty-four'], { out: c('T2') });
+    cite('City of Portland forecast, Dec 2026: ongoing General Fund gap', ['T1', 'Thirty-four'], c('T2'));
+    B('part two: ask the voters', 960, 160, 80, ['T2', 'voters'], c('T3'), { bg: FIR });
+    B("0.5% of residents' taxable income", 960, 780, 72, ['T2', 'half a percent'], c('T3'), RO);
+    B("commuters from outside don't pay this one", 960, 910, 54, ['T2', 'Commuters'], c('T3'), LT());
+    card(960, 560, 1500, 680, ['T3', 'The first'], () => {
+      const row = (y, l, v, q, col, sz = 66) => { const a = fadeIn(w('T3', q), 0.25); if (a <= 0) { KC += 2; return; } D(l, -670, y, 50, { align: 'left', alpha: a, color: K.grey }); D(v, 670, y, sz, { align: 'right', alpha: a, color: col }); };
+      row(-250, 'first: close the hole', '$34.5M', 'The first', DEEP);
+      row(-140, 'then: split the rest evenly', '≈ $98M', 'Every other', FIR);
+      box(-670, -75, 1340, 6, K.black, fadeIn(w('T3', 'three hundred'), 0.2));
+      row(-5, 'income tax check', '≈ $335', 'three hundred', K.black);
+      row(100, 'parking check', '+ $62', 'parking check', K.black);
+      row(225, 'per household, per year', '≈ $397', 'four hundred', FIR, 110);
+    }, { out: c('T4') });
+    cite("proposal's rough estimate: 10% lost to collection and avoidance", ['T3', 'three hundred'], c('T4'));
+    B('same rate. same check.', 960, 150, 80, ['T4', 'same rate'], c('T5'), { bg: FIR });
+    card(960, 640, 1400, 640, ['T4', 'So a household'], () => {
+      Dm('income tax minus its check, per household per year', 0, -270, 36, { color: K.grey });
+      const V = [['bottom fifth', 294], ['second', 175], ['middle', 63], ['fourth', -113], ['top fifth', -1145]], t0 = w('T4', 'So a household');
+      V.forEach(([l, v], i) => { const s = i < 4 ? t0 + 0.4 + i * 0.35 : w('T4', 'The top fifth'), u = eOut(prog(T, s, s + 0.7)), y = -190 + i * 92; if (u <= 0) { KC += 2; return; }
+        D(l, -250, y, 46, { align: 'right', alpha: u }); const wd = Math.abs(v) * 0.55 * u; box(-220, y - 30, wd, 60, v > 0 ? FIR : DEEP);
+        D((v > 0 ? '+$' : '−$') + Math.abs(v).toLocaleString('en-US'), -195 + wd, y, 50, { align: 'left', alpha: clamp(u * 2 - 1), color: v > 0 ? FIR : DEEP }); });
+      Dm('break-even: about $67,000 in taxable income', 0, 278, 38, { alpha: fadeIn(w('T4', 'sixty-seven'), 0.2) });
+    }, { out: c('T5') });
+    B('the trade-off: it discourages some work', 960, 170, 62, ['T5', 'discourages'], c('N1'));
+    B('so it stops at half a percent', 960, 890, 72, ['T5', 'stops at'], c('N1'), RO);
+    B('where the 4% surcharge goes', 960, 160, 76, ['N1', 'four percent'], c('N2'));
+    card(960, 620, 1400, 460, ['N1', 'eight hundred'], () => {
+      D('up to $800M a year', 0, -110, 100, { color: DEEP }); Dm('before the taxes it cancels', 0, -20, 42, { alpha: fadeIn(w('N1', 'before the taxes'), 0.2) });
+      D('about $450M: city services', 0, 110, 76, { alpha: fadeIn(w('N1', 'four hundred fifty'), 0.2) });
+    }, { out: c('N2') });
+    cite('The Chronicle, 2026, on the PDX New Deal', ['N1', 'eight hundred'], c('N2'));
+    B('the city picks', 470, 800, 72, ['N2', 'city picks'], null, LT());
+    B('you pick', 1450, 800, 84, ['N2', 'Cash does'], null, { bg: FIR });
+    B('close the hole, hand back the rest', 960, 950, 68, ['N2', 'closes the hole'], null, RO);
   }
   function sRepairs() {
     plates([['ramp', c('S1') - 0.6, { z: [1.0, 1.08] }], ['surtax', c('S2b') - 0.3, { z: [1.0, 1.08] }], ['condo', c('S3') - 0.3, { z: [1.0, 1.1] }]], ce('S3') + 0.6);
@@ -340,9 +383,14 @@
     card(960, 560, 1500, 640, ['V1', 'The dollar'], () => {
       D('before anyone votes', 0, -245, 50, { color: K.grey });
       rows([["figures are the proposal's estimates", ['V1', 'estimates']], ["the city hasn't run them", ['V1', "hasn't run"]], ['likely needs federal approval', ['V1', 'federal approval']], ['target start: January 2030', ['V1', 'target start']], ['about 3 years of street fee first', ['V1', 'three years']], ['city lawyers sign off', ['V1', 'city lawyers']]], -620, -150, 52, 78);
+    }, { out: c('V1b') });
+    card(960, 560, 1500, 560, ['V1b', 'The income tax'], () => {
+      D('the income tax half', 0, -205, 50, { color: K.grey });
+      rows([['needs a public vote', ['V1b', 'public vote']], ['some high earners could leave', ['V1b', 'high earners']], ['bad year: the check shrinks', ['V1b', 'bad year']], ["doesn't cover the $76M one-time gap", ['V1b', 'not the seventy']]], -620, -95, 56, 92);
     }, { out: c('V2') });
     B('still off the table: taxing land value', 960, 170, 64, ['V2', 'off the table'], null);
-    B('needs Salem and a statewide vote', 960, 890, 66, ['V2', 'take Salem'], null, { bg: FIR });
+    B('needs Salem and a statewide vote', 960, 290, 60, ['V2', 'take Salem'], null, LT());
+    B('it could replace the income tax', 960, 890, 70, ['V2', 'replace the'], null, { bg: FIR });
   }
 
   // 7. close
@@ -354,17 +402,18 @@
     B("plus a fee that won't fix it", 1280, 880, 64, ['H1', 'flat street fee'], c('H2'), RO);
     const a = fadeIn(c('H2') - 0.1, 0.4);
     if (a > 0) {
-      box(0, 300, W, 420, 'rgba(22,22,22,0.88)', a);
+      box(0, 300, W, 520, 'rgba(22,22,22,0.88)', a);
       D('charge for rush hour and parking.', 960, 410, 88, { color: K.cream, alpha: fadeIn(w('H2', 'Charge for'), 0.3) });
-      D('return the fee, and send a check.', 960, 530, 88, { color: '#e88aa0', alpha: fadeIn(w('H2', 'give everyone'), 0.3) });
-      M('the portland bargain', 960, 655, 38, { color: K.cream, alpha: fadeIn(ce('H2', 0.4), 0.4) });
-    } else KC += 3;
+      D('delete the street fee.', 610, 530, 72, { color: '#e88aa0', alpha: fadeIn(w('H2', 'Delete'), 0.3) }); D('close the gap.', 1395, 530, 72, { color: '#e88aa0', alpha: fadeIn(w('H2', 'Close'), 0.3) });
+      D('send everyone the same check.', 960, 640, 88, { color: K.cream, alpha: fadeIn(w('H2', 'send everyone'), 0.3) });
+      M('the portland bargain', 960, 760, 38, { color: K.cream, alpha: fadeIn(ce('H2', 0.4), 0.4) });
+    } else KC += 5;
   }
 
   // ---------- assembly ----------
   function buildScenes() {
     const S = (id, draw, paper = false, lead = 0.6) => ({ start: Math.max(0, c(id) - lead), draw, paper });
-    SCN = [{ start: 0, draw: sOpen }, S('B3', sFee), { start: ce('B5') - 0.1, draw: sTitle }, S('C1', sFight), S('C1b', sRivals), S('C2', sTwo, true), S('D1', sGood), S('E1', sCharge), S('E4', sSwap, true), S('E6', sSave), S('G1', sLaw), S('P1', sPark), S('K1', sCheck), S('S1', sRepairs), S('F1', sWho), S('V1', sFine), S('H1', sEnd)];
+    SCN = [{ start: 0, draw: sOpen }, S('B3', sFee), { start: ce('B5') - 0.1, draw: sTitle }, S('C1', sFight), S('C1b', sRivals), S('C2', sTwo, true), S('D1', sGood), S('E1', sCharge), S('E4', sSwap, true), S('E6', sSave), S('G1', sLaw), S('P1', sPark), S('K1', sCheck), S('T1', sVote), S('S1', sRepairs), S('F1', sWho), S('V1', sFine), S('H1', sEnd)];
     const E = [];
     SCN.slice(1).forEach((s) => E.push({ name: 'cut', t: s.start + 0.05 }));
     E.push({ name: 'title', t: ce('B5') + 0.3 });
