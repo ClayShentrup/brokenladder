@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Portland Bargain — v3.0 | Two-Track Omnibus Policy Monograph</title>
+
+  <!-- Google Fonts: Schibsted Grotesk (Display), DM Sans (Body), IBM Plex Mono (Data & Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F1EA',
+            putty: '#EDE8DC',
+            highlight: '#F9F7F2',
+            ink: '#1A221E',
+            moss: '#4F5B54',
+            fir: '#1E4D3B',
+            firBright: '#3BA577',
+            rust: '#C84B31',
+            rustBright: '#E06045',
+            ochre: '#C98F24',
+            ochreBright: '#E0A73A',
+            slateblue: '#3D6A7D',
+            slateBright: '#5FA3BE',
+            workbench: '#19241F',
+            workbenchDeep: '#131C18',
+            workbenchLine: '#2C3D35',
+            rule: '#CFC8B8',
+          },
+          fontFamily: {
+            display: ['Schibsted Grotesk', 'sans-serif'],
+            sans: ['DM Sans', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Strict 2px architectural border-radius, zero drop shadows, zero gradients */
+    * {
+      border-radius: 2px !important;
+      box-shadow: none !important;
+      background-image: none;
+    }
+
+    body {
+      background-color: #F4F1EA;
+      color: #1A221E;
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.62;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle low-opacity SVG paper-grain noise overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Schibsted Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Mechanical 2px architectural toggle switch */
+    .mech-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 40px;
+      height: 20px;
+      background: #131C18;
+      border: 1px solid #3D5247;
+      border-radius: 2px !important;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .mech-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      background: #6E8277;
+      border-radius: 1px !important;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .mech-switch:checked {
+      background: #1E4D3B;
+      border-color: #3BA577;
+    }
+    .mech-switch:checked::after {
+      transform: translateX(20px);
+      background: #F4F1EA;
+    }
+
+    /* Responsive 16:9 YouTube Embed Container */
+    .video-embed-frame {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border: 1px solid #1A221E;
+      border-radius: 2px !important;
+      background: #19241F;
+    }
+    .video-embed-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Collapsible details/summary */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .details-plus {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="paper-grain antialiased selection:bg-ochre/25 selection:text-ink">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 min-w-0">
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-ink uppercase truncate">
+          THE PORTLAND BARGAIN &mdash; v3.0
+        </span>
+        <span class="hidden md:inline-block font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 border border-ink text-ink bg-putty shrink-0">
+          TWO-TRACK OMNIBUS
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-4 sm:gap-5 font-mono text-[11px] uppercase tracking-wider text-moss shrink-0">
+        <a href="#workbench" class="hover:text-ink transition-colors">Workbench</a>
+        <a href="#incidence" class="hover:text-ink transition-colors">Incidence</a>
+        <a href="#mechanics" class="hidden sm:inline hover:text-ink transition-colors">Mechanics</a>
+        <a href="#vs-pdx-new-deal" class="text-rust font-semibold hover:text-ink transition-colors">vs. New Deal</a>
+        <a href="#checklist" class="hidden md:inline hover:text-ink transition-colors">Checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HEADER & METADATA BAR -->
+    <section class="border-b border-ink">
+      <div class="border-b border-rule bg-putty/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-moss">
+          <span class="text-ink font-semibold">
+            THE PORTLAND BARGAIN // VERSION 3.0 // TWO-TRACK OMNIBUS // DECEMBER 2026 // 292,404 PORTLAND HOUSEHOLDS
+          </span>
+          <span class="text-fir font-semibold">
+            TRACK 1 (COUNCIL) + TRACK 2 (VOTER REFERRAL)
+          </span>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+        <div class="max-w-4xl mb-10">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-extrabold text-ink leading-[1.03] mb-4">
+            The Portland Bargain
+          </h1>
+          <p class="font-display text-xl sm:text-2xl text-fir font-semibold leading-snug mb-6">
+            A two-track omnibus for Mayor and City Council: price rush-hour traffic and curb scarcity to delete the flat Street Fee, and refer a 0.5% flat resident income tax to close the $34.5M ongoing General Fund gap and send every remaining dollar back as an equal ~$397 household check.
+          </p>
+
+          <!-- Responsive 16:9 YouTube Embed Directly Under Subtitle -->
+          <div class="mb-8">
+            <div class="video-embed-frame">
+              <iframe
+                src="https://www.youtube.com/embed/0BqP33sIvBM"
+                title="The Portland Bargain"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="mt-2 font-mono text-[11px] uppercase tracking-wider text-moss leading-relaxed">
+              Note: This briefing reflects an earlier version of the proposal (prior to adding the Track 2 0.5% flat income tax and expanded ~$397 check). An updated video is in production.
+            </div>
+          </div>
+
+          <!-- 2. EXECUTIVE THESIS -->
+          <div class="space-y-4 text-base sm:text-[17px] text-ink/90 leading-relaxed max-w-3xl">
+            <p>
+              Starting January 1, 2027, Portland adds a &ldquo;Street Fee&rdquo; (Transportation Utility Fee: $12/month for a house, $8.40/month for most apartments, 4.3% on commercial utility bills). <strong>&ldquo;It&rsquo;s called a street fee, but it&rsquo;s not a fee for using the street. It&rsquo;s a fee for having a home.&rdquo;</strong> A car-free resident pays full price; a rush-hour commuter from outside the city pays zero.
+            </p>
+            <p>
+              <strong>The Portland Bargain (v3.0)</strong> packages revenue tools designed to fit Oregon law into a <strong>Two-Track Omnibus</strong> for Mayor and City Council&mdash;pricing rush-hour traffic and scarce parking to delete the Street Fee, closing Portland&rsquo;s ongoing General Fund deficit, and returning every remaining dollar as an equal <strong>~$397/household</strong> check across 292,404 Portland households.
+            </p>
+          </div>
+
+          <!-- Two-Track Summary Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
+            <div class="bg-highlight border border-ink border-t-4 border-t-fir p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-fir mb-1.5">
+                TRACK 1 &middot; MAYOR &amp; CITY COUNCIL ORDINANCE PACKAGE (NO BALLOT NEEDED)
+              </div>
+              <p class="text-sm text-ink/90 leading-relaxed">
+                A rush-hour cordon (targeting <strong>$56M/yr net</strong> after operating costs, ~$69M gross, Jan. 2030 target launch, federal approval likely needed) repeals the <strong>$46.5M Street Fee</strong> once net revenue covers it on an annualized basis, plus <strong>$9.5M/yr</strong> for paving. Dynamic curb pricing (<strong>$15M</strong> FY30 placeholder) plus a commercial surface-lot stall charge (<strong>$15M</strong>) fund an <strong>$18M/yr</strong> parking flat check (<strong>$62/household</strong> across 292,404 households) and <strong>$7.0M&ndash;$9.6M/yr</strong> in tax repairs (BLT $100k cliff ramp, CEO pay surtax repeal, for-sale condo IZ mandate repeal).
+              </p>
+            </div>
+
+            <div class="bg-highlight border border-ink border-t-4 border-t-slateblue p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slateblue mb-1.5">
+                TRACK 2 &middot; ONE NARROWLY CARVED-OUT COUNCIL REFERRAL TO VOTERS
+              </div>
+              <p class="text-sm text-ink/90 leading-relaxed">
+                A <strong>0.5% flat personal income tax</strong> on Portland residents&rsquo; Oregon taxable income (estimated at <strong>~$29.4B</strong> from TY 2024 Oregon DOR data). At an assumed <strong>10% collection/avoidance loss</strong>, it nets <strong>~$132.5M/yr</strong>: the first <strong>$34.5M/yr</strong> closes Portland&rsquo;s ongoing General Fund gap (confirmed in the Dec. 2026 forecast; does not cover the $76.3M one-time gap or fund the PDX New Deal, which is up to $800M a year before the taxes it cancels, including a reported $450M or so for city services), and every remaining dollar (<strong>~$98.0M/yr</strong>) goes out as an equal <strong>$335/household</strong> check. Combined flat check: <strong>$335 + $62 = ~$397/household/yr</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-COLUMN PRINCIPLE BOX -->
+        <div class="bg-putty border border-ink p-5 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-rule">
+            <h2 class="font-display text-lg sm:text-xl font-bold text-ink">
+              Core Design Principles &amp; Honest Trade-Offs
+            </h2>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-fir font-semibold">
+              UNIFORM PRICING &middot; TRANSPARENT TRADE-OFFS
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-ink/90">
+            <div>
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-fir mb-1.5">
+                01 &middot; Uniform Pricing Beats Subsidized Parking
+              </div>
+              <p class="leading-relaxed text-moss">
+                Preserves the price signal at the cordon and curb; flat cash goes to drivers and bus riders alike; car-free residents pay nothing at the cordon or curb and get the full check (though some business costs can still reach them through prices).
+              </p>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-fir mb-1.5">
+                02 &middot; No Work Penalty on the Parking Check
+              </div>
+              <p class="leading-relaxed text-moss">
+                Because the parking check is funded by parking and never phases out, it adds no tax on earning more. The Track 2 0.5% income tax <em>does</em> add a small marginal tax on earning more (pushing Portland&rsquo;s combined top rate from 13.9% today / 14.7% in 2028 to 14.4% / 15.2%), accepted as a transparent trade-off for closing the ongoing General Fund gap and boosting progressivity.
+              </p>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slateblue mb-1.5">
+                03 &middot; Voter Approval &amp; Commuter Split
+              </div>
+              <p class="leading-relaxed text-moss">
+                Track 2 requires voter approval via Council referral. Commuters who live outside Portland do not pay the resident income tax&mdash;they contribute through the Track 1 rush-hour cordon and curb pricing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE DARK-PINE WORKBENCH (#19241F) -->
+    <section id="workbench" class="bg-workbench text-paper border-b border-ink py-14 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Workbench Header & 3-Way Collection Loss Selector -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 mb-8 border-b border-workbenchLine">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-ochreBright mb-1.5">
+              INTERACTIVE FISCAL WORKBENCH &middot; 292,404 PORTLAND HOUSEHOLDS
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-paper leading-tight">
+              Two-Track Omnibus Simulator
+            </h2>
+            <p class="text-sm text-paper/75 mt-1.5 max-w-2xl">
+              Toggle Track 1 ordinances and the Track 2 voter referral independently, or test how the Track 2 collection &amp; avoidance loss assumption changes the household check and quintile impact.
+            </p>
+          </div>
+
+          <!-- 3-Way Segmented Selector for Track 2 Collection & Avoidance Loss -->
+          <div class="shrink-0">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-ochreBright mb-1.5">
+              TRACK 2 COLLECTION &amp; AVOIDANCE LOSS
+            </div>
+            <div class="inline-flex border border-workbenchLine bg-workbenchDeep" role="group" aria-label="Track 2 Collection Loss">
+              <button type="button" data-loss="0.04" class="loss-btn px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-paper/75 hover:text-paper border-r border-workbenchLine transition-colors">
+                4% ($427)
+              </button>
+              <button type="button" data-loss="0.10" class="loss-btn px-3 py-2 font-mono text-[11px] uppercase tracking-wider bg-fir text-paper font-semibold border-r border-workbenchLine transition-colors">
+                10% Base ($397)
+              </button>
+              <button type="button" data-loss="0.20" class="loss-btn px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-paper/75 hover:text-paper transition-colors">
+                20% ($346)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Mechanical Toggle Switches -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-workbenchLine border border-workbenchLine mb-8">
+          <!-- Switch 1: Track 1A -->
+          <label class="bg-workbench p-5 flex flex-col justify-between gap-3 cursor-pointer hover:bg-[#1E2B25] transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-firBright">
+                  <span id="led-1" class="inline-block w-2 h-2 bg-firBright"></span>
+                  <span>TRACK 1A &middot; COUNCIL</span>
+                </div>
+                <div class="font-display font-bold text-base text-paper mt-1 leading-snug">
+                  Rush-Hour Cordon &amp; Street Fee Repeal
+                </div>
+              </div>
+              <input type="checkbox" id="t-1a" checked class="mech-switch mt-0.5" />
+            </div>
+            <div class="font-mono text-xs text-paper/90">
+              <span class="text-firBright font-semibold">+$56M</span> net &minus; <span class="text-ochreBright">$46.5M</span> TUF
+            </div>
+            <p class="text-xs text-paper/65 leading-snug">
+              Jan. 2030 target launch; annualized net trigger; +$9.5M/yr paving surplus.
+            </p>
+          </label>
+
+          <!-- Switch 2: Track 1B -->
+          <label class="bg-workbench p-5 flex flex-col justify-between gap-3 cursor-pointer hover:bg-[#1E2B25] transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-firBright">
+                  <span id="led-2" class="inline-block w-2 h-2 bg-firBright"></span>
+                  <span>TRACK 1B &middot; COUNCIL</span>
+                </div>
+                <div class="font-display font-bold text-base text-paper mt-1 leading-snug">
+                  Curb + Surface Stalls + $62 Check
+                </div>
+              </div>
+              <input type="checkbox" id="t-1b" checked class="mech-switch mt-0.5" />
+            </div>
+            <div class="font-mono text-xs text-paper/90">
+              <span class="text-firBright font-semibold">+$30M</span> &minus; <span class="text-ochreBright">$18M</span> check
+            </div>
+            <p class="text-xs text-paper/65 leading-snug">
+              $15M FY30 curb placeholder + $15M per-stall charge; $62/hh parking check from FY29.
+            </p>
+          </label>
+
+          <!-- Switch 3: Track 1C -->
+          <label class="bg-workbench p-5 flex flex-col justify-between gap-3 cursor-pointer hover:bg-[#1E2B25] transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-ochreBright">
+                  <span id="led-3" class="inline-block w-2 h-2 bg-firBright"></span>
+                  <span>TRACK 1C &middot; COUNCIL</span>
+                </div>
+                <div class="font-display font-bold text-base text-paper mt-1 leading-snug">
+                  Three Tax &amp; Housing Repairs
+                </div>
+              </div>
+              <input type="checkbox" id="t-1c" checked class="mech-switch mt-0.5" />
+            </div>
+            <div class="font-mono text-xs text-paper/90">
+              <span class="text-rustBright font-semibold">&minus;$7.0M to &minus;$9.6M/yr</span>
+            </div>
+            <p class="text-xs text-paper/65 leading-snug">
+              BLT $100k cliff ramp (~$2M), CEO pay surtax repeal ($5M&ndash;$7.6M), condo IZ repeal.
+            </p>
+          </label>
+
+          <!-- Switch 4: Track 2 -->
+          <label class="bg-workbench p-5 flex flex-col justify-between gap-3 cursor-pointer hover:bg-[#1E2B25] transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-slateBright">
+                  <span id="led-4" class="inline-block w-2 h-2 bg-firBright"></span>
+                  <span>TRACK 2 &middot; VOTER REFERRAL</span>
+                </div>
+                <div class="font-display font-bold text-base text-paper mt-1 leading-snug">
+                  0.5% Flat Resident Income Tax
+                </div>
+              </div>
+              <input type="checkbox" id="t-2" checked class="mech-switch mt-0.5" />
+            </div>
+            <div id="switch-t2-sub" class="font-mono text-xs text-paper/90">
+              <span class="text-slateBright font-semibold">$34.5M</span> GF + <span class="text-ochreBright">$335/hh</span> check
+            </div>
+            <p class="text-xs text-paper/65 leading-snug">
+              Closes ongoing GF gap first; rebates every remaining dollar equally to households.
+            </p>
+          </label>
+        </div>
+
+        <!-- 4-Card Live KPI Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-workbenchLine border border-workbenchLine mb-8">
+          <!-- KPI 1: Total Flat Check / Household -->
+          <div class="bg-workbenchDeep p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-paper/60 mb-1.5">
+              TOTAL FLAT CHECK / HH (292,404 HH)
+            </div>
+            <div id="kpi-check" class="font-mono text-2xl font-semibold text-ochreBright leading-tight">
+              ~$397 / yr
+            </div>
+            <div id="kpi-check-sub" class="font-mono text-[11px] text-paper/65 mt-1.5">
+              $62 parking + $335 income tax
+            </div>
+          </div>
+
+          <!-- KPI 2: FY30 Ongoing General Fund Net -->
+          <div class="bg-workbenchDeep p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-paper/60 mb-1.5">
+              FY30 ONGOING GENERAL FUND NET
+            </div>
+            <div id="kpi-gf" class="font-mono text-xl sm:text-2xl font-semibold text-slateBright leading-tight">
+              +$36.9M&ndash;$39.5M/yr
+            </div>
+            <div id="kpi-gf-sub" class="font-mono text-[11px] text-paper/65 mt-1.5">
+              $34.5M Track 2 + $2.4M&ndash;$5.0M Track 1
+            </div>
+          </div>
+
+          <!-- KPI 3: Bottom-Fifth Avg Net Gain -->
+          <div class="bg-workbenchDeep p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-paper/60 mb-1.5">
+              BOTTOM-FIFTH AVG NET GAIN
+            </div>
+            <div id="kpi-q1" class="font-mono text-2xl font-semibold text-firBright leading-tight">
+              ~+$364 / yr
+            </div>
+            <div id="kpi-q1-sub" class="font-mono text-[11px] text-paper/65 mt-1.5">
+              Track 1 (+$70) + Track 2 (+$294)
+            </div>
+          </div>
+
+          <!-- KPI 4: Street Fee Status -->
+          <div class="bg-workbenchDeep p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-paper/60 mb-1.5">
+              STREET FEE STATUS
+            </div>
+            <div id="kpi-tuf" class="font-mono text-base sm:text-lg font-semibold text-firBright leading-tight">
+              Repealed Jan. 2030
+            </div>
+            <div id="kpi-tuf-sub" class="font-mono text-[11px] text-paper/65 mt-1.5">
+              Annualized net trigger; paid ~3 yrs first (2027&ndash;29)
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Responsive Chart.js Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Chart 01: FY27–FY31 Revenue & Allocation Ramp -->
+          <div class="bg-workbenchDeep border border-workbenchLine p-5 sm:p-6">
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ochreBright">CHART 01 &middot; 5-YEAR RAMP</span>
+              <span class="font-mono text-[11px] text-paper/55">FY2027&ndash;FY2031 ($M)</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-paper mb-1">
+              FY27&ndash;FY31 Revenue &amp; Allocation Ramp
+            </h3>
+            <p class="font-mono text-[11px] text-paper/65 mb-4">
+              Illustrative schedule: 2027 vote, 0.5% tax on 2028 income, payments arriving spring 2029 (FY29 revenue &amp; $34.5M GF plug), and first Track 2 checks in FY30 (second half of 2029, before the Jan. 2030 cordon).
+            </p>
+            <div class="relative h-72 w-full">
+              <canvas id="chartRamp"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 02: Track 2 Net Annual Impact Across All Five Fifths -->
+          <div class="bg-workbenchDeep border border-workbenchLine p-5 sm:p-6">
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ochreBright">CHART 02 &middot; ALL FIVE FIFTHS</span>
+              <span id="chart2-loss-badge" class="font-mono text-[11px] text-paper/55">10% LOSS ASSUMPTION</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-paper mb-1">
+              Track 2 (0.5% Tax + Check) Across All Five Fifths
+            </h3>
+            <p class="font-mono text-[11px] text-paper/65 mb-4">
+              Per household, rough estimate (TY 2024 DOR Multnomah quintiles &times; ~1.16 returns/hh). Updates live with collection loss selector.
+            </p>
+            <div class="relative h-72 w-full">
+              <canvas id="chartQuintiles"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 03: Bottom-Fifth Combined Household Incidence Breakdown -->
+        <div class="bg-workbenchDeep border border-workbenchLine p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ochreBright">CHART 03 &middot; BOTTOM-FIFTH COMBINED INCIDENCE ($/YR)</span>
+              <h3 class="font-display text-xl font-bold text-paper mt-0.5">
+                Bottom-Fifth Combined Household Incidence Breakdown (Track 1 + Track 2)
+              </h3>
+              <p class="font-mono text-[11px] text-paper/65 mt-1">
+                Component breakdown per bottom-fifth household per year across all active switches and the selected Track 2 collection-loss assumption.
+              </p>
+            </div>
+            <span id="chart3-net-badge" class="font-mono text-[11px] px-2.5 py-1 border border-workbenchLine text-ochreBright shrink-0">
+              NET AVG: ~+$364/YR
+            </span>
+          </div>
+          <div class="relative h-80 w-full">
+            <canvas id="chartIncidence"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. HOUSEHOLD INCIDENCE SECTION -->
+    <section id="incidence" class="border-b border-ink bg-paper py-14 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="font-mono text-xs uppercase tracking-widest text-fir">
+            01 / HOUSEHOLD INCIDENCE ESTIMATE
+          </div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 bg-putty border border-ink text-rust">
+            ROUGH PROPOSAL ESTIMATE &middot; NOT A CITY FORECAST
+          </span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight mb-8">
+          What This Means for Portland Households
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
+          <!-- Table 1: Track 2 Only Across All Five Fifths -->
+          <div class="lg:col-span-6 bg-highlight border border-ink">
+            <div class="px-5 py-3.5 bg-ink text-paper flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider">
+                Table 1: Track 2 Only (0.5% Tax + $335 Check)
+              </span>
+              <span class="font-mono text-[11px] text-ochreBright">
+                PER HOUSEHOLD / YR
+              </span>
+            </div>
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-putty border-b border-ink font-mono text-[11px] uppercase tracking-wider text-moss">
+                  <th class="p-3.5">Fifth of Filers</th>
+                  <th class="p-3.5 text-right">Net Impact (10% Loss)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule">
+                <tr>
+                  <td class="p-3.5 font-medium text-ink">Bottom fifth</td>
+                  <td class="p-3.5 text-right font-mono font-semibold text-fir">+$294</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium text-ink">Second fifth</td>
+                  <td class="p-3.5 text-right font-mono font-semibold text-fir">+$175</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium text-ink">Middle fifth</td>
+                  <td class="p-3.5 text-right font-mono font-semibold text-fir">+$63</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium text-ink">Fourth fifth</td>
+                  <td class="p-3.5 text-right font-mono font-semibold text-rust">&minus;$113</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-medium text-ink">Top fifth</td>
+                  <td class="p-3.5 text-right font-mono font-semibold text-rust">&minus;$1,145</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="px-4 py-3.5 bg-putty/70 border-t border-rule text-xs text-moss leading-relaxed space-y-1.5">
+              <p>
+                <strong class="text-ink">Break-even threshold:</strong> Households under <strong>~$67,000</strong> in Oregon taxable income come out ahead on Track 2 alone.
+              </p>
+              <p>
+                <strong class="text-ink">Methodology note:</strong> Rough estimate converting TY 2024 Oregon DOR Multnomah County per-return quintiles to households using the citywide average of ~1.16 returns per household; that ratio likely varies by income.
+              </p>
+            </div>
+          </div>
+
+          <!-- Table 2: Bottom-Fifth Combined Impact (Track 1 + Track 2) -->
+          <div class="lg:col-span-6 bg-highlight border border-ink">
+            <div class="px-5 py-3.5 bg-ink text-paper flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider">
+                Table 2: Bottom-Fifth Combined (Track 1 + Track 2)
+              </span>
+              <span class="font-mono text-[11px] text-ochreBright">
+                PER HOUSEHOLD / YR
+              </span>
+            </div>
+            <table class="w-full text-left border-collapse text-sm">
+              <tbody class="divide-y divide-rule">
+                <tr>
+                  <td class="p-3 text-ink/90">Parking flat check (Track 1)</td>
+                  <td class="p-3 text-right font-mono font-semibold text-fir whitespace-nowrap">+$62</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-ink/90">Track 2 income-tax flat check (10% loss)</td>
+                  <td class="p-3 text-right font-mono font-semibold text-fir whitespace-nowrap">+$335</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-ink/90">Street fee gone <span class="text-xs text-moss">(assumes half off on average)</span></td>
+                  <td class="p-3 text-right font-mono font-semibold text-fir whitespace-nowrap">+$54</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-ink/90">Business street fee no longer passed on</td>
+                  <td class="p-3 text-right font-mono font-semibold text-fir whitespace-nowrap">+$10</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-ink/90">Business tax changes</td>
+                  <td class="p-3 text-right font-mono font-semibold text-fir whitespace-nowrap">+$2</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-ink/90">0.5% resident income tax <span class="text-xs text-moss">(bottom fifth avg)</span></td>
+                  <td class="p-3 text-right font-mono font-semibold text-rust whitespace-nowrap">&minus;$41</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-ink/90">Rush-hour charge <span class="text-xs text-moss">(assumes 6% of resident peak trips)</span></td>
+                  <td class="p-3 text-right font-mono font-semibold text-rust whitespace-nowrap">&minus;$45</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-ink/90">Higher curb prices</td>
+                  <td class="p-3 text-right font-mono font-semibold text-rust whitespace-nowrap">&minus;$12</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-ink/90">Parking lot charge passed on</td>
+                  <td class="p-3 text-right font-mono font-semibold text-rust whitespace-nowrap">&minus;$1</td>
+                </tr>
+                <tr class="bg-putty border-t-2 border-ink">
+                  <td class="p-3.5 font-display font-bold text-ink">Net Average (Bottom Fifth)</td>
+                  <td class="p-3.5 text-right font-mono text-base font-bold text-fir whitespace-nowrap">about +$364/yr</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bottom-Fifth Variation & Assumptions Callout Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="bg-highlight border border-ink border-t-4 border-t-fir p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-fir font-semibold mb-1">
+              Never Drives In at Rush Hour
+            </div>
+            <div class="font-mono text-2xl font-bold text-fir mb-1.5">about +$408/yr</div>
+            <p class="text-xs text-moss leading-relaxed">
+              Bottom-fifth household that never crosses the rush-hour cordon (car-free, transit-dependent, or off-peak).
+            </p>
+          </div>
+
+          <div class="bg-highlight border border-ink border-t-4 border-t-rust p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-rust font-semibold mb-1">
+              Drives In Every Workday ($5/Trip)
+            </div>
+            <div class="font-mono text-2xl font-bold text-rust mb-1.5">about &minus;$837/yr</div>
+            <p class="text-xs text-moss leading-relaxed">
+              Before counting time saved. Roughly <strong>3.6%</strong> of low-income households if all bottom-quintile peak trips were made by daily drivers.
+            </p>
+          </div>
+
+          <div class="bg-putty border border-ink p-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-ink font-semibold mb-1">
+              Collection Loss Sensitivity
+            </div>
+            <div class="font-mono text-lg font-bold text-ink mb-1.5">
+              $427 <span class="text-xs font-normal text-moss">(4%)</span> &middot; $397 <span class="text-xs font-normal text-moss">(10%)</span> &middot; $346 <span class="text-xs font-normal text-moss">(20%)</span>
+            </div>
+            <p class="text-xs text-moss leading-relaxed">
+              The 10% loss assumption is a judgment call: Portland&rsquo;s Arts Tax audit showed ~82% collection and ~17% admin cost, balanced against most Track 2 revenue coming from existing filers.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-putty/70 border border-rule p-4 text-xs sm:text-sm text-moss leading-relaxed">
+          <strong class="text-ink">Note on the ~$29.4B tax base:</strong> Estimated from TY 2024 Oregon DOR data by subtracting East County cities (Gresham, Troutdale, Fairview) from Multnomah County. TY 2024 is a single year, and personal income fluctuates with the stock market.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. POLICY MECHANICS (5 NUMBERED COMPONENTS WITH COLLAPSIBLE ECONOMIST'S NOTES) -->
+    <section id="mechanics" class="border-b border-ink bg-putty/40 py-14 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <div class="font-mono text-xs uppercase tracking-widest text-fir mb-2">
+            02 / POLICY MECHANICS &amp; STRUCTURAL COMPARISON
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
+            Five components of the Two-Track Omnibus.
+          </h2>
+        </div>
+
+        <div class="space-y-8">
+          <!-- 01: Rush-Hour Cordon & Street Fee Repeal -->
+          <div class="bg-highlight border border-ink border-t-4 border-t-fir p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-rule">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-fir">
+                01 / TRACK 1A &middot; ART. IX &sect;3A ROAD LOCKBOX
+              </span>
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-fir text-paper">
+                $56M NET TARGET &minus; $46.5M TUF = +$9.5M PAVING
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-ink mb-3">
+              Rush-Hour Cordon &amp; Street Fee Repeal
+            </h3>
+            <div class="space-y-3 text-sm sm:text-[15px] text-ink/90 leading-relaxed mb-5 max-w-4xl">
+              <p>
+                <strong>Target: $56M/yr net after operating costs</strong> (~$69M gross, roughly 55,000 paid weekday entries at an illustrative $5 peak charge; needs checking against PBOT traffic counts). Nights and weekends remain free, protecting downtown dining, retail, and nightlife.
+              </p>
+              <p>
+                <strong>Annualized net trigger &amp; timeline:</strong> Target launch is January 2030, meaning households pay the Street Fee for roughly three years first (2027&ndash;2029). Repeal triggers only once net cordon revenue covers the $46.5M/yr Street Fee on an annualized basis. Federal approval is likely needed, and upfront camera and gantry setup costs are not yet budgeted.
+              </p>
+            </div>
+            <details class="bg-putty border border-rule">
+              <summary class="px-4 py-3 cursor-pointer flex items-center justify-between font-mono text-xs font-semibold text-ink hover:bg-putty/70 transition-colors">
+                <span>ECONOMIST&rsquo;S NOTE #1: PCC 17.20.070 TIERS &amp; FEDERAL REVIEW</span>
+                <span class="details-plus font-mono text-base leading-none transition-transform">+</span>
+              </summary>
+              <div class="px-4 py-3.5 border-t border-rule text-xs sm:text-sm text-moss leading-relaxed">
+                Under PCC 17.20.070, single-family Street Fee discounts provide 50% off ($72/yr) at &le;60% MFI and 80% off ($28.80/yr) at &le;30% MFI, while PBOT&rsquo;s multifamily cross-utility credit with PGE and Pacific Power targets mid-2027. On the federal side, congestion pricing touching federal-aid corridors likely requires federal approval (federal pushback on New York&rsquo;s program required a March 2026 court ruling).
+              </div>
+            </details>
+          </div>
+
+          <!-- 02: Dynamic Curb Pricing & Commercial Surface-Lot Stall Charge -->
+          <div class="bg-highlight border border-ink border-t-4 border-t-slateblue p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-rule">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slateblue">
+                02 / TRACK 1B &middot; NON-&sect;3A PARKING &amp; PRIVILEGE POOL
+              </span>
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-slateblue text-paper">
+                $15M CURB + $15M STALLS &rarr; $62/HH CHECK
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-ink mb-3">
+              Dynamic Curb Pricing &amp; Commercial Surface-Lot Stall Charge
+            </h3>
+            <div class="space-y-3 text-sm sm:text-[15px] text-ink/90 leading-relaxed mb-5 max-w-4xl">
+              <p>
+                <strong>Dynamic Curb Pricing ($15M FY30 placeholder):</strong> Explicitly depends on new metered areas, longer hours, and higher peak rates&mdash;rebalancing existing meters alone will not generate $15M.
+              </p>
+              <p>
+                <strong>Commercial Surface-Lot Stall Charge ($15M/yr):</strong> Illustrative ~$100/month across ~12,500 commercial surface stalls (worked backward from $15M, not taken from a city inventory). Structured as a flat per-stall privilege charge designed to avoid ORS 317A.158(2)(b) gross-receipts preemption and designed not to trigger Measure 5 (ORS 310.140) because owners can avoid the charge by removing stalls or redeveloping the lot.
+              </p>
+            </div>
+            <details class="bg-putty border border-rule">
+              <summary class="px-4 py-3 cursor-pointer flex items-center justify-between font-mono text-xs font-semibold text-ink hover:bg-putty/70 transition-colors">
+                <span>ECONOMIST&rsquo;S NOTE #2: KNAPP, ROSEBURG &amp; ORS 310.140</span>
+                <span class="details-plus font-mono text-base leading-none transition-transform">+</span>
+              </summary>
+              <div class="px-4 py-3.5 border-t border-rule text-xs sm:text-sm text-moss leading-relaxed">
+                Under ORS 310.140, <em>Knapp v. City of Jacksonville</em> (2007), and <em>Roseburg School Dist. v. City of Roseburg</em> (1993), a charge imposed as an unavoidable consequence of property ownership counts as a property tax under Measure 5. <strong>Both fees were upheld as not subject to Measure 5.</strong> Because surface-lot owners control commercial parking use and can avoid the stall charge by removing stalls or redeveloping, the stall charge is designed to sit outside Measure 5.
+              </div>
+            </details>
+          </div>
+
+          <!-- 03: Three Tax & Housing Repairs -->
+          <div class="bg-highlight border border-ink border-t-4 border-t-ochre p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-rule">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-ochre">
+                03 / TRACK 1C &middot; STRUCTURAL REPAIRS
+              </span>
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-ochre text-ink font-semibold">
+                &minus;$7.0M TO &minus;$9.6M/YR
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-ink mb-3">
+              Three Tax &amp; Housing Repairs
+            </h3>
+            <ol class="list-decimal list-outside pl-5 space-y-2.5 text-sm sm:text-[15px] text-ink/90 leading-relaxed mb-5 max-w-4xl">
+              <li><strong>Smooth the Business License Tax $100k Cliff (~$2.0M/yr):</strong> Converts the Ord. 192163 $100,000 gross-receipts cliff into a smooth marginal ramp so growing small businesses aren&rsquo;t hit with a sudden tax wall.</li>
+              <li><strong>Repeal the CEO Pay Ratio Surtax (~$5.0M&ndash;$7.6M/yr):</strong> Eliminates a distorted surtax that hits a grocery chain full of cashiers while an investment firm with the same profit and CEO pay can owe nothing extra.</li>
+              <li><strong>Repeal the affordable-unit mandate on for-sale condos:</strong> The mandate acts as a hidden cost on new homes and has produced about three affordable condos in nine years.</li>
+            </ol>
+            <details class="bg-putty border border-rule">
+              <summary class="px-4 py-3 cursor-pointer flex items-center justify-between font-mono text-xs font-semibold text-ink hover:bg-putty/70 transition-colors">
+                <span>ECONOMIST&rsquo;S NOTE #3: FUNDING THE REPAIRS INSIDE TRACK 1</span>
+                <span class="details-plus font-mono text-base leading-none transition-transform">+</span>
+              </summary>
+              <div class="px-4 py-3.5 border-t border-rule text-xs sm:text-sm text-moss leading-relaxed">
+                All three repairs are fully funded inside Track 1B&rsquo;s $30M/yr parking pool alongside the $18M/yr ($62/hh) parking check, leaving +$2.4M to +$5.0M/yr net for the General Fund in FY30 even before Track 2 is counted.
+              </div>
+            </details>
+          </div>
+
+          <!-- 04: Track 2 — 0.5% Flat Resident Income Tax & Expanded Check -->
+          <div class="bg-highlight border border-ink border-t-4 border-t-slateblue p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-rule">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slateblue">
+                04 / TRACK 2 &middot; COUNCIL REFERRAL TO VOTERS
+              </span>
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-slateblue text-paper">
+                $34.5M ONGOING GF + $335/HH CHECK
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-ink mb-3">
+              Track 2: 0.5% Flat Resident Income Tax &amp; Expanded Check
+            </h3>
+            <div class="space-y-3 text-sm sm:text-[15px] text-ink/90 leading-relaxed mb-5 max-w-4xl">
+              <p>
+                Referred by City Council to Portland voters as a single, clean measure: a <strong>0.5% flat tax</strong> on Portland residents&rsquo; Oregon taxable income (~$29.4B estimated from TY 2024 DOR data). At a 10% collection/avoidance loss, it nets <strong>~$132.5M/yr</strong>&mdash;dedicating the first <strong>$34.5M/yr</strong> to close Portland&rsquo;s ongoing General Fund gap and rebating the remaining <strong>~$98.0M/yr</strong> as an equal <strong>$335/household</strong> check.
+              </p>
+              <p>
+                <strong>Who absorbs a bad year:</strong> The General Fund is paid first, so the check shrinks in a downturn. If the tax raised 15% less, the income-tax check would fall from $335 to about $267.
+              </p>
+              <p>
+                <strong>Honest trade-offs &amp; scope:</strong> Commuters who live outside Portland do not pay this tax (they pay via Track 1 cordon and curb charges). Adding 0.5% raises Portland&rsquo;s combined top marginal rate from <strong>13.9% to 14.4%</strong> today, and from <strong>14.7% to 15.2%</strong> in 2028 after Multnomah County&rsquo;s scheduled Preschool for All increase&mdash;which is why the proposal stops at 0.5% rather than 1%.
+              </p>
+            </div>
+            <details class="bg-putty border border-rule">
+              <summary class="px-4 py-3 cursor-pointer flex items-center justify-between font-mono text-xs font-semibold text-ink hover:bg-putty/70 transition-colors">
+                <span>ECONOMIST&rsquo;S NOTE #4: CONTRAST WITH 2024 MEASURE 118</span>
+                <span class="details-plus font-mono text-base leading-none transition-transform">+</span>
+              </summary>
+              <div class="px-4 py-3.5 border-t border-rule text-xs sm:text-sm text-moss leading-relaxed">
+                Oregon voters rejected Measure 118, a tax-funded rebate, in 2024. Track 2 also pairs a tax with a check, but it uses a small tax on residents&rsquo; income instead of a tax on business sales, and it closes the city&rsquo;s gap first.
+              </div>
+            </details>
+          </div>
+
+          <!-- 05: Comparison vs. Fair Share Tax & PDX New Deal -->
+          <div id="vs-pdx-new-deal" class="bg-highlight border border-ink border-t-4 border-t-rust p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-rule">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-rust">
+                05 / STRUCTURAL COMPARISON
+              </span>
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-rust text-paper">
+                VS. FAIR SHARE TAX &amp; PDX NEW DEAL
+              </span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-ink mb-4">
+              Comparison vs. Fair Share Tax &amp; PDX New Deal (4% PCEF)
+            </h3>
+
+            <!-- Explicit Scope Note -->
+            <div class="bg-putty border border-ink border-l-4 border-l-ochre p-4 mb-6 text-sm text-ink/90 leading-relaxed">
+              <strong>Scope Note:</strong> The Portland Bargain closes Portland&rsquo;s <strong>$34.5M ongoing General Fund gap</strong> (matching the City Economist&rsquo;s ~$33M Fair Share estimate) and returns every remaining dollar to households as cash. It <strong>does not</strong> cover the $76.3M one-time gap or fund the PDX New Deal (up to $800M a year before the taxes it cancels, including a reported $450M or so for city services).
+            </div>
+
+            <!-- 6-Row Comparison Table -->
+            <div class="overflow-x-auto border border-ink mb-8">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-putty border-b border-ink font-mono text-[11px] uppercase tracking-wider text-moss">
+                    <th class="p-3.5 border-r border-rule w-1/5">Dimension</th>
+                    <th class="p-3.5 border-r border-rule w-2/5 text-fir">The Portland Bargain (v3.0)</th>
+                    <th class="p-3.5 w-2/5 text-rust">Fair Share / PDX New Deal (4% PCEF)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-rule text-ink/90">
+                  <tr>
+                    <td class="p-3.5 border-r border-rule font-mono text-xs font-semibold uppercase">General Fund Goal</td>
+                    <td class="p-3.5 border-r border-rule bg-fir/[0.03]">Closes the <strong>$34.5M ongoing GF gap</strong> (plus $2.4M&ndash;$5.0M Track 1 net) and sends ~$98M+ back to households.</td>
+                    <td class="p-3.5">Fair Share aimed at ~$33M&ndash;$72M GF; PDX New Deal is up to $800M a year before the taxes it cancels, including a reported $450M or so for city services.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 border-r border-rule font-mono text-xs font-semibold uppercase">Tax Base</td>
+                    <td class="p-3.5 border-r border-rule bg-fir/[0.03]">Rush-hour cordon + curb/surface stalls (Track 1) + broad 0.5% flat resident income tax (Track 2).</td>
+                    <td class="p-3.5">CEO-ratio surtax on public companies (Fair Share) or quadrupling PCEF retail gross-receipts tax 1% &rarr; 4% (New Deal).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 border-r border-rule font-mono text-xs font-semibold uppercase">Everyday Staples</td>
+                    <td class="p-3.5 border-r border-rule bg-fir/[0.03]">Does not tax retail staples; repeals the 4.3% commercial Street Fee passed into prices.</td>
+                    <td class="p-3.5">4% PCEF taxes diapers, detergent, and household staples at large retailers while exempting luxury boutiques.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 border-r border-rule font-mono text-xs font-semibold uppercase">Border Leakage</td>
+                    <td class="p-3.5 border-r border-rule bg-fir/[0.03]">Nights/weekends free on cordon; 0.5% rate is modest compared to existing top-bracket stacking. Some high earners could move or shift income, which would shrink the check.</td>
+                    <td class="p-3.5">Stores in Beaverton or Clackamas County don&rsquo;t pay PCEF, pushing retail sales across the city line.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 border-r border-rule font-mono text-xs font-semibold uppercase">Low-Income Relief</td>
+                    <td class="p-3.5 border-r border-rule bg-fir/[0.03]"><strong>~$397/hh flat check</strong> + Street Fee repeal &rarr; estimated <strong>~+$364/yr</strong> bottom-fifth average gain.</td>
+                    <td class="p-3.5">Arts Tax repeal gives $0 to lowest-income residents already exempt under Ord. 192185 ($20k/$40k cutoffs).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 border-r border-rule font-mono text-xs font-semibold uppercase">Approval Path</td>
+                    <td class="p-3.5 border-r border-rule bg-fir/[0.03]">Track 1 by Council ordinance (federal review for cordon); Track 2 via single Council referral to voters.</td>
+                    <td class="p-3.5">Fair Share failed 6&ndash;7 at Council; for 4% PCEF, Council could pass it or refer it to voters; that isn&rsquo;t settled.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 4 PCEF Flaw Cards -->
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-rust mb-3">
+              FOUR STRUCTURAL FLAWS OF THE 4% PCEF SURCHARGE
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-paper border border-ink p-4">
+                <div class="font-mono text-[11px] font-semibold text-rust mb-1">FLAW 01</div>
+                <div class="font-display font-bold text-base text-ink mb-1">Regressive Everyday Staples</div>
+                <p class="text-xs sm:text-sm text-moss leading-relaxed">
+                  Even with SNAP and grocery exemptions, diapers, detergent, and household staples at Target are taxed while a $2,000 handbag at a local boutique isn&rsquo;t.
+                </p>
+              </div>
+              <div class="bg-paper border border-ink p-4">
+                <div class="font-mono text-[11px] font-semibold text-rust mb-1">FLAW 02</div>
+                <div class="font-display font-bold text-base text-ink mb-1">Border Leakage</div>
+                <p class="text-xs sm:text-sm text-moss leading-relaxed">
+                  At 4%, stores in Beaverton or Clackamas County don&rsquo;t pay PCEF, pushing retail sales across the city border.
+                </p>
+              </div>
+              <div class="bg-paper border border-ink p-4">
+                <div class="font-mono text-[11px] font-semibold text-rust mb-1">FLAW 03</div>
+                <div class="font-display font-bold text-base text-ink mb-1">Margin Distortion</div>
+                <p class="text-xs sm:text-sm text-moss leading-relaxed">
+                  A gross-receipts surcharge hits low-margin, high-volume businesses (like general merchandise and big-box retailers) far harder as a share of net profit than high-margin firms.
+                </p>
+              </div>
+              <div class="bg-paper border border-ink p-4">
+                <div class="font-mono text-[11px] font-semibold text-rust mb-1">FLAW 04</div>
+                <div class="font-display font-bold text-base text-ink mb-1">Overlapping Tax Stack &amp; Timing</div>
+                <p class="text-xs sm:text-sm text-moss leading-relaxed">
+                  Stacks directly on top of Portland&rsquo;s Business License Tax (2.6%), Multnomah County Business Income Tax (2.0%), the Metro Supportive Housing Services (SHS) business income tax (1.0%), and Oregon&rsquo;s Corporate Activity Tax (0.57%).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRE-DRAFTING LEGAL & TECHNICAL REVIEW CHECKLIST (9 ITEMS) -->
+    <section id="checklist" class="bg-putty/55 py-14 lg:py-16 border-b border-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4">
+            <div class="font-mono text-xs uppercase tracking-widest text-fir mb-2">
+              03 / PRE-DRAFTING VERIFICATION
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight mb-3">
+              City Attorney &amp; City Economist Review Checklist
+            </h2>
+            <p class="text-sm text-moss leading-relaxed">
+              Nine concrete sign-offs required before ordinance drafting, voter-referral language, or formal fiscal scoring.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="bg-highlight border border-ink p-5 sm:p-6 font-mono text-xs sm:text-[13px] text-ink/90 space-y-4 leading-relaxed">
+              <div class="flex items-start gap-3">
+                <span class="text-rust font-bold shrink-0">[01]</span>
+                <div>
+                  <strong class="uppercase text-ink">Federal Approval Path &amp; PBOT Traffic Count Audit:</strong> Federal approval is likely needed (legal review of VPPP / federal-aid corridors); audit PBOT traffic counts to verify ~55,000 paid weekday entries at $5.
+                </div>
+              </div>
+              <div class="flex items-start gap-3 pt-3 border-t border-rule">
+                <span class="text-slateblue font-bold shrink-0">[02]</span>
+                <div>
+                  <strong class="uppercase text-ink">Voter-Referral Mechanics for Track 2:</strong> City Attorney confirmation of voter-referral language and whether a Charter amendment is required for the 0.5% flat personal income tax (noting League of Oregon Cities handbook authority and statutory PERS / Social Security exemptions).
+                </div>
+              </div>
+              <div class="flex items-start gap-3 pt-3 border-t border-rule">
+                <span class="text-fir font-bold shrink-0">[03]</span>
+                <div>
+                  <strong class="uppercase text-ink">Article IX, Section 3a Clearance &amp; Annualized Repeal Trigger:</strong> Confirm whether <strong>both existing and new</strong> on-street curb parking revenue is free of Article IX, Section 3a (covering the $62 parking check), and draft the annualized net-revenue Street Fee repeal trigger.
+                </div>
+              </div>
+              <div class="flex items-start gap-3 pt-3 border-t border-rule">
+                <span class="text-fir font-bold shrink-0">[04]</span>
+                <div>
+                  <strong class="uppercase text-ink">Measure 5 / ORS 310.140 Review of Stall Charge:</strong> Confirm avoidability via stall removal or redevelopment keeps the commercial surface-lot stall charge outside Measure 5 (<em>Knapp</em> and <em>Roseburg</em>).
+                </div>
+              </div>
+              <div class="flex items-start gap-3 pt-3 border-t border-rule">
+                <span class="text-slateblue font-bold shrink-0">[05]</span>
+                <div>
+                  <strong class="uppercase text-ink">DOR Municipal-Boundary Audit &amp; Revenue Division Admin Cost:</strong> Replace the subtraction-based ~$29.4B Portland taxable income estimate with exact municipal-boundary DOR data, stress-test market-cycle volatility, and verify the 10% collection/avoidance loss assumption.
+                </div>
+              </div>
+              <div class="flex items-start gap-3 pt-3 border-t border-rule">
+                <span class="text-ochre font-bold shrink-0">[06]</span>
+                <div>
+                  <strong class="uppercase text-ink">Upfront Capital Budget &amp; Check-Distribution Outreach:</strong> Budget upfront capital costs for cordon gantries/cameras and outreach/administration costs for issuing the ~$397 check to non-filers and unbanked renters.
+                </div>
+              </div>
+              <div class="flex items-start gap-3 pt-3 border-t border-rule">
+                <span class="text-ochre font-bold shrink-0">[07]</span>
+                <div>
+                  <strong class="uppercase text-ink">Tax &amp; Benefits Treatment of the Check:</strong> Confirm whether the flat check counts as federal/state taxable income, or as countable income for SNAP, Medicaid, or SSI eligibility.
+                </div>
+              </div>
+              <div class="flex items-start gap-3 pt-3 border-t border-rule">
+                <span class="text-ochre font-bold shrink-0">[08]</span>
+                <div>
+                  <strong class="uppercase text-ink">Household Definition &amp; Anti-Duplication:</strong> Define &ldquo;household&rdquo; cleanly&mdash;since the city taxes returns (~338,667) but pays households (292,404)&mdash;and specify how to prevent duplicate claims.
+                </div>
+              </div>
+              <div class="flex items-start gap-3 pt-3 border-t border-rule">
+                <span class="text-slateblue font-bold shrink-0">[09]</span>
+                <div>
+                  <strong class="uppercase text-ink">PERS Exemption &amp; Base Verification:</strong> Confirm how much PERS income must be exempt under Oregon law, and whether the $29.4B estimated base already excludes it.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-paper py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <div class="font-mono font-semibold text-xs uppercase tracking-wider text-ink">
+          THE PORTLAND BARGAIN &middot; V3.0 TWO-TRACK OMNIBUS &middot; DECEMBER 2026
+        </div>
+        <p class="font-mono text-[11px] text-moss mt-1 max-w-3xl">
+          All revenue, ramp, and household incidence figures are proposal estimates requiring formal City Economist and City Attorney verification.
+        </p>
+      </div>
+      <div class="font-mono text-[11px] uppercase tracking-wider text-moss shrink-0">
+        PORTLAND, OR &middot; 292,404 HH
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE WORKBENCH & CHART.JS SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const C = {
+        firBright: '#3BA577',
+        rustBright: '#E06045',
+        ochreBright: '#E0A73A',
+        slateBright: '#5FA3BE',
+        paper: '#F4F1EA',
+        grid: 'rgba(244, 241, 234, 0.10)',
+        tick: 'rgba(244, 241, 234, 0.84)',
+      };
+
+      Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+      Chart.defaults.font.size = 11;
+      Chart.defaults.color = C.tick;
+
+      // Exact Track 2 Loss Presets (Gross 0.5% on $29.44B = $147.2M; GF Plug = $34.5M; 292,404 hh)
+      const LOSS_MODELS = {
+        '0.04': { label: '4% LOSS', netRev: 141.3, checkPool: 106.8, t2Check: 365, deltaFromBase: 30 },
+        '0.10': { label: '10% LOSS (BASE)', netRev: 132.5, checkPool: 98.0, t2Check: 335, deltaFromBase: 0 },
+        '0.20': { label: '20% LOSS', netRev: 117.8, checkPool: 83.3, t2Check: 284, deltaFromBase: -51 },
+      };
+
+      let currentLossKey = '0.10';
+
+      // Base Track 2 Quintile Net Impacts at 10% loss (per household/yr)
+      const BASE_QUINTILES = [294, 175, 63, -113, -1145];
+
+      // Ramp Arrays ($M) for FY27, FY28, FY29, FY30, FY31
+      const CORDON_RAMP = [0, 0, 0, 28, 56];
+      const PARKING_RAMP = [5, 23, 29, 30, 31]; // Curb [5,11,14,15,16] + Stalls [0,12,15,15,15]
+      const PARKING_CHECK_RAMP = [0, 0, 18, 18, 18];
+
+      // Controls
+      const t1a = document.getElementById('t-1a');
+      const t1b = document.getElementById('t-1b');
+      const t1c = document.getElementById('t-1c');
+      const t2 = document.getElementById('t-2');
+      const lossBtns = document.querySelectorAll('.loss-btn');
+      const leds = [
+        document.getElementById('led-1'),
+        document.getElementById('led-2'),
+        document.getElementById('led-3'),
+        document.getElementById('led-4'),
+      ];
+
+      // KPI & Label Elements
+      const kpiCheck = document.getElementById('kpi-check');
+      const kpiCheckSub = document.getElementById('kpi-check-sub');
+      const kpiGf = document.getElementById('kpi-gf');
+      const kpiGfSub = document.getElementById('kpi-gf-sub');
+      const kpiQ1 = document.getElementById('kpi-q1');
+      const kpiQ1Sub = document.getElementById('kpi-q1-sub');
+      const kpiTuf = document.getElementById('kpi-tuf');
+      const kpiTufSub = document.getElementById('kpi-tuf-sub');
+      const switchT2Sub = document.getElementById('switch-t2-sub');
+      const chart2LossBadge = document.getElementById('chart2-loss-badge');
+      const chart3NetBadge = document.getElementById('chart3-net-badge');
+
+      // CHART 01: FY27–FY31 Revenue & Allocation Ramp
+      const chartRamp = new Chart(document.getElementById('chartRamp').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['FY27', 'FY28', 'FY29', 'FY30', 'FY31'],
+          datasets: [
+            { label: 'Track 1 Cordon (Net)', data: [], backgroundColor: C.firBright, borderRadius: 2 },
+            { label: 'Track 1 Parking', data: [], backgroundColor: '#2B7A5B', borderRadius: 2 },
+            { label: 'Track 2 Net Income Tax', data: [], backgroundColor: C.slateBright, borderRadius: 2 },
+            { label: 'Ongoing GF Plug', data: [], backgroundColor: C.rustBright, borderRadius: 2 },
+            { label: 'Flat Check Pool', data: [], backgroundColor: C.ochreBright, borderRadius: 2 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 10, padding: 10, color: C.tick, font: { size: 10 } },
+            },
+            tooltip: {
+              backgroundColor: '#1A221E',
+              borderColor: '#2C3D35',
+              borderWidth: 1,
+              cornerRadius: 2,
+              callbacks: { label: (ctx) => `${ctx.dataset.label}: $${ctx.parsed.y.toFixed(1)}M` },
+            },
+          },
+          scales: {
+            x: { grid: { display: false }, border: { color: '#2C3D35' } },
+            y: { grid: { color: C.grid }, border: { display: false }, ticks: { callback: (v) => `$${v}M` } },
+          },
+        },
+      });
+
+      // CHART 02: Track 2 Net Annual Impact Across All Five Fifths
+      const chartQuintiles = new Chart(document.getElementById('chartQuintiles').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Bottom Fifth', 'Second Fifth', 'Middle Fifth', 'Fourth Fifth', 'Top Fifth'],
+          datasets: [
+            {
+              label: 'Track 2 Net ($/hh/yr)',
+              data: [],
+              backgroundColor: [],
+              borderRadius: 2,
+              barThickness: 24,
+            },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#1A221E',
+              borderColor: '#2C3D35',
+              borderWidth: 1,
+              cornerRadius: 2,
+              callbacks: {
+                label: (ctx) => {
+                  const v = ctx.parsed.x;
+                  return `${v > 0 ? '+' : v < 0 ? '−' : ''}$${Math.abs(v)} / hh / yr`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { color: C.grid },
+              border: { display: false },
+              ticks: { callback: (v) => `${v > 0 ? '+' : ''}$${v}` },
+            },
+            y: { grid: { display: false }, border: { color: '#2C3D35' }, ticks: { color: C.paper } },
+          },
+        },
+      });
+
+      // CHART 03: Bottom-Fifth Combined Household Incidence Breakdown ($/yr)
+      const chartIncidence = new Chart(document.getElementById('chartIncidence').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'Parking Check (T1)',
+            'Income-Tax Check (T2)',
+            'Street Fee Gone',
+            'Biz TUF + Tax Repairs',
+            '0.5% Income Tax (Q1)',
+            'Rush-Hour Charge',
+            'Curb + Stall Pass-Thru',
+            'Net Average (Q1)',
+          ],
+          datasets: [
+            {
+              label: 'Bottom Fifth ($/hh/yr)',
+              data: [],
+              backgroundColor: [],
+              borderRadius: 2,
+              barThickness: 18,
+            },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#1A221E',
+              borderColor: '#2C3D35',
+              borderWidth: 1,
+              cornerRadius: 2,
+              callbacks: {
+                label: (ctx) => {
+                  const v = ctx.parsed.x;
+                  return `${v > 0 ? '+' : v < 0 ? '−' : ''}$${Math.abs(v)} / yr`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { color: C.grid },
+              border: { display: false },
+              ticks: { callback: (v) => `${v > 0 ? '+' : ''}$${v}` },
+            },
+            y: { grid: { display: false }, border: { color: '#2C3D35' }, ticks: { color: C.paper } },
+          },
+        },
+      });
+
+      function updateWorkbench() {
+        const has1a = t1a.checked;
+        const has1b = t1b.checked;
+        const has1c = t1c.checked;
+        const has2 = t2.checked;
+        const m = LOSS_MODELS[currentLossKey];
+
+        // LED indicators
+        [has1a, has1b, has1c, has2].forEach((on, i) => {
+          leds[i].className = `inline-block w-2 h-2 ${on ? 'bg-firBright' : 'bg-[#3D5247]'}`;
+        });
+
+        // Update Switch 4 subtitle
+        switchT2Sub.innerHTML = `<span class="text-slateBright font-semibold">$34.5M</span> GF + <span class="text-ochreBright">$${m.t2Check}/hh</span> check`;
+
+        // KPI 1: Total Flat Check
+        const pCheck = has1b ? 62 : 0;
+        const iCheck = has2 ? m.t2Check : 0;
+        const totalCheck = pCheck + iCheck;
+        kpiCheck.textContent = totalCheck > 0 ? `~$${totalCheck} / yr` : '$0 / yr';
+        kpiCheckSub.textContent = `$${pCheck} parking + $${iCheck} income tax`;
+
+        // KPI 2: FY30 Ongoing General Fund Net
+        const t1GfLow = (has1b ? 12.0 : 0) - (has1c ? 9.6 : 0);
+        const t1GfHigh = (has1b ? 12.0 : 0) - (has1c ? 7.0 : 0);
+        const t2Gf = has2 ? 34.5 : 0;
+        const gfLow = t1GfLow + t2Gf;
+        const gfHigh = t1GfHigh + t2Gf;
+        const fmtS = (v) => `${v >= 0 ? '+' : '−'}$${Math.abs(v).toFixed(1)}M`;
+        if (has1c) {
+          kpiGf.textContent = `${fmtS(gfLow)}–${fmtS(gfHigh)}/yr`;
+        } else {
+          kpiGf.textContent = `${fmtS(gfLow)} / yr`;
+        }
+        kpiGf.className = `font-mono text-xl sm:text-2xl font-semibold ${gfLow >= 0 ? 'text-slateBright' : 'text-rustBright'} leading-tight`;
+        kpiGfSub.textContent = `$${t2Gf.toFixed(1)}M Track 2 + ${fmtS(t1GfLow)}–${fmtS(t1GfHigh)} Track 1`;
+
+        // KPI 3: Bottom-Fifth Avg Net Gain
+        const q1ParkingCheck = has1b ? 62 : 0;
+        const q1T2Check = has2 ? m.t2Check : 0;
+        const q1Tuf = has1a ? 54 : 0;
+        const q1Biz = (has1a ? 10 : 0) + (has1c ? 2 : 0);
+        const q1IncTax = has2 ? -41 : 0;
+        const q1Cordon = has1a ? -45 : 0;
+        const q1CurbLot = has1b ? -13 : 0;
+        const q1Net = q1ParkingCheck + q1T2Check + q1Tuf + q1Biz + q1IncTax + q1Cordon + q1CurbLot;
+
+        kpiQ1.textContent = `~${q1Net >= 0 ? '+' : '−'}$${Math.abs(q1Net)} / yr`;
+        kpiQ1.className = `font-mono text-2xl font-semibold ${q1Net >= 0 ? 'text-firBright' : 'text-rustBright'} leading-tight`;
+        const t1Sub = q1ParkingCheck + q1Tuf + q1Biz + q1Cordon + q1CurbLot;
+        const t2Sub = q1T2Check + q1IncTax;
+        kpiQ1Sub.textContent = `Track 1 (${t1Sub >= 0 ? '+' : '−'}$${Math.abs(t1Sub)}) + Track 2 (${t2Sub >= 0 ? '+' : '−'}$${Math.abs(t2Sub)})`;
+
+        // KPI 4: Street Fee Status
+        if (has1a) {
+          kpiTuf.textContent = 'Repealed Jan. 2030';
+          kpiTuf.className = 'font-mono text-base sm:text-lg font-semibold text-firBright leading-tight';
+          kpiTufSub.textContent = 'Annualized net trigger; paid ~3 yrs first (2027–29)';
+        } else {
+          kpiTuf.textContent = 'Remains in Effect';
+          kpiTuf.className = 'font-mono text-base sm:text-lg font-semibold text-rustBright leading-tight';
+          kpiTufSub.textContent = '$144/yr house, $100.80/yr apt, 4.3% biz';
+        }
+
+        // Update Chart 01: FY27–FY31 Ramp (Illustrative: 2027 vote -> 2028 income -> FY29 rev/GF -> FY30 Track 2 checks)
+        chartRamp.data.datasets[0].data = CORDON_RAMP.map(v => has1a ? v : 0);
+        chartRamp.data.datasets[1].data = PARKING_RAMP.map(v => has1b ? v : 0);
+        chartRamp.data.datasets[2].data = [0, 0, m.netRev, m.netRev, m.netRev].map(v => has2 ? v : 0);
+        chartRamp.data.datasets[3].data = [0, 0, 34.5, 34.5, 34.5].map(v => has2 ? v : 0);
+        chartRamp.data.datasets[4].data = [0, 1, 2, 3, 4].map(i =>
+          (has1b ? PARKING_CHECK_RAMP[i] : 0) + (has2 && i >= 3 ? m.checkPool : 0)
+        );
+        chartRamp.update();
+
+        // Update Chart 02: All Five Fifths (Track 2 Only)
+        chart2LossBadge.textContent = has2 ? m.label : 'TRACK 2 OFF';
+        const qData = has2 ? BASE_QUINTILES.map(v => v + m.deltaFromBase) : [0, 0, 0, 0, 0];
+        chartQuintiles.data.datasets[0].data = qData;
+        chartQuintiles.data.datasets[0].backgroundColor = qData.map(v => v >= 0 ? C.firBright : C.rustBright);
+        chartQuintiles.update();
+
+        // Update Chart 03: Bottom-Fifth Combined Incidence
+        const incData = [q1ParkingCheck, q1T2Check, q1Tuf, q1Biz, q1IncTax, q1Cordon, q1CurbLot, q1Net];
+        chartIncidence.data.datasets[0].data = incData;
+        chartIncidence.data.datasets[0].backgroundColor = incData.map((v, idx) =>
+          idx === 7 ? C.ochreBright : (v >= 0 ? C.firBright : C.rustBright)
+        );
+        chart3NetBadge.textContent = `NET AVG: ~${q1Net >= 0 ? '+' : '−'}$${Math.abs(q1Net)}/YR`;
+        chartIncidence.update();
+      }
+
+      // Bind toggles
+      [t1a, t1b, t1c, t2].forEach(el => el.addEventListener('change', updateWorkbench));
+
+      // Bind 3-way loss selector
+      lossBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLossKey = btn.dataset.loss;
+          lossBtns.forEach(b => {
+            const active = b.dataset.loss === currentLossKey;
+            b.className = `loss-btn px-3 py-2 font-mono text-[11px] uppercase tracking-wider ${
+              active ? 'bg-fir text-paper font-semibold' : 'text-paper/75 hover:text-paper'
+            } ${b.dataset.loss !== '0.20' ? 'border-r border-workbenchLine' : ''} transition-colors`;
+          });
+          updateWorkbench();
+        });
+      });
+
+      updateWorkbench();
+    });
+  </script>
+</body>
+</html>
