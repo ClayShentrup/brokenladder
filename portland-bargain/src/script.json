@@ -111,13 +111,13 @@
   },
   {
    "id": "E4",
-   "text": "The proposal estimates this would raise about fifty-six million dollars a year. The new street fee is expected to raise up to forty-seven million.",
+   "text": "The proposal's target is fifty-six million dollars a year, after the cost of running it. The new street fee is expected to raise up to forty-seven million.",
    "gap": 1.2
   },
   {
    "id": "E5",
-   "text": "So swap them. Turn on the first one, and take the second one off everybody's bill. Whatever's left after running it goes to the streets too.",
-   "say": "[warmly] So swap them. Turn on the first one, and take the second one off everybody's bill. Whatever's left after running it goes to the streets too."
+   "text": "So swap them. Once the new charge brings in enough to cover it, the street fee comes off everybody's bill. Whatever's left goes to the streets too.",
+   "say": "[warmly] So swap them. Once the new charge brings in enough to cover it, the street fee comes off everybody's bill. Whatever's left goes to the streets too."
   },
   {
    "id": "E6",
@@ -154,11 +154,11 @@
   },
   {
    "id": "P3",
-   "text": "And it puts a flat monthly charge on each stall in commercial surface lots. Some of the best land in the city is holding parked cars, and this is the closest Portland may be able to get to a land tax on its own."
+   "text": "And it puts a flat monthly charge on each stall in commercial surface lots."
   },
   {
    "id": "P4",
-   "text": "Together, the proposal estimates thirty-seven million dollars a year."
+   "text": "Together, the proposal estimates about thirty million dollars a year. Part of that depends on adding meters in new places."
   },
   {
    "id": "K1",
@@ -192,9 +192,9 @@
   },
   {
    "id": "S3",
-   "text": "And third, in nine years, Portland's affordable housing rule for new condo buildings has produced three affordable condos. Three. The proposal would fix that rule.",
-   "say": "[matter-of-fact] And third, in nine years, Portland's affordable housing rule for new condo buildings has produced three affordable condos. Three. The proposal would fix that rule.",
-   "gap": 1.7
+   "text": "And third, in nine years, Portland's affordable housing rule for new condo buildings has produced about three affordable condos. Three. Meanwhile, it adds a hidden cost to new homes. The proposal would repeal it.",
+   "gap": 1.7,
+   "say": "[matter-of-fact] And third, in nine years, Portland's affordable housing rule for new condo buildings has produced about three affordable condos. Three. Meanwhile, it adds a hidden cost to new homes. The proposal would repeal it."
   },
   {
    "id": "F1",
@@ -202,8 +202,18 @@
   },
   {
    "id": "F2",
-   "text": "So the proposal gives a steep discount, or a full exemption, to people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again.",
-   "say": "[matter-of-fact] So the proposal gives a steep discount, or a full exemption, to people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again."
+   "text": "The usual fix is to waive the charge for people with low incomes. But look at what that does. It's help you only get by driving downtown at rush hour. The aide who takes the bus gets nothing, and every waived car still slows that bus down.",
+   "say": "[matter-of-fact] The usual fix is to waive the charge for people with low incomes. But look at what that does. It's help you only get by driving downtown at rush hour. The aide who takes the bus gets nothing, and every waived car still slows that bus down."
+  },
+  {
+   "id": "F2b",
+   "text": "So everyone pays the same charge, and everyone gets the same check.",
+   "say": "[warmly] So everyone pays the same charge, and everyone gets the same check."
+  },
+  {
+   "id": "F2c",
+   "text": "Someone who has to drive in every day will pay more than they get back. But by the proposal's estimate, the average low-income household still comes out ahead.",
+   "say": "[measured] Someone who has to drive in every day will pay more than they get back. But by the proposal's estimate, the average low-income household still comes out ahead."
   },
   {
    "id": "F3",
@@ -211,13 +221,13 @@
   },
   {
    "id": "F4",
-   "text": "Compare that with the four percent surcharge. Groceries and medicine are exempt, but detergent and diapers aren't. Beaverton doesn't have it, and neither does Clackamas County. Wherever stores pass it on, some of those sales leave. You can't move the west end of the Hawthorne Bridge to Beaverton.",
+   "text": "Compare that with the four percent surcharge. Groceries and medicine are exempt, but detergent and diapers aren't. Beaverton doesn't have it, and neither does Clackamas County. Wherever stores pass it on, some of those sales leave. You can't move the west end of the Hawthorne Bridge to Beaverton. People can move a trip, and some will. But nights and weekends stay free.",
    "gap": 1.7
   },
   {
    "id": "V1",
-   "text": "A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge has to be up and running before the fee can come off. And city lawyers need to sign off on the details.",
-   "say": "[calmly] A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge has to be up and running before the fee can come off. And city lawyers need to sign off on the details."
+   "text": "A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge will likely need federal approval. The target start is January twenty thirty, so people would pay the street fee for about three years first. And city lawyers need to sign off on the details.",
+   "say": "[calmly] A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge will likely need federal approval. The target start is January twenty thirty, so people would pay the street fee for about three years first. And city lawyers need to sign off on the details."
   },
   {
    "id": "V2",

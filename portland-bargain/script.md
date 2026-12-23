@@ -52,9 +52,9 @@ E2 New York started doing this in January twenty twenty-five. In the first year,
 
 E3 A lot of drivers would shift their trip by an hour, or take a bus that finally moves. The ones who still need that hour, like the plumber, get a clear road for a few dollars.
 
-E4 The proposal estimates this would raise about fifty-six million dollars a year. The new street fee is expected to raise up to forty-seven million.
+E4 The proposal's target is fifty-six million dollars a year, after the cost of running it. The new street fee is expected to raise up to forty-seven million.
 
-E5 So swap them. Turn on the first one, and take the second one off everybody's bill. Whatever's left after running it goes to the streets too.
+E5 So swap them. Once the new charge brings in enough to cover it, the street fee comes off everybody's bill. Whatever's left goes to the streets too.
 
 E6 The house saves a hundred forty-four dollars a year. Most apartments save about a hundred. A flat fee takes a bigger bite out of a small paycheck than a big one, so dropping it does the opposite. If you already get help with your utility bill, you'd save less, because your fee starts out smaller.
 
@@ -74,9 +74,9 @@ P1 If you want a check, you need money that isn't road money. That's the second 
 
 P2 A busy curb is the same problem in miniature. The price is too low at the busy times, so it's always full, and people circle. The proposal adjusts meter prices until there's usually a space or two open on every block.
 
-P3 And it puts a flat monthly charge on each stall in commercial surface lots. Some of the best land in the city is holding parked cars, and this is the closest Portland may be able to get to a land tax on its own.
+P3 And it puts a flat monthly charge on each stall in commercial surface lots.
 
-P4 Together, the proposal estimates thirty-seven million dollars a year.
+P4 Together, the proposal estimates about thirty million dollars a year. Part of that depends on adding meters in new places.
 
 K1 That pays for the check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-three dollars for every household.
 
@@ -92,21 +92,25 @@ S2 In twenty twenty-seven, a Portland business with up to a hundred thousand dol
 
 S2b The second one will be controversial. Portland has a surtax on big public companies with very high CEO pay, and the proposal would repeal it. It's aimed at the CEO, but the bill goes to the company, which means its shareholders, its workers and its customers. It raises several million dollars a year, and the parking money would cover that.
 
-S3 And third, in nine years, Portland's affordable housing rule for new condo buildings has produced three affordable condos. Three. The proposal would fix that rule.
+S3 And third, in nine years, Portland's affordable housing rule for new condo buildings has produced about three affordable condos. Three. Meanwhile, it adds a hidden cost to new homes. The proposal would repeal it.
 
 ## 8. who pays
 
 F1 The obvious worry is the person who has no choice. The home health aide who has to be across the river at eight.
 
-F2 So the proposal gives a steep discount, or a full exemption, to people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again.
+F2 The usual fix is to waive the charge for people with low incomes. But look at what that does. It's help you only get by driving downtown at rush hour. The aide who takes the bus gets nothing, and every waived car still slows that bus down.
+
+F2b So everyone pays the same charge, and everyone gets the same check.
+
+F2c Someone who has to drive in every day will pay more than they get back. But by the proposal's estimate, the average low-income household still comes out ahead.
 
 F3 And a good share of the people driving in at rush hour live outside the city. They wear down the same streets, and the new household fee never reaches them, because they don't get a Portland utility bill at home.
 
-F4 Compare that with the four percent surcharge. Groceries and medicine are exempt, but detergent and diapers aren't. Beaverton doesn't have it, and neither does Clackamas County. Wherever stores pass it on, some of those sales leave. You can't move the west end of the Hawthorne Bridge to Beaverton.
+F4 Compare that with the four percent surcharge. Groceries and medicine are exempt, but detergent and diapers aren't. Beaverton doesn't have it, and neither does Clackamas County. Wherever stores pass it on, some of those sales leave. You can't move the west end of the Hawthorne Bridge to Beaverton. People can move a trip, and some will. But nights and weekends stay free.
 
 ## 9. the fine print
 
-V1 A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge has to be up and running before the fee can come off. And city lawyers need to sign off on the details.
+V1 A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge will likely need federal approval. The target start is January twenty thirty, so people would pay the street fee for about three years first. And city lawyers need to sign off on the details.
 
 V2 And the best tax of all is still off the table. Oregon's rules keep Portland from taxing land value. Changing that would take Salem and a statewide vote.
 

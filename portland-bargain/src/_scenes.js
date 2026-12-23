@@ -127,12 +127,12 @@
     D('the trade', 960, 140, 80, { alpha: fadeIn(c('E4'), 0.3) });
     const bar = (y, wd, col, q, lab, val) => { const t = at(q), u = eOut(prog(T, t, t + 0.8)); if (u <= 0) { KC += 3; return; }
       D(lab, 620, y, 50, { align: 'right', alpha: u }); box(660, y - 55, wd * u, 110, col); frame(660, y - 55, wd * u, 110, K.black, 4); D(val, 690 + wd * u, y, 70, { align: 'left', alpha: clamp(u * 2 - 1) }); };
-    bar(360, 56 * 15, FIR, ['E4', 'fifty-six'], 'rush-hour charge', '$56M');
+    bar(360, 56 * 15, FIR, ['E4', 'fifty-six'], 'rush-hour, after costs', '$56M');
     bar(530, 47 * 15, ROSE, ['E4', 'forty-seven'], 'street fee', 'up to $47M');
-    if (T > w('E5', 'take the second')) strikeBar(200, 530, 660 + 47 * 15, w('E5', 'take the second')); else KC++;
+    if (T > w('E5', 'comes off')) strikeBar(200, 530, 660 + 47 * 15, w('E5', 'comes off')); else KC++;
     stampX('swap them', 960, 780, 140, ['E5', 'swap them']);
-    B('whatever is left: more for streets', 960, 930, 48, ['E5', 'left after'], null, LT());
-    cite("proposal's own estimate · PBOT", ['E4', 'proposal']);
+    B('whatever is left: more for streets', 960, 930, 48, ['E5', "Whatever's left"], null, LT());
+    cite("proposal's own target · PBOT", ['E4', 'proposal']);
   }
   function sSave() {
     plates([['mailbox', c('E6') - 0.6, { z: [1.0, 1.1] }], ['paving', c('E7') - 0.3, { z: [1.06, 1.0] }]], ce('E7') + 0.6);
@@ -147,12 +147,21 @@
 
   // 5. who pays
   function sWho() {
-    plates([['aide', c('F1') - 0.6, { z: [1.0, 1.1] }], ['card', c('F2') - 0.3, { z: [1.0, 1.08] }], ['suburb', c('F3') - 0.3, { z: [1.1, 1.0] }], ['border', c('F4') - 0.3, { z: [1.0, 1.08] }], ['gantry', w('F4', "can't move", -0.3), { z: [1.0, 1.08] }]], ce('F4') + 0.6);
+    plates([['aide', c('F1') - 0.6, { z: [1.0, 1.1] }], ['waiver', c('F2') - 0.3, { z: [1.0, 1.08] }], ['check', c('F2b') - 0.3, { z: [1.0, 1.08] }], ['suburb', c('F3') - 0.3, { z: [1.1, 1.0] }], ['border', c('F4') - 0.3, { z: [1.0, 1.08] }], ['gantry', w('F4', "can't move", -0.3), { z: [1.0, 1.08] }]], ce('F4') + 0.6);
     B('the person with no choice', 960, 180, 76, ['F1', 'no choice'], c('F2'));
     B('has to be across the river at 8', 960, 890, 58, ['F1', 'across the river'], c('F2'), LT());
-    B('steep discount, or free', 960, 180, 84, ['F2', 'steep discount'], c('F3'), { bg: FIR });
-    B('Oregon Health Plan · SNAP', 960, 320, 64, ['F2', 'Oregon Health'], c('F3'), LT());
-    B('prove your income once', 960, 890, 64, ['F2', 'once'], c('F3'), RO);
+    B('the usual fix: waive the charge', 960, 160, 76, ['F2', 'waive the charge'], c('F2b'));
+    const pair = (x, q, l1, big, qb, col) => card(x, 760, 820, 340, q, () => { Dm(l1, 0, -95, 46); D(big, 0, 40, 120, { color: col, alpha: fadeIn(at(qb), 0.15) }); }, { out: c('F2b'), shadow: col });
+    pair(490, ['F2', 'only get by'], 'drives in at rush hour', 'help', ['F2', 'driving downtown'], FIR);
+    pair(1430, ['F2', 'The aide who'], 'takes the bus', '$0', ['F2', 'gets nothing'], DEEP);
+    B('and every waived car still slows the bus', 960, 290, 56, ['F2', 'every waived'], c('F2b'), RO);
+    B('everyone pays the same charge', 960, 170, 76, ['F2b', 'everyone pays'], c('F3'));
+    B('everyone gets the same check', 960, 300, 76, ['F2b', 'everyone gets'], c('F3'), { bg: FIR });
+    card(960, 720, 1500, 380, ['F2c', 'Someone who'], () => {
+      Dm('low-income, drives in every workday', -350, -120, 42, { color: K.grey }); D('≈ $1,130 behind', -350, -20, 76, { color: DEEP, alpha: fadeIn(w('F2c', 'pay more'), 0.2) });
+      const t = fadeIn(w('F2c', 'average low-income'), 0.2); Dm('average low-income household', 350, -120, 42, { color: K.grey, alpha: t }); D('≈ $71 ahead', 350, -20, 76, { color: FIR, alpha: fadeIn(w('F2c', 'comes out ahead'), 0.2) });
+      Dm("per year, proposal's rough estimate at $5 a trip", 0, 115, 36, { alpha: fadeIn(w('F2c', 'estimate'), 0.2) });
+    }, { out: c('F3') });
     B('many rush-hour drivers live outside the city', 960, 180, 58, ['F3', 'outside the city'], c('F4'));
     B('the household fee never reaches them', 960, 890, 58, ['F3', 'never reaches'], c('F4'), RO);
     const cut = w('F4', "can't move", -0.3);
@@ -163,6 +172,7 @@
     }, { out: cut });
     cite('Portland Clean Energy Fund FAQ: SNAP-eligible groceries and medicine exempt', ['F4', 'Groceries'], cut);
     stampX("you can't move a bridge", 960, 860, 104, ['F4', "can't move"]);
+    B('nights and weekends: free', 960, 180, 76, ['F4', 'nights and weekends'], null, { bg: FIR });
   }
 
   // 6. the law
@@ -186,8 +196,8 @@
     B('priced too low, so always full', 960, 170, 64, ['P2', 'too low'], c('P3'));
     stampX('a space open on every block', 960, 890, 74, ['P2', 'a space or two'], { out: c('P3') });
     B('a flat monthly charge per stall', 960, 170, 64, ['P3', 'flat monthly'], null, { bg: FIR });
-    B('the closest thing to a land tax', 960, 280, 54, ['P3', 'closest'], c('P4'), LT());
-    card(960, 760, 1000, 260, ['P4', 'thirty-seven'], () => { D('$37 million a year', 0, -25, 100, { color: DEEP }); Dm("proposal's estimate", 0, 75, 36, { color: K.grey }); });
+    card(960, 760, 1000, 260, ['P4', 'thirty million'], () => { D('≈ $30 million a year', 0, -25, 100, { color: DEEP }); Dm("proposal's estimate", 0, 75, 36, { color: K.grey }); });
+    B('part of it: meters in new places', 960, 290, 54, ['P4', 'adding meters'], null, LT());
   }
   function sCheck() {
     plate('check', c('K1') - 0.6, ce('K3') + 0.6, { z: [1.0, 1.1] });
@@ -223,13 +233,15 @@
     cite('City of Portland, Pay Ratio Surtax (LIC-5.02)', ['S2b', 'surtax on big'], c('S3'));
     B('the affordable condo rule, after 9 years', 960, 170, 60, ['S3', 'affordable housing rule'], null);
     stampX('3 condos', 960, 860, 150, ['S3', 'three affordable']);
+    B('plus a hidden cost on new homes', 960, 290, 60, ['S3', 'hidden cost'], null, LT());
+    B('repeal it', 960, 410, 84, ['S3', 'repeal it'], null, RO);
     cite('Sightline Institute, 2025-2026', ['S3', 'three affordable']);
   }
   function sFine() {
     plates([['desk', c('V1') - 0.6, { z: [1.0, 1.08] }], ['salem', c('V2') - 0.3, { z: [1.08, 1.0] }]], ce('V2') + 0.6);
-    card(960, 560, 1500, 520, ['V1', 'The dollar'], () => {
-      D('before anyone votes', 0, -190, 50, { color: K.grey });
-      rows([["figures are the proposal's estimates", ['V1', 'estimates']], ["the city hasn't run them", ['V1', "hasn't run"]], ['charge first, then drop the fee', ['V1', 'up and running']], ['city lawyers sign off', ['V1', 'city lawyers']]], -620, -100, 58, 95);
+    card(960, 560, 1500, 640, ['V1', 'The dollar'], () => {
+      D('before anyone votes', 0, -245, 50, { color: K.grey });
+      rows([["figures are the proposal's estimates", ['V1', 'estimates']], ["the city hasn't run them", ['V1', "hasn't run"]], ['likely needs federal approval', ['V1', 'federal approval']], ['target start: January 2030', ['V1', 'target start']], ['about 3 years of street fee first', ['V1', 'three years']], ['city lawyers sign off', ['V1', 'city lawyers']]], -620, -150, 52, 78);
     }, { out: c('V2') });
     B('still off the table: taxing land value', 960, 170, 64, ['V2', 'off the table'], null);
     B('needs Salem and a statewide vote', 960, 890, 66, ['V2', 'take Salem'], null, { bg: FIR });
