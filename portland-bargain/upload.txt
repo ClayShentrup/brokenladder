@@ -1,0 +1,41 @@
+TITLE
+portland already charges you for traffic
+
+A/B ALTERNATES
+delete the street fee
+the tax cut hiding in rush hour
+
+DESCRIPTION
+starting in january 2027, portland adds a flat street fee to utility bills: $12 a month for a house, $8.40 for most apartments. you pay it whether you drive downtown every day or haven't owned a car in ten years.
+
+meanwhile, tens of thousands of drivers pay for rush hour with their time, and nobody collects a dime of it.
+
+the portland bargain swaps them. charge a few dollars to drive into the central city at the busiest hours, exempt people on the oregon health plan or snap, and take the street fee off everybody's bill. the streets still get fixed.
+
+the $56 million revenue figure is the proposal's own estimate for fiscal year 2030, not a city forecast.
+
+CHAPTERS
+0:00 the payment nobody collects
+0:54 two questions, one mess
+1:30 what a good tax looks like
+2:34 the trade
+3:47 who pays
+4:37 why not just mail a check?
+5:18 the bargain
+
+SOURCES
+the proposal: https://sites.google.com/view/theportlandbargain/full-page-embed
+transportation utility fee, portland bureau of transportation: https://www.portland.gov/transportation/fixing-our-streets/tuf
+fair share tax vote, kgw, dec 16, 2026: https://www.kgw.com/article/news/politics/portland-mayor-keith-wilson-vote-no-fair-share-tax-city-council-wage-gap/283-be64626b-09b8-4e27-a348-f12b4165e840
+4% surcharge plan, the chronicle: https://www.chronline.com/stories/portland-progressive-groups-pitch-massive-tax-swap-to-shore-up-city-services,412203
+surcharge exemptions, portland clean energy fund: https://www.portland.gov/bps/cleanenergy/faqs-about-pcef
+new york's first year: https://www.governor.ny.gov/news/less-traffic-better-transit-its-first-anniversary-governor-hochul-celebrates-transformational
+oregon constitution, article IX, section 3a: https://www.oregonlegislature.gov/bills_laws/Pages/OrConst.aspx
+portland equitable mobility task force, meeting 9 summary (oct 2020): https://www.portland.gov/transportation/equitable-mobility-taskforce/documents/meeting-9-summary/download
+how toll money can be spent, odot: https://www.oregon.gov/odot/About/FundingLibrary/Oregon's%20Constitutional%20Framework.pdf
+
+TAGS
+portland, portland oregon, congestion pricing, transportation utility fee, street fee, pbot, portland city council, pdx new deal, fair share tax, pcef, land value tax, measure 5, pigouvian tax, deadweight loss, trimet, urban economics, tax policy, rush hour
+
+CATEGORY
+News & Politics

@@ -24,8 +24,8 @@
       D('$8.40', 0, 90, 80, { color: FIR, alpha: fadeIn(w('B3', 'eight dollars'), 0.2) }); Dm('for most apartments', 0, 160, 40, { alpha: fadeIn(w('B3', 'eight dollars'), 0.2) });
     }, { out: c('B4') });
     cite('Portland Bureau of Transportation: transportation utility fee, starts January 2027', ['B3', 'January'], c('B4'));
-    B('drive downtown daily: $12', 960, 180, 62, ['B4', 'every day'], c('B5'));
-    B("haven't owned a car in 10 years: $12", 960, 900, 58, ['B4', "haven't owned"], c('B5'), RO);
+    B('drive downtown daily: same fee', 960, 180, 62, ['B4', 'every day'], c('B5'));
+    B('no car in ten years: same fee', 960, 900, 58, ['B4', "haven't owned"], c('B5'), RO);
     B('collect the first payment', 960, 190, 72, ['B5', 'collect'], ce('B5', 0.2), { bg: FIR });
     B('delete the second', 960, 890, 84, ['B5', 'delete'], ce('B5', 0.2), RO);
   }
@@ -91,7 +91,7 @@
     }, { out: c('E2') });
     B('new york, year one', 960, 170, 76, ['E2', 'New York'], c('E3'));
     card(960, 640, 1200, 360, ['E2', 'eleven percent'], () => {
-      D('11% fewer vehicles', 0, -70, 96, { color: FIR }); D('$550 million raised', 0, 70, 76, { alpha: fadeIn(w('E2', 'half a billion'), 0.2) });
+      D('11% fewer vehicles', 0, -70, 96, { color: FIR }); D('$550 million raised in year one', 0, 70, 76, { alpha: fadeIn(w('E2', 'half a billion'), 0.2) });
     }, { out: c('E3') });
     cite('MTA / Governor of New York, Jan 5, 2026', ['E2', 'eleven'], c('E3'));
     B('shift an hour', 480, 190, 62, ['E3', 'shift their trip'], null, LT());
