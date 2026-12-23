@@ -28,4 +28,5 @@ P = {
  'ramp': dict(prompt="A cheerful bakery owner in an apron pushing a hand cart of bread up a smooth long ramp that replaces a sheer cliff edge, the broken-off cliff visible beside it; fir green wedge, rose sky, cream."),
  'condo': dict(prompt="A wide empty field of outlined, unbuilt condo buildings drawn as thin blueprint lines, with only one single small real condo building standing in the corner, a hopeful young couple with a baby looking at it; slate blue and rose."),
  'desk': dict(prompt="A wooden desk seen from above with a calculator, blank ledger sheets, a pencil, reading glasses, a rubber stamp and a small model of a steel truss bridge; two pairs of hands reviewing the pages; fir green and cream geometry."),
+ 'surtax': dict(prompt="A tall glass corporate office tower leaning on a diagonal with a large blank tax bill pinned to its front door; ordinary office workers, shoppers and an older couple looking up at the bill, while in a small rose circle at top left an executive in a suit relaxes, feet on the desk, holding an untouched oversized plain paycheck envelope; fir green and slate blue."),
 }

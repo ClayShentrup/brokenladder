@@ -10,7 +10,7 @@ starting in january 2027, portland adds a flat street fee to utility bills: $12 
 
 meanwhile, tens of thousands of drivers pay for rush hour with their time, and nobody collects it.
 
-the portland bargain charges a few dollars to drive into the central city at the busiest hours, and uses that road money to take the street fee off everybody's bill. it prices parking so there's a space open on every block, and sets aside $18 million a year of it for a credit to residents, about $63 per household if split evenly. it also fixes a cliff in the city business tax and a condo rule that has produced three affordable condos in nine years.
+the portland bargain charges a few dollars to drive into the central city at the busiest hours, and uses that road money to take the street fee off everybody's bill. it prices parking so there's a space open on every block, and sets aside $18 million a year of it for a credit to residents, about $63 per household if split evenly. it also smooths a cliff in the city business tax, repeals the existing CEO pay surtax, and fixes a condo rule that has produced three affordable condos in nine years.
 
 the revenue figures ($56 million and $37 million a year) are the proposal's own estimates, not city forecasts. the legal details need city attorney review.
 
@@ -21,10 +21,10 @@ CHAPTERS
 2:34 the trade
 3:47 why not a check?
 4:16 parking, and the check
-5:34 two repairs
-6:09 who pays
-7:03 the fine print
-7:31 the bargain
+5:34 three repairs
+6:37 who pays
+7:31 the fine print
+7:59 the bargain
 
 SOURCES
 the proposal: https://sites.google.com/view/theportlandbargain/full-page-embed
@@ -38,6 +38,7 @@ portland equitable mobility task force, meeting 9 summary (oct 2020): https://ww
 how toll money can be spent, odot: https://www.oregon.gov/odot/About/FundingLibrary/Oregon's%20Constitutional%20Framework.pdf
 
 business license tax exemption, city of portland: https://www.portland.gov/council/districts/4/mitch-green/fair-share-tax-faq
+CEO pay ratio surtax, city of portland (LIC-5.02): https://www.portland.gov/policies/licensing-and-income-taxes/fees/lic-502-pay-ratio-surtax
 condo rule and SB 1521, sightline institute: https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/
 local tax limits, ORS 317A.158: https://oregon.public.law/statutes/ors_317a.158
 

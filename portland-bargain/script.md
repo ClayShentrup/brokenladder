@@ -74,13 +74,15 @@ K2 Add it up. An apartment that saves about a hundred dollars on the street fee 
 
 K3 And everybody gets the same check. There's no income test, so there's no point where earning a little more takes it away.
 
-## 7. two repairs
+## 7. three repairs
 
-S1 The third piece is two repairs.
+S1 The last piece is three repairs.
 
 S2 In twenty twenty-seven, a Portland business with up to a hundred thousand dollars in sales is exempt from the city's business tax. Go one dollar over, and it owes tax on its whole net income. The proposal turns that cliff into a ramp.
 
-S3 And in nine years, Portland's affordable housing rule for new condo buildings has produced three affordable condos. Three. The proposal would fix that rule.
+S2b The second one will be controversial. Portland has a surtax on big public companies with very high CEO pay, and the proposal would repeal it. It's aimed at the CEO, but the bill goes to the company, which means its shareholders, its workers and its customers. It raises several million dollars a year, and the parking money would cover that.
+
+S3 And third, in nine years, Portland's affordable housing rule for new condo buildings has produced three affordable condos. Three. The proposal would fix that rule.
 
 ## 8. who pays
 

@@ -278,16 +278,23 @@
     B('no income test, no cliff', 960, 890, 76, ['K3', 'no income test'], null, RO);
   }
   function sRepairs() {
-    plates([['ramp', c('S1') - 0.6, { z: [1.0, 1.08] }], ['condo', c('S3') - 0.3, { z: [1.0, 1.1] }]], ce('S3') + 0.6);
-    B('two repairs', 960, 170, 100, ['S1', 'two repairs'], c('S2'));
+    plates([['ramp', c('S1') - 0.6, { z: [1.0, 1.08] }], ['surtax', c('S2b') - 0.3, { z: [1.0, 1.08] }], ['condo', c('S3') - 0.3, { z: [1.0, 1.1] }]], ce('S3') + 0.6);
+    B('three repairs', 960, 170, 100, ['S1', 'three repairs'], c('S2'));
     card(1330, 640, 980, 440, ['S2', 'up to a hundred'], () => {
       Dm('city business tax, 2027', 0, -160, 40, { color: K.grey });
       D('$100,000 in sales: exempt', 0, -80, 56);
       D('$100,001: tax on it all', 0, 15, 60, { color: DEEP, alpha: fadeIn(w('S2', 'one dollar over'), 0.2) });
       Dm('(its whole net income)', 0, 80, 36, { alpha: fadeIn(w('S2', 'whole net'), 0.2) });
       D('make the cliff a ramp', 0, 160, 54, { color: FIR, alpha: fadeIn(w('S2', 'ramp'), 0.2) });
+    }, { out: c('S2b') });
+    cite('City of Portland, business license tax exemption (Council, April 2026)', ['S2', 'exempt'], c('S2b'));
+    B('repeal the CEO pay surtax', 1330, 330, 68, ['S2b', 'repeal it'], c('S3'), RO);
+    card(1330, 640, 980, 400, ['S2b', 'surtax on big'], () => {
+      Dm("added to a public company's city business tax", 0, -140, 36, { color: K.grey });
+      D('CEO paid 100x the median: +10%', 0, -70, 50); D('250x or more: +25%', 0, 0, 50);
+      D('aimed at the CEO,', 0, 80, 46, { color: DEEP, alpha: fadeIn(w('S2b', 'aimed at'), 0.2) }); D('billed to the company', 0, 140, 54, { color: DEEP, alpha: fadeIn(w('S2b', 'bill goes'), 0.2) });
     }, { out: c('S3') });
-    cite('City of Portland, business license tax exemption (Council, April 2026)', ['S2', 'exempt'], c('S3'));
+    cite('City of Portland, Pay Ratio Surtax (LIC-5.02)', ['S2b', 'surtax on big'], c('S3'));
     B('the affordable condo rule, after 9 years', 960, 170, 60, ['S3', 'affordable housing rule'], null);
     stampX('3 condos', 960, 860, 150, ['S3', 'three affordable']);
     cite('Sightline Institute, 2025-2026', ['S3', 'three affordable']);
