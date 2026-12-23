@@ -1,10 +1,10 @@
 TITLES AND THUMBNAILS
 1. (main) the portland bargain: delete the street fee, send everyone a check
-   thumbnail-d.png
-2. the portland bargain: charge for rush hour, send everyone a check
-   thumbnail-b.png
-3. portland's new street fee charges you even if you don't drive
    thumbnail-c.png
+2. the portland bargain: why pay a street fee if you don't drive?
+   thumbnail-d.png
+3. the portland bargain: charge for rush hour, send everyone a check
+   thumbnail-b.png
 
 DESCRIPTION
 starting in january 2027, portland adds a "street fee" to utility bills: $12 a month for a house, $8.40 for most apartments, 4.3% for businesses. it isn't a fee for using the street. it's a fee for having a home. someone who sold their car ten years ago pays full price. someone who drives in from beaverton every rush hour pays zero.
