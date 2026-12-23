@@ -68,9 +68,9 @@ P3 And it puts a flat monthly charge on each stall in commercial surface lots. S
 
 P4 Together, the proposal estimates thirty-seven million dollars a year.
 
-K1 That pays for the check. About seventy dollars a year for every household.
+K1 That pays for the check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-three dollars for every household.
 
-K2 Add it up. An apartment that saves about a hundred dollars on the street fee and gets seventy back is about a hundred seventy ahead, before whatever it pays at rush hour or the curb. A house, about two hundred fourteen.
+K2 Add it up. An apartment that saves about a hundred dollars on the street fee and gets sixty-three back is about a hundred sixty ahead, before whatever it pays at rush hour or the curb. A house, a little over two hundred.
 
 K3 And everybody gets the same check. There's no income test, so there's no point where earning a little more takes it away.
 
@@ -86,7 +86,7 @@ S3 And in nine years, Portland's affordable housing rule for new condo buildings
 
 F1 The obvious worry is the person who has no choice. The home health aide who has to be across the river at eight.
 
-F2 So exempt people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again.
+F2 So the proposal gives a steep discount, or a full exemption, to people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again.
 
 F3 And a good share of the people driving in at rush hour live outside the city. They wear down the same streets, and the new household fee never reaches them, because they don't get a Portland utility bill at home.
 
@@ -96,7 +96,7 @@ F4 Compare that with the four percent surcharge. Groceries and medicine are exem
 
 V1 A few caveats. The dollar figures are the proposal's own estimates, and the city hasn't run them. The rush-hour charge has to be up and running before the fee can come off. And city lawyers need to sign off on the details.
 
-V2 There's one more piece, and it needs Salem. Ask lawmakers to send voters an amendment that lets cities tax land value. It's still the best tax there is, and right now, Portland isn't allowed to use it.
+V2 And the best tax of all is still off the table. Oregon's rules keep Portland from taxing land value. Changing that would take Salem and a statewide vote.
 
 ## 10. close
 

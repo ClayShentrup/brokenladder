@@ -131,12 +131,12 @@
   },
   {
    "id": "K1",
-   "text": "That pays for the check. About seventy dollars a year for every household.",
-   "say": "[warmly] That pays for the check. About seventy dollars a year for every household."
+   "text": "That pays for the check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-three dollars for every household.",
+   "say": "[warmly] That pays for the check. The proposal sets aside eighteen million dollars a year. Split evenly, that's about sixty-three dollars for every household."
   },
   {
    "id": "K2",
-   "text": "Add it up. An apartment that saves about a hundred dollars on the street fee and gets seventy back is about a hundred seventy ahead, before whatever it pays at rush hour or the curb. A house, about two hundred fourteen."
+   "text": "Add it up. An apartment that saves about a hundred dollars on the street fee and gets sixty-three back is about a hundred sixty ahead, before whatever it pays at rush hour or the curb. A house, a little over two hundred."
   },
   {
    "id": "K3",
@@ -165,8 +165,8 @@
   },
   {
    "id": "F2",
-   "text": "So exempt people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again.",
-   "say": "[matter-of-fact] So exempt people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again."
+   "text": "So the proposal gives a steep discount, or a full exemption, to people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again.",
+   "say": "[matter-of-fact] So the proposal gives a steep discount, or a full exemption, to people already enrolled in the Oregon Health Plan or SNAP. They've proven their income once. Don't make them do it again."
   },
   {
    "id": "F3",
@@ -184,7 +184,7 @@
   },
   {
    "id": "V2",
-   "text": "There's one more piece, and it needs Salem. Ask lawmakers to send voters an amendment that lets cities tax land value. It's still the best tax there is, and right now, Portland isn't allowed to use it.",
+   "text": "And the best tax of all is still off the table. Oregon's rules keep Portland from taxing land value. Changing that would take Salem and a statewide vote.",
    "gap": 1.7
   },
   {

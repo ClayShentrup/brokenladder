@@ -206,7 +206,7 @@
     if (T > w('E5', 'take the second')) strikeBar(200, 530, 660 + 47 * 15, w('E5', 'take the second')); else KC++;
     stampX('swap them', 960, 780, 140, ['E5', 'swap them']);
     B('whatever is left: more for streets', 960, 930, 48, ['E5', 'left after'], null, LT());
-    cite("proposal's own estimate, FY2030 · PBOT", ['E4', 'proposal']);
+    cite("proposal's own estimate · PBOT", ['E4', 'proposal']);
   }
   function sSave() {
     plates([['mailbox', c('E6') - 0.6, { z: [1.0, 1.1] }], ['paving', c('E7') - 0.3, { z: [1.06, 1.0] }]], ce('E7') + 0.6);
@@ -224,7 +224,7 @@
     plates([['aide', c('F1') - 0.6, { z: [1.0, 1.1] }], ['card', c('F2') - 0.3, { z: [1.0, 1.08] }], ['suburb', c('F3') - 0.3, { z: [1.1, 1.0] }], ['border', c('F4') - 0.3, { z: [1.0, 1.08] }], ['gantry', w('F4', "can't move", -0.3), { z: [1.0, 1.08] }]], ce('F4') + 0.6);
     B('the person with no choice', 960, 180, 76, ['F1', 'no choice'], c('F2'));
     B('has to be across the river at 8', 960, 890, 58, ['F1', 'across the river'], c('F2'), LT());
-    B('exempt', 960, 180, 110, ['F2', 'exempt'], c('F3'), { bg: FIR });
+    B('steep discount, or free', 960, 180, 84, ['F2', 'steep discount'], c('F3'), { bg: FIR });
     B('Oregon Health Plan · SNAP', 960, 320, 64, ['F2', 'Oregon Health'], c('F3'), LT());
     B('prove your income once', 960, 890, 64, ['F2', 'once'], c('F3'), RO);
     B('many rush-hour drivers live outside the city', 960, 180, 58, ['F3', 'outside the city'], c('F4'));
@@ -261,15 +261,15 @@
     stampX('a space open on every block', 960, 890, 74, ['P2', 'a space or two'], { out: c('P3') });
     B('a flat monthly charge per stall', 960, 170, 64, ['P3', 'flat monthly'], null, { bg: FIR });
     B('the closest thing to a land tax', 960, 280, 54, ['P3', 'closest'], c('P4'), LT());
-    card(960, 760, 1000, 260, ['P4', 'thirty-seven'], () => { D('$37 million a year', 0, -25, 100, { color: DEEP }); Dm("proposal's estimate, FY2030", 0, 75, 36, { color: K.grey }); });
+    card(960, 760, 1000, 260, ['P4', 'thirty-seven'], () => { D('$37 million a year', 0, -25, 100, { color: DEEP }); Dm("proposal's estimate", 0, 75, 36, { color: K.grey }); });
   }
   function sCheck() {
     plate('check', c('K1') - 0.6, ce('K3') + 0.6, { z: [1.0, 1.1] });
-    card(960, 540, 1000, 330, ['K1', 'About seventy'], () => { D('about $70 a year', 0, -45, 110, { color: FIR }); D('every household', 0, 75, 60); }, { out: c('K2') });
+    card(960, 540, 1100, 380, ['K1', 'eighteen million'], () => { D('$18 million a year', 0, -70, 100, { color: FIR }); D('≈ $63 per household', 0, 50, 72, { alpha: fadeIn(w('K1', 'sixty-three'), 0.2) }); Dm('split evenly across ~285,000 households', 0, 125, 32, { color: K.grey, alpha: fadeIn(w('K1', 'sixty-three'), 0.2) }); }, { out: c('K2') });
     card(960, 540, 1500, 560, c('K2'), () => {
       const row = (y, a, q, lab, x, col) => { const t = fadeIn(w('K2', q), 0.25); if (t <= 0) { KC += 2; return; } D(lab, -660, y, 54, { align: 'left', alpha: t, color: K.grey }); D(a, 660, y, 64, { align: 'right', alpha: t, color: col }); };
-      row(-170, '$101 + $70 = $171', 'An apartment', 'apartment', 0, DEEP);
-      row(-40, '$144 + $70 = $214', 'A house', 'house', 0, FIR);
+      row(-170, '$101 + $63 = $164', 'An apartment', 'apartment', 0, DEEP);
+      row(-40, '$144 + $63 = $207', 'A house', 'house', 0, FIR);
       box(-660, 50, 1320, 6, K.black, fadeIn(w('K2', 'before whatever'), 0.2));
       Dm('street fee saved + check, per year', 0, 110, 42, { alpha: fadeIn(w('K2', 'before whatever'), 0.2) });
       Dm('before rush-hour and parking charges', 0, 180, 42, { color: DEEP, alpha: fadeIn(w('K2', 'before whatever'), 0.2) });
@@ -298,8 +298,8 @@
       D('before anyone votes', 0, -190, 50, { color: K.grey });
       rows([["figures are the proposal's estimates", ['V1', 'estimates']], ["the city hasn't run them", ['V1', "hasn't run"]], ['charge first, then drop the fee', ['V1', 'up and running']], ['city lawyers sign off', ['V1', 'city lawyers']]], -620, -100, 58, 95);
     }, { out: c('V2') });
-    B('one more piece needs Salem', 960, 170, 68, ['V2', 'needs Salem'], null);
-    B('let cities tax land value', 960, 890, 78, ['V2', 'tax land value'], null, { bg: FIR });
+    B('still off the table: taxing land value', 960, 170, 64, ['V2', 'off the table'], null);
+    B('needs Salem and a statewide vote', 960, 890, 66, ['V2', 'take Salem'], null, { bg: FIR });
   }
 
   // 7. close
